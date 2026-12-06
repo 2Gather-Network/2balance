@@ -11,7 +11,10 @@ var F={};
 ["want","today","why","saw","grow","ask","may","skill"].forEach(function(id,i){F[KEYS[i]]=$(id);});
 [0,1,2].forEach(function(j){var t=document.querySelectorAll("#k"+j+" textarea");F[KEYS[8+2*j]]=t[0];F[KEYS[9+2*j]]=t[1];});
 ["s1","s2","s3"].forEach(function(id,i){F[KEYS[14+i]]=$(id);});
-KEYS.forEach(function(k){F[k].maxLength=2000;F[k].addEventListener("input",function(){this.dataset.edited=1;keepDraft();});F[k].addEventListener("change",function(){if(editing)save();});});
+KEYS.forEach(function(k){F[k].maxLength=2000;F[k].addEventListener("input",function(){this.dataset.edited=1;keepDraft();clearTimeout(typed);typed=setTimeout(flush,3000);});F[k].addEventListener("change",function(){if(editing)save();});});
+var typed=0;
+function flush(){if(!typed)return;clearTimeout(typed);typed=0;save();}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
 
 function ls(f){try{return f();}catch(e){return null;}}
 var who=ls(function(){var m=window.CW&&CW.me&&CW.me();var t=localStorage.getItem("cw-token")||"";return m&&m.id&&t?{id:m.id,viewing:!!m.viewing,real:m.realId,token:t}:null;});
