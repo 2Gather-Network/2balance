@@ -13,6 +13,10 @@ var F={};
 ["s1","become","s3","support"].forEach(function(id,i){F[KEYS[14+i]]=$(id);});
 KEYS.forEach(function(k){F[k].maxLength=2000;F[k].addEventListener("input",function(){this.dataset.edited=1;this.dataset.typed=1;keepDraft();clearTimeout(typed);typed=setTimeout(flush,3000);});F[k].addEventListener("change",function(){if(editing)save();});});
 var typed=0;
+var NEXT=[["want","today"],["today","why"],["skill","may"]].map(function(p){var f=$(p[1]);return[$(p[0]),f,[f.closest(".b")]];});
+[0,1,2].forEach(function(j){var t=document.querySelectorAll("#k"+j+" textarea"),l=t[1].parentNode;NEXT.push([t[0],t[1],[l,l.nextElementSibling]]);});
+function reveal(){NEXT.forEach(function(x){if(x[0].value.trim()||x[1].value.trim())x[2].forEach(function(e){e.hidden=false;});});}
+NEXT.forEach(function(x){x[2].forEach(function(e){e.hidden=true;});x[0].addEventListener("input",reveal);});
 function flush(){if(!typed)return;clearTimeout(typed);typed=0;save();}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
 
@@ -41,7 +45,7 @@ function values(){var o={};KEYS.forEach(function(k){o[k]=F[k].value.trim();});re
 function put(v){KEYS.forEach(function(k){if(v[k]&&!F[k].dataset.edited){F[k].value=v[k];F[k].dataset.edited=1;}});settle();}
 function settle(){var w=F.whatToCreate;if(!w.value&&F.shareWant.value){w.value=F.shareWant.value;w.dataset.edited=1;}
 [0,1,2].forEach(function(j){if(F[KEYS[8+2*j]].value||F[KEYS[9+2*j]].value){var p=$("k"+j),b=document.querySelector('[aria-controls="k'+j+'"]');p.hidden=false;b.setAttribute("aria-expanded","true");}});
-$("skill").dispatchEvent(new Event("forms"));paintSupport();}
+$("skill").dispatchEvent(new Event("forms"));paintSupport();reveal();}
 function newCard(){var a=new Uint8Array(16),c="abcdefghijklmnopqrstuvwxyz0123456789",s="";crypto.getRandomValues(a);for(var i=0;i<a.length;i++)s+=c[a[i]%36];return s;}
 function mine(){$("all").hidden=!(who&&code)||!$("list").hidden;}
 $("all").onclick=function(){flush();chain.then(function(){location.href="/intentions/"+code;});};
