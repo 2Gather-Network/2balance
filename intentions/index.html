@@ -28,7 +28,7 @@ var NEXT=[["want","today"],["today","why"],["skill","may"]].map(function(p){var 
 function reveal(){NEXT.forEach(function(x){if(x[0].value.trim()||x[1].value.trim())x[2].forEach(function(e){e.hidden=false;});});}
 NEXT.forEach(function(x){x[2].forEach(function(e){e.hidden=true;});x[0].addEventListener("input",reveal);});
 function answered(){if(who&&who.viewing)return true;if(S[n].querySelector("#presyn")&&!F.presentTo.value&&!F.whatToCreate.value.trim())return false;if(S[n].querySelector("#mayyn")&&!mayPick)return false;var a=[].filter.call(S[n].querySelectorAll("textarea"),function(f){return !f.closest("[hidden]");});return a.length>0&&a.every(function(f){return !!f.value.trim();});}
-function gate(){var iw=F.whatToCreate.value.trim();$("s2want").hidden=!iw;$("s2want").lastChild.textContent=iw;$("s2p").textContent=iw?":":".";$("s2blue").hidden=!iw;$("s2blue").textContent=iw;$("next").hidden=onCard||n>=S.length-1||!answered();$("complete").hidden=onCard||n!==S.length-1||!(finished||(who&&who.viewing)||doneList().length>2);}
+function gate(){var iw=F.whatToCreate.value.trim();$("s2want").hidden=!iw;$("s2want").lastChild.textContent=iw;$("s2p").textContent=iw?":":".";$("s2blue").hidden=!iw;$("s2blue").textContent=iw;$("next").hidden=onCard||n>=S.length-1||!answered();$("complete").textContent=who?"View all my intentions":"Complete";$("complete").hidden=onCard||n!==S.length-1||!(finished||(who&&who.viewing)||doneList().length>2);}
 document.querySelectorAll("section textarea").forEach(function(f){f.addEventListener("input",gate);});
 function flush(){if(!typed)return;clearTimeout(typed);typed=0;save();}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
@@ -178,7 +178,7 @@ $("presyn").querySelectorAll("button").forEach(function(b){b.onclick=function(){
 F.tiredOf.addEventListener("input",drawPresent);
 var SEC=[{tag:"Thinking",title:"Inner work",line:"Beliefs, habits, or your nervous system needing care.",shows:[["I want:","whatToCreate"]],qs:[{k:"innerShow",q:"Does anything show up when I think about this?",checks:[["I feel good about it","innerGood"],["I think about something that gets in the way","innerWay"]]},{k:"innerShould",q:"What do you think \"should\" or \"should not\" happen when it comes to this: {this}",ex:"should",madlib:true},{k:"innerToward",q:"Does this take me toward what I want, or away from it?",pick:["Toward","Away"],req:true}]},
 {tag:"Being",title:"A capacity to strengthen",line:"Experience a new way of being.",shows:[["I want:","whatToCreate"],["My flip:","innerFlip"]],qs:[{k:"capacityStop",q:"When I go to experience this, where do I get stopped?"},{k:"capacityRunsOut",q:"What runs out first?",ex:"runs",multi:PILLS}]},
-{tag:"Doing",title:"A skill to build",line:"Something to learn how to do.",shows:[["I want:","whatToCreate"],["My new belief:","innerFlip"],["helped"]],qs:[{k:"doQuit",q:"To have {want}, I could quit:"},{k:"doStart",q:"Then I could start:"},{k:"doWeek",q:"This week, I will:",ex:"week",nudge:["What takes 10 minutes or less?","What would make it easier to start?"]}]}];
+{tag:"Doing",title:"A skill to build",line:"Something to learn how to do.",shows:[["I want:","whatToCreate"],["My new belief:","innerFlip"],["helped"]],qs:[{k:"doQuit",q:"I could quit doing this:"},{k:"doStart",q:"I could start doing this:"},{k:"doWeek",q:"This week, I will:",ex:"week",nudge:["What takes 10 minutes or less?","What would make it easier to start?"]}]}];
 function doneList(){return F.stepsDone.value.split(", ").filter(Boolean);}
 function pickedOf(get){var v=get("capacityRunsOut").split(", ");return PILLS.filter(function(p){return v.indexOf(p)>-1;});}
 function nameOf(p,get){return p==="Other"?get("capacityOther").trim():p.toLowerCase();}
@@ -248,7 +248,7 @@ sent=Object.assign({},a);finished=finished||!!c.completedAt;settle();done=done||
 if(onCard)result();else if(done&&!editing&&!typedHere)result();
 if(typedHere)save();}
 function tagsOf(c){var a=c.answers||{};return String(a.tags||"").split(";").map(function(x){return x.trim();}).filter(Boolean);}
-function catsOf(c){var out=[];tagsOf(c).forEach(function(t){var k=t.split(" › ")[0];if(out.indexOf(k)<0)out.push(k);});return out.sort();}
+function catsOf(c){var out=[];tagsOf(c).map(function(t){return t.split(" › ")[0];}).concat(String((c.answers||{}).aboutAreas||"").split(", ")).forEach(function(k){if(k&&out.indexOf(k)<0)out.push(k);});return out.sort();}
 function firstCat(c){return catsOf(c)[0]||"￿";}
 function tagLine(w,c){var t=tagsOf(c);if(!t.length)return;var d=document.createElement("div");d.className="tags";t.forEach(function(x){var p=x.split(" › "),s=document.createElement("span");s.textContent=p[p.length-1];d.append(s);});w.append(d);}
 function catList(){var s=$("cat"),had=s.value,all=[];shownCards.concat(withGone?gone:[]).forEach(function(c){catsOf(c).forEach(function(k){if(all.indexOf(k)<0)all.push(k);});});all.sort();s.textContent="";[""].concat(all).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent="Category: "+(k||"All");s.append(o);});s.value=all.indexOf(had)>-1?had:"";s.hidden=!all.length;$("bycat").hidden=!all.length;if(!all.length&&order==="cat")order="new";}
