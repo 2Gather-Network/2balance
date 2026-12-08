@@ -175,7 +175,7 @@ function script(src){return new Promise(function(ok,no){var s=document.createEle
 function closeTag(){$("tagnav").hidden=true;$("tagv").hidden=true;$("tag-sections").textContent="";list(shownCards,canNow);window.scrollTo(0,0);}
 $("tagup").onclick=function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();closeTag();};
 function openTag(c){closeMenus();note("");var title=(c.answers&&(c.answers.whatToCreate||c.answers.shareWant))||"";$("list").hidden=true;$("tagv").hidden=false;$("tagnav").hidden=false;$("tagup").href="/intentions/"+code;window.scrollTo(0,0);
-if(!tagLoad){tagLoad=(window.cwCategoryTree?Promise.resolve():script("https://2gather.network/nav/category-tree.js?v=8")).then(function(){return script("https://2gather.network/groups/interests-form.js?v=48");});tagLoad.catch(function(){tagLoad=null;});}
+if(!tagLoad){tagLoad=(window.cwCategoryTree?Promise.resolve():script("https://2gather.network/nav/category-tree.js?v=8")).then(function(){return script("https://2gather.network/groups/interests-form.js?v=49");});tagLoad.catch(function(){tagLoad=null;});}
 $("tag-sections").textContent="Loading the list…";
 tagLoad.then(function(){if($("tagv").hidden)return;var form=window.cwGroupSections({root:"tag-sections",chipClass:"chip",kindPills:true,steps:true,intention:true,title:title,back:closeTag,done:function(){saveTags(c.card,form.get().joys);}});form.set((c.answers&&c.answers.tags)||"","","");},function(){$("tag-sections").textContent="The list did not load. Reload the page to try again.";});}
 function saveTags(id,tags){var put=function(t){shownCards.concat(gone).forEach(function(x){if(x.card===id)x.answers=Object.assign({},x.answers,{tags:t});});keepList(shownCards);};
