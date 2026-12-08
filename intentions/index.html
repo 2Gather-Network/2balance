@@ -134,7 +134,7 @@ if(onEdit){var e=document.createElement("button");e.type="button";e.className="p
 if(!inList)prompt5(host,"What could I experience in the next 5 minutes to live into this intention?");
 ITEMS.forEach(function(it){var grow=it[1]==="grow",t=grow?GROW.some(function(g){return get(g[1])||get(g[2]);}):get(it[1]);if(!t)return;var row=document.createElement("div"),q=document.createElement("strong");row.className="it";q.textContent=it[0];
 if(grow||it[1]==="support"){row.append(q);if(grow)growth(row,get);else t.split(" | ").forEach(function(x){line(row,"",x);});}
-else{var pp=document.createElement("p");pp.className="para";if(it[1]==="whatToCreate")q.className="mine";pp.append(q," ",t);row.append(pp);}host.append(row);});}
+else{var pp=document.createElement("p");pp.className="para";var ans=document.createElement("span");ans.textContent=t;if(it[1]==="whatToCreate")ans.className="mine";pp.append(q," ",ans);row.append(pp);}host.append(row);});}
 function shareNow(host){var d=document.createElement("div"),a=document.createElement("a"),m=document.createElement("small");d.className="go";a.className="btn solid";a.href="https://2appear.network/possibilities/?add=need";a.textContent="Share this now";m.textContent="This takes you to 2Appear to share it with people you know.";
 a.onclick=function(e){e.preventDefault();flush();chain.then(function(){if(!failed)location.href=a.href;});};d.append(a,m);host.append(d);}
 function result(){
