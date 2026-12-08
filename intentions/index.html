@@ -31,7 +31,8 @@ function answered(){if(who&&who.viewing)return true;if(S[n].querySelector("#pres
 function gate(){var iw=F.whatToCreate.value.trim();$("s2want").hidden=!iw;$("s2want").lastChild.textContent=iw;$("s2p").textContent=iw?":":".";$("s2blue").hidden=!iw;$("s2blue").textContent=iw;$("next").hidden=onCard||n>=S.length-1||!answered();$("complete").textContent=who?"View all my intentions":"Complete";$("complete").hidden=onCard||n!==S.length-1||!(finished||(who&&who.viewing)||doneList().length>2);}
 document.querySelectorAll("section textarea").forEach(function(f){f.addEventListener("input",gate);});
 function flush(){if(!typed)return;clearTimeout(typed);typed=0;save();}
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
+function leaving(){clearTimeout(typed);typed=0;if(!who||who.viewing||!ready||!card)return;var out=unsent();if(Object.keys(out).length)send(out).catch(function(){});}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")leaving();});
 
 var SUPPORT=[["Experiencing with others",["Accountability buddy","Recreation buddy","Practice together","Perform together","Other"]],["Learning with others",["Advice","Mentoring","Coaching","Tutoring","Feedback","Apprenticeship","Job shadow","Internship","Other"]],["Working with others",["Projects","Jobs","Teaming up","Other"]]];
 var picks={},opened={},yes=false,tops=[];
@@ -61,21 +62,25 @@ function settle(){var w=F.whatToCreate;if(!w.value&&F.shareWant.value){w.value=F
 growAll();$("skill").dispatchEvent(new Event("forms"));$("today").dispatchEvent(new Event("forms"));paintSupport();reveal();drawPresent();drawSkills();gate();growAll();}
 function newCard(){var a=new Uint8Array(16),c="abcdefghijklmnopqrstuvwxyz0123456789",s="";crypto.getRandomValues(a);for(var i=0;i<a.length;i++)s+=c[a[i]%36];return s;}
 function topButton(){var on=!!(who&&code)&&$("list").hidden;$("all").hidden=!on;document.querySelector(".top h1").hidden=on;}
-$("all").onclick=function(){flush();chain.then(function(){location.href="/intentions/"+code;});};
+$("all").onclick=function(){var go=function(){location.href="/intentions/"+code;};loaded.then(function(){clearTimeout(typed);typed=0;save();chain.then(function(){if(!failed)go();});},go);};
 function wait(on){$("upd").hidden=!on;}
 function note(t){$("msg").textContent=t||"";$("msg").hidden=!t;}
 
 function call(action,body){
 var b={appearId:who.id,meToken:who.token};if(who.viewing)b.realMe=who.real;
 Object.keys(body).forEach(function(k){b[k]=body[k];});
-return fetch(GATE+"?action="+action,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+return fetch(GATE+"?action="+action,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),keepalive:action==="saveIntention"}).then(function(r){return r.json();});}
 
 function cacheKey(x){return "cw-intro-answers:intentions:"+who.id+":"+x;}
 function cached(x){return who.viewing?null:ls(function(){return JSON.parse(localStorage.getItem(cacheKey(x))||"null");});}
 function cache(x,v){if(!who.viewing)ls(function(){localStorage.setItem(cacheKey(x),JSON.stringify(v));});}
 
+function unsent(){var v=values(),out={};KEYS.forEach(function(k){if(v[k]!==(sent[k]||""))out[k]=v[k];});return out;}
+function keepPending(){if(!who||who.viewing||!card)return;var v=values(),o={},any=false;KEYS.forEach(function(k){if(F[k].dataset.typed&&(!ready||v[k]!==(sent[k]||""))){o[k]=v[k];any=true;}});ls(function(){if(any)localStorage.setItem(cacheKey("pending:"+card),JSON.stringify({v:o,at:Date.now()}));else localStorage.removeItem(cacheKey("pending:"+card));});}
+function takePending(){if(who.viewing)return;var p=ls(function(){return JSON.parse(localStorage.getItem(cacheKey("pending:"+card))||"null");});if(!p||!(Date.now()-p.at<86400000))return;KEYS.forEach(function(k){if(typeof p.v[k]==="string"){F[k].value=p.v[k];F[k].dataset.edited=1;F[k].dataset.typed=1;}});}
 function keepDraft(extra){
-if(who||!keeping)return;
+if(who){keepPending();return;}
+if(!keeping)return;
 ls(function(){var d={v:values(),step:n,done:done,card:card,at:Date.now()};if(extra)d.save=extra;localStorage.setItem(DRAFT,JSON.stringify(d));});}
 function draft(){return ls(function(){var d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&!(Date.now()-d.at<86400000)){localStorage.removeItem(DRAFT);return null;}return d;});}
 function dropDraft(){ls(function(){localStorage.removeItem(DRAFT);});}
@@ -90,7 +95,7 @@ if(any||finished)batches.push(cur);
 return batches.reduce(function(p,batch,i){return p.then(function(){
 return call("saveIntention",{card:card,answers:JSON.stringify(batch),done:finished&&i===batches.length-1?"1":""}).then(function(d){
 if(!d||d.status!=="ok")throw new Error("save");
-Object.keys(batch).forEach(function(k){sent[k]=batch[k];});
+Object.keys(batch).forEach(function(k){sent[k]=batch[k];});keepPending();
 if(d.saved){code=d.code;history.replaceState(null,"","/intentions/"+code+"/"+card);topButton();}});});},Promise.resolve());}
 
 function patch(){var l=cached("list");if(!l||!l.cards)return;var v=values(),c=l.cards.filter(function(x){return x.card===card;})[0];
@@ -101,7 +106,7 @@ function save(finished){
 if(!who||who.viewing||!ready)return;
 if(!card)card=newCard();
 chain=chain.then(function(){
-var v=values(),out={};KEYS.forEach(function(k){if(v[k]!==(sent[k]||""))out[k]=v[k];});
+var out=unsent();
 if(!Object.keys(out).length&&!finished)return;
 return send(out,finished).then(function(){failed=false;note("");cache(card,{answers:values(),completedAt:done?"1":""});patch();},function(){failed=true;note("Your latest answers are not saved yet.");});});}
 
@@ -351,6 +356,7 @@ return;}
 topButton();
 if(card){
 ready=false;
+takePending();
 var old=cached(card),shown=false;
 if(old){open(old);shown=true;}
 wait(true);
@@ -359,7 +365,8 @@ if(!r||r.status!=="ok")throw new Error("read");
 var c=r.cards[0];
 if(!c){$("form").hidden=true;note("We could not find this intention.");return;}
 cache(card,c);ready=true;
-if(shown)refresh(c);else open(c);});
+if(shown)refresh(c);else open(c);
+keepPending();save();});
 loaded.catch(function(){wait(false);note("We could not load this intention. Refresh to try again.");});
 return;}
 
