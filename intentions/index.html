@@ -143,10 +143,13 @@ if(grow||it[1]==="support"){row.append(q);if(grow)growth(row,get);else t.split("
 else{var pp=document.createElement("p");pp.className="para";var ans=document.createElement("span");ans.textContent=t;if(it[1]==="whatToCreate")ans.className="mine";pp.append(q," ",ans);row.append(pp);}host.append(row);});}
 function shareNow(host){var d=document.createElement("div"),a=document.createElement("a"),m=document.createElement("small");d.className="go";a.className="btn solid";a.href="https://2appear.network/possibilities/?add=need";a.textContent="Share this now";m.textContent="This takes you to 2Appear to share it with people you know.";
 a.onclick=function(e){e.preventDefault();flush();chain.then(function(){if(!failed)location.href=a.href;});};d.append(a,m);host.append(d);}
+function emailOne(host){var d=document.createElement("div"),a=document.createElement("a");d.className="go";a.className="btn";a.href="mailto:";a.textContent="Email this intention";
+a.onclick=function(){var t=[].map.call(host.querySelectorAll(".it"),function(x){return x.innerText.trim();}).join("\n\n");a.href="mailto:?subject="+encodeURIComponent("My intention")+"&body="+encodeURIComponent(t.replace(/\r?\n/g,"\r\n"));};d.append(a);host.append(d);}
 function result(){
 var c=$("card");c.textContent="";editing=false;
 items(c,function(k){return (F[k].value||(k==="whatToCreate"?F.shareWant.value:"")).trim();},who&&who.viewing?null:toSteps);
 if(who&&!who.viewing&&F.support.value)shareNow(c);
+if(!who||!who.viewing)emailOne(c);
 S.forEach(function(x){x.hidden=true;});document.querySelector("main").classList.remove("big");onCard=true;c.hidden=false;$("stepnav").hidden=true;$("complete").hidden=true;$("next").hidden=true;$("back").hidden=false;
 $("invite").hidden=!!who||!keeping;window.scrollTo(0,0);}
 
