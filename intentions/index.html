@@ -198,7 +198,7 @@ function checked(c){var l=F.innerShow.value;return l?l.split(", ").indexOf(c[0])
 function qlist(s){var out=s.qs.slice();if(s.tag==="Thinking"&&fget("innerToward")==="Away")out.push({k:"innerTrue",q:"Where is this not true?",flip:true});if(s.tag==="Being")pickedOf(fget).forEach(function(p){var x=nameOf(p,fget);if(x)EACH.forEach(function(e){out.push({k:"cap"+p+e[0],q:e[1],x:x,sub:e[2]});});});return out;}
 function isDone(q){if(q.multi){var p=pickedOf(fget);return !!p.length&&(p.indexOf("Other")<0||!!fget("capacityOther"));}if(q.checks)return q.checks.some(checked);if(q.madlib)return !!(fget("innerShould")||fget("innerShouldNot"));return !!fget(q.k);}
 function sumOf(t,get){var o=[];function add(l,k){var v=get(k);if(v)o.push([l,v]);}
-if(t==="Thinking"){add("My flip:","innerFlip");add("Where it's already true:","innerTrue");}
+if(t==="Thinking"){add("My flip:","innerFlip");add("Where this is not true:","innerTrue");}
 else if(t==="Being"){var p=pickedOf(get),names=p.map(function(x){return nameOf(x,get);}).filter(Boolean);if(names.length)o.push(["What runs out:",names.join(", ")]);p.forEach(function(x){var n=nameOf(x,get),v=get("cap"+x+"Helped");if(n&&v)o.push(["What helped my "+n+":",v]);});}
 else{add("I could quit:","doQuit");add("Then I could start:","doStart");add("This week, I will:","doWeek");}return o;}
 function mine(t){var m=document.createElement("span");m.className="mine";m.textContent=t;return m;}
