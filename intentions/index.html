@@ -200,7 +200,7 @@ function isDone(q){if(q.multi){var p=pickedOf(fget);return !!p.length&&(p.indexO
 function sumOf(t,get){var o=[];function add(l,k){var v=get(k);if(v)o.push([l,v]);}
 if(t==="Thinking"){add("My flip:","innerFlip");add("Where this is not true:","innerTrue");}
 else if(t==="Being"){var p=pickedOf(get),names=p.map(function(x){return nameOf(x,get);}).filter(Boolean);if(names.length)o.push(["What runs out:",names.join(", ")]);p.forEach(function(x){var n=nameOf(x,get),v=get("cap"+x+"Helped");if(n&&v)o.push(["What helped my "+n+":",v]);});}
-else{add("I could quit:","doQuit");add("Then I could start:","doStart");add("This week, I will:","doWeek");}return o;}
+else{add("I could quit doing this:","doQuit");add("I could start doing this:","doStart");add("This week, I will:","doWeek");}return o;}
 function mine(t){var m=document.createElement("span");m.className="mine";m.textContent=t;return m;}
 function fillText(el,text,x){text.split(/(\{x\}|\{want\}|\{this\})/).forEach(function(part){var w=fget("whatToCreate")||"what I want";if(part==="{x}")el.append(mine(x));else if(part==="{want}")el.append(mine(w));else if(part==="{this}"){var t=fget("presentTo")===PRES[1]?fget("tiredOf"):"";if(t)el.append(mine(t)," and ");el.append(mine(w));}else if(part)el.append(part);});}
 function iBtn(label,box){var b=document.createElement("button"),s=document.createElement("span");b.type="button";b.className="ib";b.setAttribute("aria-label",label);b.setAttribute("aria-expanded","false");s.textContent="i";b.append(s);b.onclick=function(){box.hidden=!box.hidden;b.setAttribute("aria-expanded",!box.hidden);};return b;}
