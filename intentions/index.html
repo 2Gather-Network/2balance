@@ -180,7 +180,7 @@ function drawAbout(){$("aboutbox").hidden=$("wantbox").hidden||!F.whatToCreate.v
 function pickAbout(k,v){F[k].value=v;touch(F[k]);}
 $("explorearea").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(who&&who.viewing)return;var was=F.exploreArea.value,on=was===b.textContent?"":b.textContent,l=F.aboutAreas.value.split(", ").filter(function(x){return x&&x!==was&&x!==on;});if(on)l.push(on);pickAbout("exploreArea",on);pickAbout("aboutAreas",l.join(", "));drawPresent();if(editing)save();};});
 $("aboutpick").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(who&&who.viewing)return;var l=F.aboutAreas.value.split(", ").filter(Boolean),i=l.indexOf(b.textContent);if(i>-1)l.splice(i,1);else l.push(b.textContent);pickAbout("aboutAreas",l.join(", "));drawAbout();if(editing)save();};});
-$("forpick").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(who&&who.viewing)return;pickAbout("forWho",F.forWho.value===b.textContent?"":b.textContent);drawAbout();if(editing)save();};});
+$("forpick").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(who&&who.viewing)return;var l=F.forWho.value.split(", ").filter(Boolean),i=l.indexOf(b.textContent);if(i>-1)l.splice(i,1);else l.push(b.textContent);pickAbout("forWho",l.join(", "));drawAbout();if(editing)save();};});
 F.whatToCreate.addEventListener("input",drawAbout);
 $("presyn").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(who&&who.viewing)return;F.presentTo.value=F.presentTo.value===b.textContent?"":b.textContent;touch(F.presentTo);drawPresent();if(editing)save();};});
 F.tiredOf.addEventListener("input",drawPresent);
@@ -191,7 +191,7 @@ function doneList(){return F.stepsDone.value.split(", ").filter(Boolean);}
 function pickedOf(get){var v=get("capacityRunsOut").split(", ");return PILLS.filter(function(p){return v.indexOf(p)>-1;});}
 function nameOf(p,get){return p==="Other"?get("capacityOther").trim():p.toLowerCase();}
 function fget(k){return F[k].value.trim();}
-function starter(){return {"Someone else":"Someone","A group of people":"People","Nature":"Nature"}[fget("forWho")]||"I";}
+function starter(){var m={"Someone else":"Someone","A group of people":"People","Nature":"Nature"},l=String(fget("forWho")||"").split(", ");return l.length>1&&l.indexOf("Me")>-1?"I":m[l[0]]||"I";}
 function flipOf(){var a=fget("innerShould"),b=fget("innerShouldNot"),who3=starter();if(b&&(!a||fget("innerLast")==="not"))return{lead:who3+" should:",text:b};return a?{lead:who3+" should NOT:",text:a}:null;}
 function syncFlip(){if(who&&who.viewing)return;var f=F.innerFlip,auto=/^(I|Someone|People|Nature) should( NOT)?: /,v=f.value,x=flipOf();if(v&&!auto.test(v))return;var next=fget("innerToward")==="Away"&&x?x.lead+" "+x.text:"";if(next!==v){f.value=next;touch(f);}}
 function checked(c){var l=F.innerShow.value;return l?l.split(", ").indexOf(c[0])>-1:!!fget(c[1]);}
