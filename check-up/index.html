@@ -77,6 +77,7 @@ var hist=[];var memo={};
 var S={feel:"",wish:"",picks:[],detail:{},now:"",extra:[],ideas:{},joy:{}};
 function mine(k){var id="";try{id=window.CW.realMe().id||"";}catch(e){}return id?k+"."+id:"";}
 var KEY=mine("balance.move.v1");
+try{["balance.move.v1","balance.checkup.v1","balance.today.v1"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
 function load(){try{var v=JSON.parse((KEY&&localStorage.getItem(KEY))||"null");if(v){S.picks=v.picks||[];S.detail=v.detail||{};S.extra=v.extra||[];S.ideas=v.ideas||{};S.joy=v.joy||{};if(S.joy.move)S.joy.move=S.joy.move.filter(function(x){return x!=="Focused strengthening";});delete S.joy.light;if(S.joy.chars)S.joy.chars=S.joy.chars.filter(function(x){return ["Show up when it matters","Be joy","Try new things","Create things together","Connect people","Bring calm","Make people laugh","Challenge people to grow","Being playful","Being encouraging"].indexOf(x)<0;});if(S.joy.rest)S.joy.rest=S.joy.rest.filter(function(x){return x.indexOf("/")<0&&x.indexOf(" or ")<0&&x!=="Breathing/ body scan";});if(S.joy.spaces)S.joy.spaces=S.joy.spaces.filter(function(x){return x.indexOf("(")<0&&["Food & Drink","Movement","Play","Rest & Recovery","Community & Culture","Arts & Expression"].indexOf(x)<0;});}}catch(e){}}
 function save(){try{if(KEY)localStorage.setItem(KEY,JSON.stringify({picks:S.picks,detail:S.detail,extra:S.extra,ideas:S.ideas,joy:S.joy}));}catch(e){}}
 var ACT=["Walking","Running","Cycling","Swimming","Dancing","Yoga","Climbing","Weightlifting","Gardening","Playing sports"];
