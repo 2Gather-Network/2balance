@@ -353,7 +353,7 @@ nodes.push({w:w,c:c,gone:old?1:0,at:Date.parse(c.createdAt||c.updatedAt)||0});bo
 catList(); arrange();document.querySelector("main").classList.remove("big");document.querySelector("main").classList.add("wide");$("list").hidden=!$("tagv").hidden;$("new").hidden=who.viewing;topButton();$("share").hidden=$("do-share").hidden=who.viewing;}
 
 $("do-share").onclick=function(){var on=$("panel").hidden;$("panel").hidden=!on;this.setAttribute("aria-expanded",on);note("");if(on)readers();};
-$("arch").onclick=function(){withGone=!withGone;this.classList.toggle("on",withGone);this.setAttribute("aria-checked",withGone);from=0;list(shownCards,canNow);};
+$("arch").onclick=function(){withGone=!withGone;this.classList.toggle("on",withGone);this.setAttribute("aria-checked",withGone);from=withGone?Math.floor(shownCards.length/PER)*PER:0;list(shownCards,canNow);};
 function drawReaders(all){var b=$("readers");b.textContent="";b.hidden=!all.length;if(!all.length)return;var h=document.createElement("h2");h.textContent="Shared with";b.append(h);
 all.forEach(function(x){var row=document.createElement("div"),name=document.createElement("span"),stop=document.createElement("button");row.className="who";name.textContent=x.name;if(x.pending){var m=document.createElement("small");m.textContent="Invitation sent";name.append(m);}
 stop.type="button";stop.className="btn sm";stop.textContent="Stop sharing";
