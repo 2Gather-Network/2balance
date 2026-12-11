@@ -337,7 +337,7 @@ items.forEach(function(x){var b=document.createElement("button");b.type="button"
 p.append(cols);btn.parentNode.append(p);btn.setAttribute("aria-expanded","true");}
 function dots(c,w,can){var act=document.createElement("div"),b=document.createElement("button");act.className="gact";b.type="button";b.className="gdots";b.textContent="\u22EF";b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","More for this intention");
 var items=[["Edit intention","pen",function(){if(c.answers)cache(c.card,{answers:c.answers,completedAt:c.completedAt||""});location.href="/intentions/"+code+"/"+c.card+"#edit";}]];
-if(c.completedAt)TIPS.forEach(function(t){items.push([t[0],t[1],function(){tip(w,t[0],t[2]);}]);});if(can)items.push(["Archive intention","box",function(){archive(c);}]); if(canTag)items.push(["Tag category","tag",function(){openTag(c);}]);
+if(can)items.push(["Archive intention","box",function(){archive(c);}]); if(canTag)items.push(["Tag category","tag",function(){openTag(c);}]);
 b.onclick=function(e){e.stopPropagation();openMenu(c,w,b,items);};act.append(b);w.firstChild.append(act);}
 document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest(".gact,.gpanel")))closeMenus();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus();});
