@@ -123,7 +123,7 @@ $("card").hidden=true;$("invite").hidden=true;window.scrollTo(0,0);}
 
 function toSteps(){editing=true;n=0;if(!who)done=false;show();keepDraft();}
 
-var ITEMS=[["My intention:","whatToCreate"],["I would feel","feelingToday"],["Why?","permission"],["Who do I need to become?","shareBecome"],["What I noticed:","skillInvites"],["Potential limits:","mayNotice"],["Where do I need to grow?","grow"],["Support","support"]];
+var ITEMS=[["My intention:","whatToCreate"],["I would feel","feelingToday"],["Why?","permission"],["Who do I need to become?","shareBecome"],["What I noticed:","skillInvites"],["Potential limits:","mayNotice"],["When did you last have it? What helped?","capacityHad"],["Where do I need to grow?","grow"],["Support","support"]];
 var PEN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 var GROW=[["Skill:","skillAnswer","skillStep"],["Capacity:","capacityAnswer","capacityStep"],["Inner work:","innerAnswer","innerStep"]];
 function line(host,label,text){var p=document.createElement("p");if(label){var k=document.createElement("span");k.className="k";k.textContent=label+" ";p.append(k);}p.append(text);host.append(p);}
