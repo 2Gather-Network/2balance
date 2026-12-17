@@ -372,11 +372,12 @@ row.append(name,open);b.append(row,body);});}
 function withMe(){wait(true);call("getSharedIntentions",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");drawWithMe(r.people||[]);}).catch(function(){wait(false);note("We could not load what is shared with you.");});}
 function readers(){var had=cached("readers");if(had)drawReaders(had);wait(true);call("getIntentionReaders",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");cache("readers",r.readers);drawReaders(r.readers);}).catch(function(){wait(false);note("We could not load who you share with.");});}
 
+function carryIn(){var c=ls(function(){var x=JSON.parse(localStorage.getItem("cw-bal-carry")||"null");localStorage.removeItem("cw-bal-carry");return x;});if(!c||!c.v||!(Date.now()-c.at<3600000)||F.presentTo.value||F.feelingToday.value)return;F.presentTo.value=VERBS[0];F.feelingToday.value=c.v;touch(F.feelingToday);feelName();drawPresent();}
 if(!who){
 if(code){location.replace("/signin/?next="+encodeURIComponent(location.pathname));return;}
 var d=draft();
 if(d){card=d.card||"";put(d.v||{});n=Math.min(d.step||0,S.length-1);done=!!d.done;}
-form();if(done)result();else show();
+form();if(!d)carryIn();if(done)result();else show();
 return;}
 
 readOnly();
@@ -414,6 +415,6 @@ return;}
 var kept=cached("list");if(kept&&kept.cards&&(kept.cards.length||(kept.archived||[]).length)){code=kept.code;topButton();}
 if(who&&!code)wait(true);
 call("getIntentions",{}).then(function(r){wait(false);if(r&&r.status==="ok"){cache("list",r);if(r.cards.length||(r.archived||[]).length){code=r.code;topButton();}}}).catch(function(){wait(false);});
-form();show();
+form();carryIn();show();
 })();
 </script><script>(function(){var b=document.getElementById("pageshare"),s=document.createElement("script");s.src="https://2gather.network/nav/share-panel.js?v=1";s.onload=function(){b.hidden=false;};document.head.appendChild(s);b.onclick=function(){var open=b.getAttribute("aria-expanded")!=="true";window.cwSharePanel({after:b.parentNode,url:"https://2balance.network/intentions",title:"Explore and set an intention",text:"Take a few minutes to set an intention for what you want:",onClose:function(){b.setAttribute("aria-expanded","false");}});b.setAttribute("aria-expanded",String(open));};})();</script></body></html>
