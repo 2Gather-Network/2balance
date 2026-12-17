@@ -317,7 +317,7 @@ function connectPage(){
  app.classList.add("cen");app.innerHTML=h;
  app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];TELL=false;MINE.connMore=MINE.connMore===v?"":v;save(MINE);connectPage();});});
  var tb=document.getElementById("tell");if(tb)tb.addEventListener("click",function(){TELL=!TELL;connectPage();});
- var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(onePage);});
+ var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(me()?whenPage:joinPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});var ub=document.getElementById("upsave");if(ub)ub.addEventListener("click",function(){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());});
  clearTimeout(window._cwNextT);var nr=document.getElementById("nextrow");if(nr){var calm=false;try{calm=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}window._cwNextT=setTimeout(function(){if(document.documentElement.contains(nr))nr.style.visibility="";},calm?0:4300);}
 }
