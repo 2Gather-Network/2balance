@@ -322,17 +322,17 @@ function connectPage(){
 }
 var ONEB=["That sounds good","Not sure yet","I have a question"],ONEA="";
 function onePage(){
- var h='<p class="stmt">Here it is just you and us. Our side of the conversation has a memory, so the more time you spend with us, the better we get at serving you the way you want to be served.</p><h1 class="q" style="margin:18px 0 22px">Is that okay?</h1><div class="opts pills">'+ONEB.map(function(x,i){return '<button type="button" class="opt'+(ONEA===x?" on":"")+'" data-o="'+i+'">'+x+'</button>';}).join("")+'</div>';
+ var h='<p class="stmt">We\'re here with you and we remember only what you choose to share, so we can keep exploring together whenever you come back.</p><p class="stmt">What you share here is yours. It stays private and secure, and nobody outside 2Balance can see your answers. We use them only for what you choose.</p><p class="stmt">Some of what we offer can use AI, only when you want it. Whenever it could help, we ask first, and you choose yes or no each time.</p><h1 class="q" style="margin:18px 0 22px">Would you like to keep going?</h1><div class="opts pills">'+ONEB.map(function(x,i){return '<button type="button" class="opt'+(ONEA===x?" on":"")+'" data-o="'+i+'">'+x+'</button>';}).join("")+'</div>';
  if(ONEA===ONEB[1])h+='<p class="stmt" style="margin-top:18px">It is okay to take your time. You can keep going and see how it feels, or come back later.</p><div class="stack"><button class="btn ghost" type="button" id="keep">Keep going</button><button class="btn ghost" type="button" id="rem">Send me a reminder</button></div>';
  else if(ONEA===ONEB[2])h+='<p class="stmt" style="margin-top:18px">Remembering means you do not have to start over each time you come back. We only remember what you choose to share here.</p>';
  app.classList.add("cen");app.innerHTML=h;
- app.querySelectorAll(".opt[data-o]").forEach(function(b){b.addEventListener("click",function(){var v=ONEB[+b.getAttribute("data-o")];if(v===ONEB[0]){ONEA=v;go(joinPage);return;}ONEA=ONEA===v?"":v;onePage();addBack();});});
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(joinPage);});
+ app.querySelectorAll(".opt[data-o]").forEach(function(b){b.addEventListener("click",function(){var v=ONEB[+b.getAttribute("data-o")];if(v===ONEB[0]){ONEA=v;go(me()?whenPage:joinPage);return;}ONEA=ONEA===v?"":v;onePage();addBack();});});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(me()?whenPage:joinPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var JOINB=["Yes, join","Tell me more","I have a question"],JOINA="",JOINQ={q:"",n:"",e:"",sent:""};
 function joinPage(){
- var h='<p class="stmt">What you share here stays between you and us. It is secure. Nobody outside can see your answers in 2Balance. We never use your answers for anything beyond what you need.</p><p class="stmt">Some of what we do can use AI. It is here if you want it and never everywhere. Whenever it could help, we will ask first, and you can say yes or no each time.</p>';
+ var h='';
  if(me())h+='<div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
  else{h+='<h1 class="q" style="margin:18px 0 22px">If this feels right to you, would you like to join 2Balance and save what you share?</h1><div class="opts pills">'+JOINB.map(function(x,i){return '<button type="button" class="opt'+(JOINA===x?" on":"")+'" data-j="'+i+'">'+x+'</button>';}).join("")+'</div>';
   if(JOINA===JOINB[1])h+='<p class="stmt" style="margin-top:18px">Joining gives you your own 2Balance account, so what you share is saved and waiting for you next time. You can also answer the questions first without joining, and we will ask again at the end.</p><div class="stack"><button class="btn ghost" type="button" id="keep">Keep going</button></div>';
