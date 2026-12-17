@@ -229,7 +229,7 @@ function lookUp(){var id=me();if(!id)return;looking=true;wait(true);
 document.addEventListener("visibilitychange",function(){if(document.hidden)flush();});
 window.addEventListener("pagehide",flush);
 var fwd=[];
-var STEPS={savePage:savePage,whenPage:whenPage,welcomePage:welcomePage,connectPage:connectPage,onePage:onePage,joinPage:joinPage,startWith:startWith,dive:dive,explorePickPage:explorePickPage,needQsPage:needQsPage,areaQsPage:areaQsPage,feelPage:feelPage,explorePage:explorePage,askedPage:askedPage,feelWhatPage:feelWhatPage,optionsPage:optionsPage,finalPage:finalPage,readyPage:readyPage,startYes:startYes,startLater:startLater,startNudge:startNudge,nudgeBuddy:nudgeBuddy,buddyScript:buddyScript,buddyIdeal:buddyIdeal,buddyWilling:buddyWilling,nudgeKind:nudgeKind,nudgeSmaller:nudgeSmaller,nudgeOther:nudgeOther,invite:invite,notNow:notNow,remind:remind,donePage:donePage};function tHref(l){return "/?t="+encodeURIComponent(JSON.stringify(l.map(function(t){return [t[0].name,t[1]];})));}function tDec(){try{var m=/[?&]t=([^&]+)/.exec(location.search);if(!m)return null;var a=JSON.parse(decodeURIComponent(m[1])),o=[];for(var i=0;i<a.length;i++){var f=STEPS[a[i][0]];if(!f)return null;o.push([f,a[i][1]===null?undefined:a[i][1]]);}return o.length?o:null;}catch(e){return null;}}function plain(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return false;e.preventDefault();return true;}
+var STEPS={savePage:savePage,whenPage:whenPage,welcomePage:welcomePage,connectPage:connectPage,onePage:onePage,joinPage:joinPage,startWith:startWith,dive:dive,explorePickPage:explorePickPage,offerPage:offerPage,needQsPage:needQsPage,areaQsPage:areaQsPage,feelPage:feelPage,explorePage:explorePage,askedPage:askedPage,feelWhatPage:feelWhatPage,optionsPage:optionsPage,finalPage:finalPage,readyPage:readyPage,startYes:startYes,startLater:startLater,startNudge:startNudge,nudgeBuddy:nudgeBuddy,buddyScript:buddyScript,buddyIdeal:buddyIdeal,buddyWilling:buddyWilling,nudgeKind:nudgeKind,nudgeSmaller:nudgeSmaller,nudgeOther:nudgeOther,invite:invite,notNow:notNow,remind:remind,donePage:donePage};function tHref(l){return "/?t="+encodeURIComponent(JSON.stringify(l.map(function(t){return [t[0].name,t[1]];})));}function tDec(){try{var m=/[?&]t=([^&]+)/.exec(location.search);if(!m)return null;var a=JSON.parse(decodeURIComponent(m[1])),o=[];for(var i=0;i<a.length;i++){var f=STEPS[a[i][0]];if(!f)return null;o.push([f,a[i][1]===null?undefined:a[i][1]]);}return o.length?o:null;}catch(e){return null;}}function plain(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return false;e.preventDefault();return true;}
 function same(a,b){return a&&b&&a[0]===b[0]&&JSON.stringify(a[1])===JSON.stringify(b[1]);}
 function go(fn,arg){if(fwd.length&&same(fwd[0],[fn,arg]))fwd.shift();else fwd=[];hist.push([cur,curArg]);cur=fn;curArg=arg;render();}
 function back(){var h=hist.pop();if(h){fwd.unshift([cur,curArg]);cur=h[0];curArg=h[1];render();}}
@@ -249,7 +249,7 @@ function syncStack(){if(popping)return;var s=hist.length;try{if(!stackSet){stack
 function stepHold(){if(me())return;try{if(localStorage.getItem(HELD))hold();}catch(e){}}
 window.addEventListener("popstate",function(e){var t=e.state&&typeof e.state.bs==="number"?e.state.bs:null;if(t===null)return;popping=true;try{while(hist.length>t&&hist.length)back();while(hist.length<t&&fwd.length)forward();}finally{popping=false;}lastS=hist.length;});
 function addBack(){if(!hist.length||document.getElementById("back"))return;var r=app.querySelector(".row");if(!r){r=document.createElement("div");r.className=cur===connectPage?"row wfade":"row";app.appendChild(r);}var b=document.createElement("button");b.type="button";b.id="back";b.className="btn ghost";b.textContent="Back";b.addEventListener("click",function(){if(history.state&&history.state.bs===hist.length)history.back();else back();});r.insertBefore(b,r.firstChild);}
-function crumbName(fn,arg){if(fn===savePage)return "Save";if(fn===whenPage)return "Explore";if(fn===welcomePage)return "Welcome";if(fn===connectPage||fn===onePage||fn===joinPage)return "";if(fn===startWith)return "Begin";if(fn===dive)return "Right now";if(fn===explorePickPage)return "Explore more";if(fn===needQsPage)return needTitle(need(arg));if(fn===areaQsPage)return words(row(arg));if(fn===feelPage)return "How do you feel about…";if(fn===explorePage)return "Explore";if(fn===askedPage)return "A closer look";if(fn===feelWhatPage)return "What I would like to feel";if(fn===optionsPage)return words(row(arg));if(fn===finalPage)return "Next 5 minutes";if(fn===readyPage)return "";if(fn===startYes)return "";if(fn===startLater)return "";if(fn===startNudge)return "";if(fn===nudgeBuddy)return "";if(fn===buddyScript)return "";if(fn===buddyIdeal)return "";if(fn===buddyWilling)return "";if(fn===nudgeKind)return "";if(fn===nudgeSmaller)return "";if(fn===nudgeOther)return "";if(fn===invite)return "";if(fn===notNow)return "";if(fn===remind)return "Email reminder";return "Thank you";}
+function crumbName(fn,arg){if(fn===savePage)return "Save";if(fn===whenPage)return "Explore";if(fn===welcomePage)return "Welcome";if(fn===connectPage||fn===onePage||fn===joinPage)return "";if(fn===startWith)return "Begin";if(fn===dive)return "Right now";if(fn===explorePickPage)return "Explore more";if(fn===needQsPage)return needTitle(need(arg));if(fn===areaQsPage)return words(row(arg));if(fn===feelPage)return "How do you feel about…";if(fn===explorePage)return "Explore";if(fn===askedPage)return "A closer look";if(fn===feelWhatPage)return "What I would like to feel";if(fn===optionsPage)return words(row(arg));if(fn===offerPage)return "";if(fn===finalPage)return "Next 5 minutes";if(fn===readyPage)return "";if(fn===startYes)return "";if(fn===startLater)return "";if(fn===startNudge)return "";if(fn===nudgeBuddy)return "";if(fn===buddyScript)return "";if(fn===buddyIdeal)return "";if(fn===buddyWilling)return "";if(fn===nudgeKind)return "";if(fn===nudgeSmaller)return "";if(fn===nudgeOther)return "";if(fn===invite)return "";if(fn===notNow)return "";if(fn===remind)return "Email reminder";return "Thank you";}
 function drawRail(){var e=document.getElementById("rail"),R=load(),p=sectionKeys(),k=cur===needQsPage||cur===areaQsPage?curArg:"",i=p.indexOf(k);if(p.length<2||i<0){e.innerHTML="";return;}var did=R.areasDone||[];
  e.innerHTML='<div class="rdots">'+p.map(function(a,j){var d=did.indexOf(a)>-1,n=sectionTitle(a);return '<button type="button" class="rdot'+(j===i?" now":"")+(d?" did":"")+'" data-a="'+a+'" aria-label="'+esc(n)+(d?", finished":"")+'"'+(j===i?' aria-current="step"':'')+'>'+(need(a)?NE[need(a).n]:ico(a,18))+(d?'<span class="rchk" aria-hidden="true">✓</span>':'')+'</button>';}).join("")+'</div><p class="rname">'+(i+1)+' of '+p.length+'</p>';
  e.querySelectorAll(".rdot").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-a");if(a===k)return;R.exp=R.exp||{};R.exp[a]="Yes";save(R);goSection(a);});});}
@@ -473,7 +473,7 @@ function dive(){
 }
 function explorePickPage(){
  var R=load();R.exp=R.exp||{};
- function first(){var f=sectionKeys()[0];if(f)goSection(f);else go(finalPage);}
+ function first(){var f=sectionKeys()[0];if(f)goSection(f);else go(donePage);}
  var any=sectionKeys().length>0;
  app.innerHTML='<h1 class="q">Which would you like to explore a little more?</h1><div class="qb"><h2>What I do</h2><div class="chks">'+NEEDS.map(function(N){return '<label class="chk"><input type="checkbox" data-a="'+N.k+'"'+(R.exp[N.k]==="Yes"?" checked":"")+'><span><span style="margin-right:6px">'+NE[N.n]+'</span>'+esc(needTitle(N))+'</span></label>';}).join("")+'</div></div><div class="qb"><h2>What I notice in myself</h2><div class="chks">'+ROWS.map(function(r){return '<label class="chk"><input type="checkbox" data-a="'+r.k+'"'+(R.exp[r.k]==="Yes"?" checked":"")+'><span>'+nm(r)+'</span></label>';}).join("")+'</div></div><div class="row"><button class="btn" type="button" id="next"'+(any?'':' style="display:none"')+'>Continue</button></div>';
  app.querySelectorAll(".chk input").forEach(function(c){c.addEventListener("change",function(){R.exp[c.getAttribute("data-a")]=c.checked?"Yes":"No";save(R);document.getElementById("next").style.display=sectionKeys().length?"":"none";});});
@@ -483,7 +483,7 @@ function needQsPage(k){
  var N=need(k),R=load();flow(k).explore=N.x.slice();
  app.innerHTML='<h1>'+NE[N.n]+' '+esc(needAsk(N))+'</h1><div id="optshost"></div><div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
  optionsPage(k);
- document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);save(R);var nx=nextExplore(k);if(nx)goSection(nx);else go(finalPage);});
+ document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);save(R);go(offerPage,k);});
 }
 function areaQsPage(k){
  var r=row(k),R=load(),D=dv(k);
@@ -510,7 +510,7 @@ function areaQsPage(k){
    var o=app.querySelector('[data-q="'+qi+'"][data-other], .chk .oth[data-q="'+qi+'"]');
    if(o)o.addEventListener(o.tagName==="INPUT"?"change":"click",function(){if(o.tagName==="INPUT")o.checked=false;ownBox(qi,function(v){if(D.own[qi].indexOf(v)<0&&q.l.indexOf(v)<0)D.own[qi].push(v);toggle(v,true);draw();});});
   });
-  document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);D.need=needWords(k);save(R);var nx=nextExplore(k);if(nx)goSection(nx);else go(finalPage);});
+  document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);D.need=needWords(k);save(R);go(offerPage,k);});
  }
  draw();
 }
@@ -520,7 +520,7 @@ function feelWhatPage(k){
  var r=row(k),R=load(),D=dv(k);
  app.innerHTML='<h1 class="q">What would you like to feel?</h1><div class="opts pills">'+ALLN.map(function(n,i){var x=FE[n];return '<button type="button" class="opt'+(D.feels.indexOf(x)>-1?" on":"")+'" data-i="'+i+'">'+NE[n]+' '+esc(x)+'</button>';}).join("")+'</div><div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
  app.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){var v=FE[ALLN[+b.getAttribute("data-i")]],i=D.feels.indexOf(v);if(i>-1)D.feels.splice(i,1);else D.feels.push(v);D.need=D.feels.map(function(x){return NEEDOF[x];}).join("|");save(R);feelWhatPage(k);});});
- document.getElementById("next").addEventListener("click",function(){flow(k).explore=[];go(D.feels.length?explorePage:finalPage,k);});
+ document.getElementById("next").addEventListener("click",function(){flow(k).explore=[];go(D.feels.length?explorePage:donePage,k);});
 }
 function orList(a){return a.length<3?a.join(" or "):a.slice(0,-1).join(", ")+", or "+a[a.length-1];}
 function askedBefore(k,key){var f=MINE.flow||{};return Object.keys(f).some(function(j){if(j===k)return false;var F=f[j];return ((F.opts&&F.opts[key])||[]).length||((F.branch&&F.branch[key])||[]).length;});}
@@ -531,7 +531,7 @@ function explorePage(k){
  var h=one?'<h1 class="q">Would you like to explore '+esc(youize(lab(D.feels[0])).replace(/^how you like to/,"how you like to"))+'?</h1>':'<h1 class="q">Would you like to explore these?</h1><div class="chks">'+D.feels.map(function(x,i){return '<label class="chk"><input type="checkbox" data-i="'+i+'"'+(F.explore.indexOf(x)>-1?" checked":"")+'><span>'+NE[NEEDOF[x]]+' '+esc(lab(x))+'</span></label>';}).join("")+'</div>';
  app.innerHTML=h+'<div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
  app.querySelectorAll('.chk input').forEach(function(c){c.addEventListener("change",function(){var v=D.feels[+c.getAttribute("data-i")],i=F.explore.indexOf(v);if(c.checked&&i<0)F.explore.push(v);if(!c.checked&&i>-1)F.explore.splice(i,1);});});
- document.getElementById("next").addEventListener("click",function(){if(one)F.explore=[D.feels[0]];go(F.explore.length?optionsPage:finalPage,k);});
+ document.getElementById("next").addEventListener("click",function(){if(one)F.explore=[D.feels[0]];go(F.explore.length?optionsPage:donePage,k);});
 }
 var _gpMethodPicked={};
   function gpBlock(title, hint, body){
@@ -785,6 +785,11 @@ var SPENDX={"Dog walking":"walking the dog","Trading Cards":"collecting trading 
 Object.keys(RECS).forEach(function(c){RECS[c].forEach(function(x){if(!CATOF[x])CATOF[x]=c;});});
 function spendLow(v){return v.replace(/\b([A-Z][a-z]+)\b/g,function(w){return /^(Brazilian|Thai|Jiu|Jitsu)$/.test(w)?w:w.toLowerCase();});}
 function spend(v){if(v==="+ Other"||/^spend time/i.test(v))return v;var t=SPEND[v]||SPENDX[v];if(!t){if(/ing\b/i.test(v))t=spendLow(v);else if(CATOF[v]&&SPENDV[CATOF[v]])t=SPENDV[CATOF[v]]+" "+spendLow(v);else t="on "+v.charAt(0).toLowerCase()+v.slice(1);}var s="Spend time "+t;if(EMO[v]&&!EMO[s])EMO[s]=EMO[v];return s;}
+function offerPage(k){
+ var nx=nextExplore(k);
+ app.innerHTML='<h1 class="q">Would you like to create an intention?</h1><div class="opts pills"><button type="button" class="opt" data-o="yes">Yes</button><button type="button" class="opt" data-o="no">Not now</button></div>';
+ app.querySelectorAll("button[data-o]").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("data-o")==="yes"){finish();location.href="/intentions/";return;}if(nx)goSection(nx);else go(donePage);});});
+}
 function finalPage(){
  var F=flow("needs"),pool=[];
  var DOIT={"With nature":"Be in nature","With animals":"Spend time with an animal","With something I believe in":"Spend time with something I believe in"};
