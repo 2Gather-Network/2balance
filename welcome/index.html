@@ -312,13 +312,13 @@ var DK=["body","feel","energy","mind"],DN={body:"body",feel:"feelings",energy:"e
 function connectPage(){
  var C=MINE.conn||{},a=MINE.connMore||"",aff=DK.filter(function(k){return C[k];}).map(function(k){return DN[k];});
  var lst=aff.length<3?aff.join(" and "):aff.slice(0,-1).join(", ")+", and "+aff[aff.length-1],h;
- var ICR='<div style="display:flex;justify-content:center;gap:28px;margin:26px 0 8px">'+FIRSTP.map(function(p){return '<span style="display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;box-sizing:content-box;padding-bottom:4px;border-bottom:3px solid '+(C[p[0]]?'#000':'transparent')+'" title="'+esc(p[1])+'">'+icoP(p[0],30)+'</span>';}).join("")+'</div>';
+ var ICR='<div style="display:flex;justify-content:center;gap:28px;margin:36px 0 8px">'+FIRSTP.map(function(p){return '<span style="display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;box-sizing:content-box;padding-bottom:4px;border-bottom:3px solid '+(C[p[0]]?'#000':'transparent')+'" title="'+esc(p[1])+'">'+icoP(p[0],30)+'</span>';}).join("")+'</div>';
  if(aff.length){h='<h1 class="q" style="margin:0 0 22px">In relation to your '+esc(lst)+', are you game to go deeper?</h1><div class="opts pills">'+MORE.map(function(x,i){return '<button type="button" class="opt'+(a===x?" on":"")+'" data-m="'+i+'">'+esc(i?"Not now":x)+'</button>';}).join("")+'</div>'+ICR;}
  else h='<p class="stmt" style="margin:0">Welcome. We built 2Balance as a space for you to rest, explore, and connect with five of your life\'s dimensions. At 2Balance, we encourage and support each person\'s pursuit of awareness and connection with all five of these life dimensions.</p>';
  if(aff.length&&a===MORE[1])h+='<p class="stmt wfade" style="margin-top:18px">Thank you for being here with us. If you\'d like to come back later, we can send you an email reminder.</p><div class="stack wfade wfade2"><button class="btn ghost" type="button" id="rem">Send me a reminder</button>'+(me()?'':'<button class="btn ghost" type="button" id="upsave">Sign up to save</button>')+'</div>';
- h+='<div class="row" id="nextrow">'+(aff.length?'':'<button class="btn" type="button" id="next">Continue</button>')+'</div>';
+ h+='<div class="row" id="nextrow">'+(aff.length&&a!==MORE[0]?'':'<button class="btn" type="button" id="next">Continue</button>')+'</div>';
  app.classList.add("cen");app.innerHTML=h;
- app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];MINE.connMore=v===MORE[0]||MINE.connMore!==v?v:"";save(MINE);if(v===MORE[0]){go(me()?whenPage:joinPage);return;}connectPage();});});
+ app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];MINE.connMore=v===MORE[0]||MINE.connMore!==v?v:"";save(MINE);connectPage();});});
  var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(me()?whenPage:joinPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});var ub=document.getElementById("upsave");if(ub)ub.addEventListener("click",function(){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());});
 }
