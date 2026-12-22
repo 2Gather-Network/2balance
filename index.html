@@ -180,8 +180,11 @@ function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stMoreConnectedWanted"]=MINE.connMore||"";
  o["1stSurroundingsFeelsNow"]=sr?LV[sr-1]:"";
  o["1stLastThoughtAboutSurroundings"]=MINE.when.surr||"";
- CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});}
+ CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});
+ var DB=(MINE.deep&&MINE.deep.body)||[];BODYQ.forEach(function(n,i){o[n]=DB[i]>0?String(DB[i]):"";});}
+var BODYQ=["1stBodyFeelsRightNow","1stBodyAboutBody","1stBodyAboutHealth","1stBodyStrength"];
 function welcomeFill(take){var v;
+ BODYQ.forEach(function(n,i){v=parseInt(take(n),10);if(v>=1&&v<=4){MINE.deep=MINE.deep||{};MINE.deep.body=MINE.deep.body||[];if(!MINE.deep.body[i])MINE.deep.body[i]=v;}});
  if((v=take("1stConnectedWithNow"))){MINE.conn={};v.split("|").forEach(function(w){CONNP.forEach(function(p){if(p[1]===w.trim())MINE.conn[p[0]]=true;});});}
  if((v=take("1stMoreConnectedWanted")))MINE.connMore=v;
  if((v=take("1stSurroundingsFeelsNow"))&&LV.indexOf(v)>-1)MINE.rate.surr=LV.indexOf(v)+1;
