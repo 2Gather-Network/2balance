@@ -183,12 +183,10 @@ function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stLastThoughtAboutSurroundings"]=MINE.when.surr||"";
  CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});
  NEEDR.forEach(function(d){var n=(MINE.needs||{})[d[0]];o["1stNeed"+d[2]]=n>0?String(n):"";});SKILLS.forEach(function(d){o["1stSkill"+d[0].charAt(0).toUpperCase()+d[0].slice(1)]=(MINE.skills||{})[d[0]]||"";});
- var DB=(MINE.deep&&MINE.deep.body)||[];BODYQ.forEach(function(n,i){o[n]=DB[i]>0?String(DB[i]):"";});}
-var BODYQ=["1stBodyFeelsRightNow","1stBodyAboutBody","1stBodyAboutHealth","1stBodyStrength"];
+ }
 function welcomeFill(take){var v;
  NEEDR.forEach(function(d){v=parseInt(take("1stNeed"+d[2]),10);if(v>=1&&v<=4){MINE.needs=MINE.needs||{};if(!MINE.needs[d[0]])MINE.needs[d[0]]=v;}});
  SKILLS.forEach(function(d){v=take("1stSkill"+d[0].charAt(0).toUpperCase()+d[0].slice(1));if(v&&[d[2],MID,d[3]].indexOf(v)>-1){MINE.skills=MINE.skills||{};if(!MINE.skills[d[0]])MINE.skills[d[0]]=v;}});
- BODYQ.forEach(function(n,i){v=parseInt(take(n),10);if(v>=1&&v<=4){MINE.deep=MINE.deep||{};MINE.deep.body=MINE.deep.body||[];if(!MINE.deep.body[i])MINE.deep.body[i]=v;}});
  if((v=take("1stConnectedWithNow"))){MINE.conn={};v.split("|").forEach(function(w){CONNP.forEach(function(p){if(p[1]===w.trim())MINE.conn[p[0]]=true;});});}
  if((v=take("1stMoreConnectedWanted")))MINE.connMore=v;
  if((v=take("1stSurroundingsFeelsNow"))&&LV.indexOf(v)>-1)MINE.rate.surr=LV.indexOf(v)+1;
@@ -251,7 +249,7 @@ function fitIcons(){app.querySelectorAll("svg.ico:not([data-fit])").forEach(func
 new MutationObserver(function(){addBack();addFwd();gateNext();fitIcons();}).observe(app,{childList:true,subtree:true});
 app.addEventListener("input",gateNext);
 app.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-m]");if(!b)return;var n=document.getElementById("m-"+b.getAttribute("data-m"));if(!n)return;n.hidden=!n.hidden;b.setAttribute("aria-expanded",n.hidden?"false":"true");});
-function fmHash(){try{var R=load(),C=R.conn||{},n=DK.filter(function(k){return C[k]&&DQ[k].length;}).length,m=!!me(),L=[welcomePage,connectPage],p;if(!m)L.push(joinPage);for(var j=0;j<n;j++)L.push("d"+j);if(!m)L.push(savePage);p=(cur===deepPage||cur===whenPage)?L.indexOf("d"+Math.min(R.di||0,n-1)):L.indexOf(cur);history.replaceState(history.state,"",location.pathname+location.search+(p>-1?"#"+(p+1)+"of"+L.length:""));}catch(e){}}
+function fmHash(){try{var R=load(),C=R.conn||{},n=DK.filter(function(k){return C[k]&&DQ[k].length;}).length,m=!!me(),L=[welcomePage,connectPage],p;for(var j=0;j<n;j++)L.push("d"+j);if(!m)L.push(joinPage);if(!m)L.push(savePage);p=(cur===deepPage||cur===whenPage)?L.indexOf("d"+Math.min(R.di||0,n-1)):L.indexOf(cur);history.replaceState(history.state,"",location.pathname+location.search+(p>-1?"#"+(p+1)+"of"+L.length:""));}catch(e){}}
 function render(){app.classList.remove("cen");cur(curArg);addBack();addFwd();drawCrumbs();drawRail();syncStack();fmHash();stepHold();window.scrollTo(0,0);}
 var lastS=0,popping=false,stackSet=false;
 function syncStack(){if(popping)return;var s=hist.length;try{if(!stackSet){stackSet=true;history.replaceState({bs:0},"");for(var i=1;i<=s;i++)history.pushState({bs:i},"");}else if(s>lastS)history.pushState({bs:s},"");else history.replaceState({bs:s},"");}catch(e){}lastS=s;}
@@ -315,7 +313,7 @@ function welcomePage(){
  document.getElementById("come").addEventListener("click",function(){try{localStorage.setItem(WELC,"1");}catch(e){}fmStat("welcome_in");hist=[];go(connectPage);});
 }
 var MORE=["Yes","Not right now"];
-var DK=["body","feel","energy","mind"],DN={body:"body",feel:"feelings",energy:"energy",mind:"mind"};
+var DK=["body","feel","energy","mind","imag"],DN={body:"body",feel:"feelings",energy:"energy",mind:"mind",imag:"imagination"};
 function connectPage(){
  var C=MINE.conn||{},a=MINE.connMore||"",aff=DK.filter(function(k){return C[k];}).map(function(k){return DN[k];});
  var lst=aff.length<3?aff.join(" and "):aff.slice(0,-1).join(", ")+", and "+aff[aff.length-1],h;
@@ -326,21 +324,22 @@ function connectPage(){
  h+='<div class="row" id="nextrow">'+(aff.length&&a!==MORE[0]?'':'<button class="btn" type="button" id="next">Continue</button>')+'</div>';
  app.classList.add("cen");app.innerHTML=h;
  app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];MINE.connMore=v===MORE[0]||MINE.connMore!==v?v:"";save(MINE);connectPage();});});
- var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(me()?whenPage:joinPage);});
+ var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(whenPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});var ub=document.getElementById("upsave");if(ub)ub.addEventListener("click",function(){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());});
 }
 var SHOWTHUMBS=false,DLV=["Needs significant attention","Needs some improvement","Doing well","Thriving and modeling"],LASTN=0;
-var DQ={body:["physically right now?","<i>about</i> your body?","about your health?","strength"],feel:[],energy:[],mind:[]};
+var DQ={body:["Energy level","Strength","Flexibility","Health","Vitality","Relationship with your body","Appearance","Attractiveness","Contentment with it","Appreciation of it"],feel:["Connected","Aware","In touch","Appreciative","Sensitive","Accepting","Recognizing (Happy, Sad, Angry, Afraid)","Expressive","Responsive","Empathetic"],energy:["Quickly","Generously","Enthusiastically","Supportively","Actively","Relationally"],mind:["Curious","Capable","Clear-eyed","Discerning","Detail Oriented","Discriminating","Big Picture Oriented","Analytical","Reasoned","Expansive","Insightful","Perceptive","Intelligent","Articulate","Direct","Succinct","Humorous"],imag:["Expansive","Receptive","Open","Inviting","Unlimited","Creative","Responsive","Appreciative","Curious","Spiritual","Inspired","Motivated"]};
+var DH={body:"In relation to your physical body, on a scale of 1-4, how is your:",feel:"In relation to your feelings, on a scale 1-4, do you feel:",energy:"In relation to your responsiveness to the world, on a scale 1-4, do you engage:",mind:"In relation to your way of seeing the world, on a scale 1-4, are you:",imag:"In relation to your imagination, on a scale 1-4, do you feel:"};
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
- if(!ks.length){cur=needsRatePage;curArg="";if(!me())fmStat("six_done");render();return;}
+ if(!ks.length){cur=me()?needsRatePage:joinPage;curArg="";if(!me())fmStat("six_done");render();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
- var h='<div class="deepw"><div><h1 class="q" style="margin:0 0 18px">'+(i?"In relation to":"Starting with")+' your '+DN[k]+', on a scale 1-4 how do you feel:</h1><div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div>'
+ var h='<div class="deepw"><div><h1 class="q" style="margin:0 0 18px">'+DH[k]+'</h1><div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div>'
  +'<aside class="deepk" aria-label="Key"><div class="keybox">'+DLV.map(function(lb,j){return '<span class="kit'+(LASTN===j+1?" hi":"")+'"><span class="kc">'+(j+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div></aside></div>'
  +'<div class="row">'+(A.some(function(x){return x;})?'<button class="btn" type="button" id="dnext">Continue</button>':'')+'</div>';
  app.innerHTML=h;window.scrollTo(0,y);fmHash();
  app.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var qi=+b.getAttribute("data-q"),n=+b.getAttribute("data-v");A[qi]=A[qi]===n?0:n;LASTN=A[qi];save(R);deepPage();});});
- var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(i<ks.length-1){R.di=i+1;deepPage();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(needsRatePage);});
+ var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(i<ks.length-1){R.di=i+1;deepPage();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?needsRatePage:joinPage);});
 }
 var ONEB=["That sounds good","Not sure yet","I have a question"],ONEA="";
 function onePage(){
@@ -348,8 +347,8 @@ function onePage(){
  if(ONEA===ONEB[1])h+='<p class="stmt" style="margin-top:18px">It is okay to take your time. You can keep going and see how it feels, or come back later.</p><div class="stack"><button class="btn ghost" type="button" id="keep">Keep going</button><button class="btn ghost" type="button" id="rem">Send me a reminder</button></div>';
  else if(ONEA===ONEB[2])h+='<p class="stmt" style="margin-top:18px">Remembering means you do not have to start over each time you come back. We only remember what you choose to share here.</p>';
  app.classList.add("cen");app.innerHTML=h;
- app.querySelectorAll(".opt[data-o]").forEach(function(b){b.addEventListener("click",function(){var v=ONEB[+b.getAttribute("data-o")];if(v===ONEB[0]){ONEA=v;go(me()?whenPage:joinPage);return;}ONEA=ONEA===v?"":v;onePage();addBack();});});
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(me()?whenPage:joinPage);});
+ app.querySelectorAll(".opt[data-o]").forEach(function(b){b.addEventListener("click",function(){var v=ONEB[+b.getAttribute("data-o")];if(v===ONEB[0]){ONEA=v;go(whenPage);return;}ONEA=ONEA===v?"":v;onePage();addBack();});});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(whenPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var JOINB=["Yes, join","Tell me more","I have a question"],JOINA="",JOINQ={q:"",n:"",e:"",sent:""};
@@ -361,14 +360,14 @@ function joinPage(){
   else if(JOINA===JOINB[2])h+=JOINQ.sent?'<p class="stmt" style="margin-top:18px">Thank you. We sent your question and will answer you at '+esc(JOINQ.sent)+'.</p><div class="stack"><button class="btn ghost" type="button" id="keep">Keep going</button></div>':'<div class="invite" style="margin-top:18px;text-align:left"><label class="elbl" for="jq">What would you like to know?</label><textarea id="jq" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #C9DFF3;border-radius:16px;resize:vertical">'+esc(JOINQ.q)+'</textarea><label class="elbl" for="jn" style="margin-top:14px">Your name</label><div class="eform"><input id="jn" type="text" autocomplete="name" value="'+esc(JOINQ.n)+'"></div><label class="elbl" for="je" style="margin-top:14px">Your email</label><div class="eform"><input id="je" type="email" autocomplete="email" inputmode="email" value="'+esc(JOINQ.e)+'"><button class="btn" type="button" id="jsend">Send</button></div><p class="emsg" id="jmsg" aria-live="polite"></p></div>';}
  app.classList.add("cen");app.innerHTML=h;
  app.querySelectorAll(".opt[data-j]").forEach(function(b){b.addEventListener("click",function(){var v=JOINB[+b.getAttribute("data-j")];if(v===JOINB[0]){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());return;}JOINA=JOINA===v?"":v;joinPage();addBack();});});
- var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(whenPage);});
+ var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(needsRatePage);});
  var js=document.getElementById("jsend");if(js){var jq=document.getElementById("jq"),jn=document.getElementById("jn"),je=document.getElementById("je"),jm=document.getElementById("jmsg");
   [jq,jn,je].forEach(function(x){x.addEventListener("input",function(){JOINQ.q=jq.value;JOINQ.n=jn.value;JOINQ.e=je.value;});});
   js.addEventListener("click",function(){var q=jq.value.trim(),nm=jn.value.trim(),em=je.value.trim();
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
    js.disabled=true;jm.textContent="Sending…";
    fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(whenPage);});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(needsRatePage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var RINFO={body:'How you notice and care for your body, where you live, who you spend time with, and what you surround yourself with.',feel:'What you feel and how emotions move through you.',energy:'How you notice what gives you energy (what lights you up) and what drains it (when you need to recover).',mind:'How you pay attention to yourself and the world around you, and how you notice yourself making decisions.',imag:'How you look at what\'s possible.'};

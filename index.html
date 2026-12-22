@@ -181,10 +181,8 @@ function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stSurroundingsFeelsNow"]=sr?LV[sr-1]:"";
  o["1stLastThoughtAboutSurroundings"]=MINE.when.surr||"";
  CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});
- var DB=(MINE.deep&&MINE.deep.body)||[];BODYQ.forEach(function(n,i){o[n]=DB[i]>0?String(DB[i]):"";});}
-var BODYQ=["1stBodyFeelsRightNow","1stBodyAboutBody","1stBodyAboutHealth","1stBodyStrength"];
+ }
 function welcomeFill(take){var v;
- BODYQ.forEach(function(n,i){v=parseInt(take(n),10);if(v>=1&&v<=4){MINE.deep=MINE.deep||{};MINE.deep.body=MINE.deep.body||[];if(!MINE.deep.body[i])MINE.deep.body[i]=v;}});
  if((v=take("1stConnectedWithNow"))){MINE.conn={};v.split("|").forEach(function(w){CONNP.forEach(function(p){if(p[1]===w.trim())MINE.conn[p[0]]=true;});});}
  if((v=take("1stMoreConnectedWanted")))MINE.connMore=v;
  if((v=take("1stSurroundingsFeelsNow"))&&LV.indexOf(v)>-1)MINE.rate.surr=LV.indexOf(v)+1;
@@ -311,7 +309,7 @@ function welcomePage(){
  document.getElementById("come").addEventListener("click",function(){try{localStorage.setItem(WELC,"1");}catch(e){}fmStat("welcome_in");hist=[];go(connectPage);});
 }
 var MORE=["Yes","Not right now"];
-var DK=["body","feel","energy","mind"],DN={body:"body",feel:"feelings",energy:"energy",mind:"mind"};
+var DK=["body","feel","energy","mind","imag"],DN={body:"body",feel:"feelings",energy:"energy",mind:"mind",imag:"imagination"};
 function connectPage(){
  var C=MINE.conn||{},a=MINE.connMore||"",aff=DK.filter(function(k){return C[k];}).map(function(k){return DN[k];});
  var lst=aff.length<3?aff.join(" and "):aff.slice(0,-1).join(", ")+", and "+aff[aff.length-1],h;
@@ -326,12 +324,13 @@ function connectPage(){
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});var ub=document.getElementById("upsave");if(ub)ub.addEventListener("click",function(){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());});
 }
 var SHOWTHUMBS=false,DLV=["Needs significant attention","Needs some improvement","Doing well","Thriving and modeling"],LASTN=0;
-var DQ={body:["physically right now?","<i>about</i> your body?","about your health?","strength"],feel:[],energy:[],mind:[]};
+var DQ={body:["Energy level","Strength","Flexibility","Health","Vitality","Relationship with your body","Appearance","Attractiveness","Contentment with it","Appreciation of it"],feel:["Connected","Aware","In touch","Appreciative","Sensitive","Accepting","Recognizing (Happy, Sad, Angry, Afraid)","Expressive","Responsive","Empathetic"],energy:["Quickly","Generously","Enthusiastically","Supportively","Actively","Relationally"],mind:["Curious","Capable","Clear-eyed","Discerning","Detail Oriented","Discriminating","Big Picture Oriented","Analytical","Reasoned","Expansive","Insightful","Perceptive","Intelligent","Articulate","Direct","Succinct","Humorous"],imag:["Expansive","Receptive","Open","Inviting","Unlimited","Creative","Responsive","Appreciative","Curious","Spiritual","Inspired","Motivated"]};
+var DH={body:"In relation to your physical body, on a scale of 1-4, how is your:",feel:"In relation to your feelings, on a scale 1-4, do you feel:",energy:"In relation to your responsiveness to the world, on a scale 1-4, do you engage:",mind:"In relation to your way of seeing the world, on a scale 1-4, are you:",imag:"In relation to your imagination, on a scale 1-4, do you feel:"};
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
  if(!ks.length){cur=me()?explorePickPage:savePage;curArg="";if(!me())fmStat("six_done");render();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
- var h='<div class="deepw"><div><h1 class="q" style="margin:0 0 18px">'+(i?"In relation to":"Starting with")+' your '+DN[k]+', on a scale 1-4 how do you feel:</h1><div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div>'
+ var h='<div class="deepw"><div><h1 class="q" style="margin:0 0 18px">'+DH[k]+'</h1><div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div>'
  +'<aside class="deepk" aria-label="Key"><div class="keybox">'+DLV.map(function(lb,j){return '<span class="kit'+(LASTN===j+1?" hi":"")+'"><span class="kc">'+(j+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div></aside></div>'
  +'<div class="row">'+(A.some(function(x){return x;})?'<button class="btn" type="button" id="dnext">Continue</button>':'')+'</div>';
  app.innerHTML=h;window.scrollTo(0,y);fmHash();
