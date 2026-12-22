@@ -329,14 +329,14 @@ var SHOWTHUMBS=false,DLV=["Needs significant attention","Needs some improvement"
 var DQ={body:["physically right now?","<i>about</i> your body?","about your health?","strength"],feel:[],energy:[],mind:[]};
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
- if(!ks.length){cur=me()?explorePickPage:savePage;curArg="";if(!me())fmStat("six_done");render();return;}
+ if(!ks.length){cur=me()?explorePickPage:donePage;curArg="";if(!me())fmStat("six_done");render();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
  var h='<div class="deepw"><div><h1 class="q" style="margin:0 0 18px">'+(i?"In relation to":"Starting with")+' your '+DN[k]+', on a scale 1-4 how do you feel:</h1><div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div>'
  +'<aside class="deepk" aria-label="Key"><div class="keybox">'+DLV.map(function(lb,j){return '<span class="kit'+(LASTN===j+1?" hi":"")+'"><span class="kc">'+(j+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div></aside></div>'
  +'<div class="row">'+(A.some(function(x){return x;})?'<button class="btn" type="button" id="dnext">Continue</button>':'')+'</div>';
  app.innerHTML=h;window.scrollTo(0,y);fmHash();
  app.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var qi=+b.getAttribute("data-q"),n=+b.getAttribute("data-v");A[qi]=A[qi]===n?0:n;LASTN=A[qi];save(R);deepPage();});});
- var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(i<ks.length-1){R.di=i+1;deepPage();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(me())go(explorePickPage);else{fmStat("six_done");go(savePage);}});
+ var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(i<ks.length-1){R.di=i+1;deepPage();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(me())go(explorePickPage);else{fmStat("six_done");go(donePage);}});
 }
 var ONEB=["That sounds good","Not sure yet","I have a question"],ONEA="";
 function onePage(){
@@ -393,7 +393,7 @@ function whenPage(){
  app.querySelectorAll(".thumb").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-v");x.v=x.v===v?"":v;if(x.v!=="down")x.m="";sync();whenPage();});});
  app.querySelectorAll(".opt[data-w]").forEach(function(b){b.addEventListener("click",function(){var w=b.getAttribute("data-w");x.t=x.t===w?"":w;sync();whenPage();});});
  app.querySelectorAll(".opt[data-m2]").forEach(function(b){b.addEventListener("click",function(){var m=b.getAttribute("data-m2");x.m=x.m===m?"":m;save(R);whenPage();});});
- var n=document.getElementById("rnext");if(n)n.addEventListener("click",function(){D[k]=true;sync();if(!last&&!all6()){R.ri=i+1;whenPage();return;}R.picks=null;save(R);if(me())go(explorePickPage);else{fmStat("six_done");go(savePage);}});
+ var n=document.getElementById("rnext");if(n)n.addEventListener("click",function(){D[k]=true;sync();if(!last&&!all6()){R.ri=i+1;whenPage();return;}R.picks=null;save(R);if(me())go(explorePickPage);else{fmStat("six_done");go(donePage);}});
 }
 function oldAreas(){var R=load();return ROWS.filter(function(r){return ["Last month","Last year","In my life"].indexOf(R.when[r.k])>-1;});}
 var ASKED=["Not before","Yes"];
