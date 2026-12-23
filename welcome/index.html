@@ -344,8 +344,8 @@ function deepPage(){
  app.innerHTML=h;window.scrollTo(0,y);fmHash();
  app.querySelectorAll(".ibtn[data-i]").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-i");INFOON[q]=!INFOON[q];deepPage();});});
  app.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var qi=+b.getAttribute("data-q"),n=+b.getAttribute("data-v");A[qi]=A[qi]===n?0:n;LASTN=A[qi];save(R);deepPage();});});
- var bb=document.getElementById("back");if(bb)bb.addEventListener("click",function(){R.di=i-1;save(R);deepPage();window.scrollTo(0,0);});
- var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(i<ks.length-1){R.di=i+1;save(R);deepPage();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?needsRatePage:joinPage);});
+ var bb=document.getElementById("back");if(bb)bb.addEventListener("click",function(){R.di=i-1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);});
+ var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?needsRatePage:joinPage);});
 }
 var ONEB=["That sounds good","Not sure yet","I have a question"],ONEA="";
 function onePage(){
