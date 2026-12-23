@@ -333,7 +333,7 @@ var DINFO={"Recognizing emotions":"Examples: happy, sad, angry, afraid..."},INFO
 var DH={body:"In relation to your physical body, on a scale of 1-4, how is your:",feel:"In relation to your feelings, on a scale 1-4, do you feel:",energy:"In relation to your responsiveness to the world, on a scale 1-4, do you engage:",mind:"In relation to your way of seeing the world, on a scale 1-4, are you:",imag:"In relation to your imagination, on a scale 1-4, do you feel:"};
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),DD=R.deepDone||(R.deepDone=[]),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
- if(!ks.length){cur=me()?needsRatePage:joinPage;curArg="";if(!me())fmStat("six_done");render();return;}
+ if(!ks.length){cur=me()?explorePickPage:joinPage;curArg="";if(!me())fmStat("six_done");render();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
  var h='<div class="deepw d2"><h1 class="q" style="margin:0 0 14px">'+DH[k]+'</h1>'
  +'<aside class="deepk" aria-label="Key"><div class="keybox">'+DLV.map(function(lb,j){return '<span class="kit"><span class="kc">'+(j+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div></aside>'
@@ -345,7 +345,7 @@ function deepPage(){
  app.querySelectorAll(".ibtn[data-i]").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-i");INFOON[q]=!INFOON[q];deepPage();});});
  app.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var qi=+b.getAttribute("data-q"),n=+b.getAttribute("data-v");A[qi]=A[qi]===n?0:n;LASTN=A[qi];save(R);deepPage();});});
  var bb=document.getElementById("back");if(bb)bb.addEventListener("click",function(){R.di=i-1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);});
- var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?needsRatePage:joinPage);});
+ var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?explorePickPage:joinPage);});
 }
 var JOINB=["Yes, join","Tell me more","I have a question"],JOINA="",JOINQ={q:"",n:"",e:"",sent:""};
 function joinPage(){
@@ -356,14 +356,14 @@ function joinPage(){
   else if(JOINA===JOINB[2])h+=JOINQ.sent?'<p class="stmt" style="margin-top:18px">Thank you. We sent your question and will answer you at '+esc(JOINQ.sent)+'.</p><div class="stack"><button class="btn ghost" type="button" id="keep">Keep going</button></div>':'<div class="invite" style="margin-top:18px;text-align:left"><label class="elbl" for="jq">What would you like to know?</label><textarea id="jq" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #C9DFF3;border-radius:16px;resize:vertical">'+esc(JOINQ.q)+'</textarea><label class="elbl" for="jn" style="margin-top:14px">Your name</label><div class="eform"><input id="jn" type="text" autocomplete="name" value="'+esc(JOINQ.n)+'"></div><label class="elbl" for="je" style="margin-top:14px">Your email</label><div class="eform"><input id="je" type="email" autocomplete="email" inputmode="email" value="'+esc(JOINQ.e)+'"><button class="btn" type="button" id="jsend">Send</button></div><p class="emsg" id="jmsg" aria-live="polite"></p></div>';}
  app.classList.add("cen");app.innerHTML=h;
  app.querySelectorAll(".opt[data-j]").forEach(function(b){b.addEventListener("click",function(){var v=JOINB[+b.getAttribute("data-j")];if(v===JOINB[0]){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());return;}JOINA=JOINA===v?"":v;joinPage();addBack();});});
- var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(needsRatePage);});
+ var n=document.getElementById("next");if(n)n.addEventListener("click",function(){go(explorePickPage);});
  var js=document.getElementById("jsend");if(js){var jq=document.getElementById("jq"),jn=document.getElementById("jn"),je=document.getElementById("je"),jm=document.getElementById("jmsg");
   [jq,jn,je].forEach(function(x){x.addEventListener("input",function(){JOINQ.q=jq.value;JOINQ.n=jn.value;JOINQ.e=je.value;});});
   js.addEventListener("click",function(){var q=jq.value.trim(),nm=jn.value.trim(),em=je.value.trim();
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
    js.disabled=true;jm.textContent="Sending…";
    fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(needsRatePage);});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(donePage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var RINFO={body:'How you notice and care for your body, where you live, who you spend time with, and what you surround yourself with.',feel:'What you feel and how emotions move through you.',energy:'How you notice what gives you energy (what lights you up) and what drains it (when you need to recover).',mind:'How you pay attention to yourself and the world around you, and how you notice yourself making decisions.',imag:'How you look at what\'s possible.'};
@@ -392,7 +392,7 @@ function whenPage(){
  app.querySelectorAll(".thumb").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-v");x.v=x.v===v?"":v;if(x.v!=="down")x.m="";sync();whenPage();});});
  app.querySelectorAll(".opt[data-w]").forEach(function(b){b.addEventListener("click",function(){var w=b.getAttribute("data-w");x.t=x.t===w?"":w;sync();whenPage();});});
  app.querySelectorAll(".opt[data-m2]").forEach(function(b){b.addEventListener("click",function(){var m=b.getAttribute("data-m2");x.m=x.m===m?"":m;save(R);whenPage();});});
- var n=document.getElementById("rnext");if(n)n.addEventListener("click",function(){D[k]=true;sync();if(!last&&!all6()){R.ri=i+1;whenPage();return;}R.picks=null;save(R);if(!me())fmStat("six_done");go(needsRatePage);});
+ var n=document.getElementById("rnext");if(n)n.addEventListener("click",function(){D[k]=true;sync();if(!last&&!all6()){R.ri=i+1;whenPage();return;}R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?explorePickPage:donePage);});
 }
 function oldAreas(){var R=load();return ROWS.filter(function(r){return ["Last month","Last year","In my life"].indexOf(R.when[r.k])>-1;});}
 var ASKED=["Not before","Yes"];
