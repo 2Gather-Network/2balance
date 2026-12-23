@@ -212,13 +212,13 @@ function flush(){clearTimeout(timer);timer=null;var id=me();if(!id||looking)retu
  function over(o){return (base+encodeURIComponent(JSON.stringify(o))).length>5500;}
  Object.keys(out).forEach(function(f){var one={};one[f]=out[f];if(over(one)){big=true;return;}var t=JSON.parse(JSON.stringify(c));t[f]=out[f];if(over(t)){parts.push(c);c=one;}else c=t;});if(Object.keys(c).length)parts.push(c);
  if(big)note(TOO);
- parts.forEach(function(o){fetch(base+encodeURIComponent(JSON.stringify(to1st(o))),{keepalive:true}).then(function(r){return r.json();}).then(function(r){Object.keys(o).forEach(function(f){delete PEND[f];});
+ parts.forEach(function(o){fetch(base+encodeURIComponent(JSON.stringify(to1st(o))),{keepalive:true}).then(function(r){return r.json();}).then(function(r){Object.keys(o).forEach(function(f){if(PEND[f]===o[f])delete PEND[f];});
   if(r&&r.tooLong&&r.tooLong.length){bad=true;note(TOO);}
-  else if(r&&r.status==="ok"&&!(r.missing&&r.missing.length)){Object.keys(o).forEach(function(f){sent[f]=o[f];});if(!timer)timer=setTimeout(flush,1500);if(!bad)note(big?TOO:(hd?NOT_KEPT:""));good++;if(good===parts.length&&!big){try{localStorage.removeItem(HELD);}catch(e){}}}
+  else if(r&&r.status==="ok"&&!(r.missing&&r.missing.length)){Object.keys(o).forEach(function(f){sent[f]=o[f];});if(!bad)note(big?TOO:(hd?NOT_KEPT:""));good++;if(good===parts.length&&!big){try{localStorage.removeItem(HELD);}catch(e){}}}
   else if(r&&r.status==="norow"){bad=true;note("Your answers could not be saved because your profile is not set up yet.");}
   else if(r&&r.missing&&r.missing.length){bad=true;note("Not saved yet: "+r.missing.length+" of these answers have no place on the sheet.");}
   else{bad=true;note("Could not save. Try again.");}
- }).catch(function(){Object.keys(o).forEach(function(f){delete PEND[f];});bad=true;note("Could not save. Try again.");});});}
+ }).catch(function(){Object.keys(o).forEach(function(f){if(PEND[f]===o[f])delete PEND[f];});bad=true;note("Could not save. Try again.");});});}
 function fill(d){var cur0=vals();
  function take(f){var v=String(d[f]==null?"":d[f]).trim();sent[f]=v;return cur0[f]===""?v:"";}
  ROWS.forEach(function(r){var D=dv(r.k),v;
