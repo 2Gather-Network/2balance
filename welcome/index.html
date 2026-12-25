@@ -190,10 +190,9 @@ function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stSurroundingsFeelsNow"]=sr?LV[sr-1]:"";
  o["1stLastThoughtAboutSurroundings"]=MINE.when.surr||"";
  CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});
- NEEDR.forEach(function(d){var n=(MINE.needs||{})[d[0]];o["1stNeed"+d[2]]=n>0?String(n):"";});SKILLS.forEach(function(d){o["1stSkill"+d[0].charAt(0).toUpperCase()+d[0].slice(1)]=(MINE.skills||{})[d[0]]||"";});
+ SKILLS.forEach(function(d){o["1stSkill"+d[0].charAt(0).toUpperCase()+d[0].slice(1)]=(MINE.skills||{})[d[0]]||"";});
  }
 function welcomeFill(take){var v;
- NEEDR.forEach(function(d){v=parseInt(take("1stNeed"+d[2]),10);if(v>=1&&v<=4){MINE.needs=MINE.needs||{};if(!MINE.needs[d[0]])MINE.needs[d[0]]=v;}});
  SKILLS.forEach(function(d){v=take("1stSkill"+d[0].charAt(0).toUpperCase()+d[0].slice(1));if(v&&[d[2],MID,d[3]].indexOf(v)>-1){MINE.skills=MINE.skills||{};if(!MINE.skills[d[0]])MINE.skills[d[0]]=v;}});
  if((v=take("1stConnectedWithNow"))){MINE.conn={};v.split("|").forEach(function(w){CONNP.forEach(function(p){if(p[1]===w.trim())MINE.conn[p[0]]=true;});});}
  if((v=take("1stMoreConnectedWanted")))MINE.connMore=v;
