@@ -25,9 +25,10 @@
   *{box-sizing:border-box;}
   body{margin:0;background:var(--brand);color:var(--ink);font-family:'Nunito Sans','DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
   .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px;}
-  .hback{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;border:0;padding:0;cursor:pointer;margin:0 0 14px;color:var(--brand);}
-  .hback[hidden]{display:none;}
-  .hback svg{width:20px;height:20px;}
+  .skl{font:inherit;font-size:10px;color:var(--brand);background:none;border:0;padding:0 4px;min-height:36px;cursor:pointer;}
+  .row.skrow{justify-content:flex-start;}.row.skrow #back{margin-right:0;}
+  .skbox{background:#E8F2F9;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.5;color:#1A2E42;}.skbox p{margin:0 0 4px;}.skbox label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer;}.skbox input{accent-color:var(--brand);margin:0;}.skbox .row{margin-top:10px;}.skbox .btn,.skbox #back.skc{min-height:36px;padding:0 18px;font-size:14px;border-radius:18px;}.skbox #back.skc{font-family:inherit;font-weight:700;background:#fff;color:var(--brand);border:0;cursor:pointer;}
+  .skin{width:100%;box-sizing:border-box;height:38px;font:inherit;font-size:14px;padding:0 12px;border:1.5px solid #C9DFF3;border-radius:12px;}@media(max-width:768px){.skin{font-size:16px;}}
   .card{background:#fff;border-radius:16px;padding:30px;min-height:360px;}
   h1{font-size:26px;font-weight:800;line-height:1.25;margin:0 0 8px;text-wrap:balance;}
   .sub{font-size:16px;line-height:1.55;color:var(--soft);margin:0 0 18px;}
@@ -76,7 +77,6 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 </head>
 <body>
 <div class="wrap">
-  <button type="button" id="hback" class="hback" aria-label="Back" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button>
   <nav class="crumbs" id="crumbs" aria-label="Where I am"></nav>
   <div class="card"><div class="rail" id="rail"></div><div id="app" aria-live="polite"></div><p class="sv" id="sv" aria-live="polite"></p></div>
 </div>
@@ -259,7 +259,6 @@ function oneAtATime(){var stop=false;[].slice.call(app.querySelectorAll(".qb")).
 function gateNext(){if(cur!==needQsPage&&cur!==areaQsPage)return;oneAtATime();var n=document.getElementById("next"),qs=[].slice.call(app.querySelectorAll(".qb")).filter(function(b){return !b.querySelector("[data-chg]");});if(n)n.style.display=qs.every(function(b){return qbDone(b,true);})?"":"none";var sp=document.getElementById("qstep");if(sp&&qs.length){var pos=-1;for(var i=0;i<qs.length;i++){if(!qbDone(qs[i],true)){pos=i;break;}}if(pos<0)pos=qs.length-1;var sh='<p class="qcount">'+(pos+1)+' of '+qs.length+'</p>';if(sp.innerHTML!==sh)sp.innerHTML=sh;}}
 function fitIcons(){app.querySelectorAll("svg.ico:not([data-fit])").forEach(function(sv){try{var b=sv.getBBox();if(!b.width)return;var x=Math.max(0,b.x-2),w=Math.min(48-x,b.width+4),h=+sv.getAttribute("height");sv.setAttribute("viewBox",x+" 0 "+w+" 48");sv.setAttribute("width",Math.round(h*w/48*10)/10);sv.setAttribute("data-fit","1");}catch(e){}});}
 new MutationObserver(function(){addBack();addFwd();gateNext();fitIcons();}).observe(app,{childList:true,subtree:true});
-document.getElementById("hback").addEventListener("click",function(){if(history.state&&history.state.bs===hist.length)history.back();else back();});
 app.addEventListener("input",gateNext);
 app.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-m]");if(!b)return;var n=document.getElementById("m-"+b.getAttribute("data-m"));if(!n)return;n.hidden=!n.hidden;b.setAttribute("aria-expanded",n.hidden?"false":"true");});
 function render(){app.classList.remove("cen");cur(curArg);addBack();addFwd();drawCrumbs();drawRail();syncStack();syncCleanUrl();stepHold();window.scrollTo(0,0);}
@@ -272,8 +271,7 @@ function crumbName(fn,arg){if(fn===needsRatePage)return "My needs";if(fn===skill
 function drawRail(){var e=document.getElementById("rail"),R=load(),p=sectionKeys(),k=cur===needQsPage||cur===areaQsPage?curArg:"",i=p.indexOf(k);if(p.length<2||i<0){e.innerHTML="";return;}var did=R.areasDone||[];
  e.innerHTML='<div class="rdots">'+p.map(function(a,j){var d=did.indexOf(a)>-1,n=sectionTitle(a);return '<button type="button" class="rdot'+(j===i?" now":"")+(d?" did":"")+'" data-a="'+a+'" aria-label="'+esc(n)+(d?", finished":"")+'"'+(j===i?' aria-current="step"':'')+'>'+(need(a)?NE[need(a).n]:ico(a,18))+(d?'<span class="rchk" aria-hidden="true">✓</span>':'')+'</button>';}).join("")+'</div>';
  e.querySelectorAll(".rdot").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-a");if(a===k)return;R.exp=R.exp||{};R.exp[a]="Yes";save(R);goSection(a);});});}
-function drawHeaderBack(){var b=document.getElementById("hback");if(!b)return;b.hidden=!hist.length;}
-function drawCrumbs(){drawHeaderBack();drawCrumbs0();var nav=document.getElementById("crumbs");if(nav.innerHTML){nav.insertAdjacentHTML("afterbegin",'<a href="'+tHref([[welcomePage,null]])+'" id="crumbhome">Welcome</a><span aria-hidden="true">/</span>');var hb=document.getElementById("crumbhome");if(hb)hb.addEventListener("click",function(e){if(!plain(e))return;fwd=hist.concat([[cur,curArg]]).concat(fwd);hist=[];cur=welcomePage;curArg=null;render();});}}
+function drawCrumbs(){drawCrumbs0();var nav=document.getElementById("crumbs");if(nav.innerHTML){nav.insertAdjacentHTML("afterbegin",'<a href="'+tHref([[welcomePage,null]])+'" id="crumbhome">Welcome</a><span aria-hidden="true">/</span>');var hb=document.getElementById("crumbhome");if(hb)hb.addEventListener("click",function(e){if(!plain(e))return;fwd=hist.concat([[cur,curArg]]).concat(fwd);hist=[];cur=welcomePage;curArg=null;render();});}}
 function drawCrumbs0(){var nav=document.getElementById("crumbs"),trail=hist.concat([[cur,curArg]]);if(cur===welcomePage||cur===connectPage||cur===joinPage){nav.innerHTML="";return;}if(trail.length<2){nav.innerHTML="";return;}
 
  function kk(t){return typeof t[1]==="string"?t[1]:(t[1]&&t[1].k);}
@@ -342,7 +340,7 @@ var SHOWTHUMBS=false,DLV=["It’s lower than I like","It’s almost there","Doin
 var DQ={body:["Overall physical health","Vitality","Energy","Strength","Flexibility","Hygiene","Hydration","Skin","Digestion","Posture","Appearance","Attractiveness","Appreciation of it","Relationship with it","Contentment with it"],feel:["Recognizing emotions","Connected","Aware","In touch","Appreciative","Sensitive","Accepting","Expressive","Responsive","Empathetic"],energy:["Getting started","Daily energy","Pacing between activities","Rhythm of my day","Recovery after effort","Rest","Energy for others","Following through","Boundaries","Knowing what gives me energy","Knowing what drains my energy"],mind:["Curious","Capable","Clear-eyed","Discerning","Detail Oriented","Discriminating","Big Picture","Analytical","Reasoned","Expansive","Insightful","Perceptive","Intelligent","Articulate","Direct","Succinct","Humorous"],imag:["Expansive","Receptive","Open","Inviting","Unlimited","Creative","Responsive","Appreciative","Playful","Curious","Wonder","Spiritual","Inspired","Motivated"]};
 var DINFO={"Recognizing emotions":"Examples: happy, sad, angry, afraid..."},INFOON={};
 var DH={body:"In relation to your physical body, rate how you feel right now.",feel:"In relation to your feelings, rate how you feel right now.",energy:"In relation to your responsiveness to the world, rate how you feel right now.",mind:"In relation to your way of seeing the world, rate how you feel right now.",imag:"In relation to your imagination, rate how you feel right now."};
-var SKIP={k:"",to:"",why:""};
+var SKIP={k:"",to:"",why:"",pick:""};
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),DD=R.deepDone||(R.deepDone=[]),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
  if(!ks.length&&me()&&!LOADED){app.innerHTML="";return;}
@@ -355,31 +353,28 @@ function deepPage(){
  +'<div class="fscale">'+DQ[k].map(function(q,qi){var v=A[qi]||0;return '<div class="frow"><div class="flbl">'+q+(DINFO[q]?' <button type="button" class="ibtn" data-i="'+esc(q)+'" aria-label="Examples" aria-expanded="'+(INFOON[q]?"true":"false")+'" style="margin-left:6px;vertical-align:middle">i</button>':'')+'</div><div class="fseg">'+DLV.map(function(lb,j){return '<button type="button" class="opt fbtn'+(v===j+1?" on":"")+'" data-q="'+qi+'" data-v="'+(j+1)+'" aria-label="'+(j+1)+' '+esc(lb)+'">'+(j+1)+'</button>';}).join("")+'</div>'+(DINFO[q]&&INFOON[q]?'<p class="stmt hnote" style="grid-column:1/-1;margin:0;text-align:left">'+esc(DINFO[q])+'</p>':'')+'</div>';}).join("")+'</div>'
  +'<div class="arow">'+FIRSTP.map(function(p){var pk=p[0],on=!!C[pk],done=DD.indexOf(pk)>-1;return '<span class="aitem'+(on?" on":"")+(done?" done":"")+'" title="'+esc(p[1])+'">'+icoP(pk,30)+'<span class="adone" aria-hidden="true">'+(done?"\u2713":"")+'</span></span>';}).join("")+'</div>'
  +'</div>'
- +(SKIP.k===k?skipPanel():'<div class="row">'+(i>0?'<button class="btn ghost" type="button" id="back">Back</button>':'')+'<button class="btn ghost" type="button" id="skip">Skip</button>'+(A.some(function(x){return x;})?'<button class="btn" type="button" id="dnext">Continue</button>':'')+'</div>');
+ +(SKIP.k===k?skipPanel():'<div class="row skrow">'+(i>0?'<button class="btn ghost" type="button" id="back">Back</button>':'')+'<button class="skl" type="button" id="skip">Skip</button>'+(A.some(function(x){return x;})?'<button class="btn" type="button" id="dnext">Continue</button>':'')+'</div>');
  app.innerHTML=h;skipWire(k,i,ks,R);window.scrollTo(0,y);syncCleanUrl();
  app.querySelectorAll(".ibtn[data-i]").forEach(function(b){b.addEventListener("click",function(){var q=b.getAttribute("data-i");INFOON[q]=!INFOON[q];deepPage();});});
  app.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var qi=+b.getAttribute("data-q"),n=+b.getAttribute("data-v");A[qi]=A[qi]===n?0:n;LASTN=A[qi];save(R);deepPage();});});
  var bb=SKIP.k===k?null:document.getElementById("back");if(bb)bb.addEventListener("click",function(){R.di=i-1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);});
  var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?explorePickPage:joinPage);});
 }
-var SKIPGO=["Share what I like in life","Explore what isn't working for me","Keep going"];
+var SKIPGO=["Share what I like in life","Explore what isn't working for me"];
 function skipPanel(){
- var h='<div style="grid-column:1/-1;margin-top:22px;text-align:left">';
- if(SKIP.to==="")h+='<h2 style="font-size:18px;margin:0 0 12px">Where would you like to go next?</h2><div class="opts pills">'+SKIPGO.map(function(x,j){return '<button type="button" class="opt" data-go="'+j+'">'+esc(x)+'</button>';}).join("")+'</div>';
- else h+='<label class="elbl" for="skwhy">Would you like to tell us why you skipped this section? (optional)</label><textarea id="skwhy" rows="4" maxlength="1000" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #C9DFF3;border-radius:16px;resize:vertical">'+esc(SKIP.why)+'</textarea><p class="sub" id="skmsg" aria-live="polite" style="margin:6px 0 0"></p>';
- return h+'<div class="row"><button class="btn ghost" type="button" id="back">Back</button>'+(SKIP.to===""?'':'<button class="btn" type="button" id="sksend">'+(SKIP.why.trim()?"Send":"Continue")+'</button>')+'</div></div>';
+ var h='<div style="margin-top:22px;text-align:left">';
+ if(SKIP.to==="")return h+'<div class="skbox"><p id="skq">Where would you like to go next?</p><div role="radiogroup" aria-labelledby="skq">'+SKIPGO.map(function(x,j){return '<label><input type="radio" name="skgo" value="'+j+'"'+(SKIP.pick===String(j)?" checked":"")+'>'+esc(x)+'</label>';}).join("")+'</div><div class="row"><button class="skc" type="button" id="back">Cancel</button><button class="btn" type="button" id="skgonext"'+(SKIP.pick===""?' style="display:none"':'')+'>Continue</button></div></div></div>';
+ h+='<label class="elbl" for="skwhy" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Would you like to tell us why you skipped this section? (optional)</label><input class="skin" type="text" id="skwhy" maxlength="1000" value="'+esc(SKIP.why)+'"><p class="sub" id="skmsg" aria-live="polite" style="margin:6px 0 0"></p>';
+ return h+'<div class="row"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="button" id="sksend">'+(SKIP.why.trim()?"Send":"Continue")+'</button></div></div>';
 }
 function skipWire(k,i,ks,R){
- var sk=document.getElementById("skip");if(sk)sk.addEventListener("click",function(){SKIP={k:k,to:"",why:""};deepPage();document.getElementById("back").scrollIntoView({block:"nearest"});});
+ var sk=document.getElementById("skip");if(sk)sk.addEventListener("click",function(){SKIP={k:k,to:"",why:"",pick:""};deepPage();document.getElementById("back").scrollIntoView({block:"nearest"});});
  if(SKIP.k!==k)return;
- app.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){SKIP.to=b.getAttribute("data-go");deepPage();});});
+ var gn=document.getElementById("skgonext");app.querySelectorAll("input[name=skgo]").forEach(function(r){r.addEventListener("change",function(){SKIP.pick=r.value;gn.style.display="";});});
+ if(gn)gn.addEventListener("click",function(){SKIP.to=SKIP.pick;deepPage();});
  document.getElementById("back").addEventListener("click",function(){if(SKIP.to!=="")SKIP.to="";else SKIP.k="";deepPage();});
  var t=document.getElementById("skwhy"),sd=document.getElementById("sksend");if(!t)return;
- function leave(){var to=SKIP.to;SKIP={k:"",to:"",why:""};
-  if(to==="0"){go(explorePickPage);return;}
-  if(to==="1"){go(areaQsPage,"energy");return;}
-  if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}
-  R.di=0;R.picks=null;save(R);if(!me())fmStat("six_done");go(me()?explorePickPage:joinPage);}
+ function leave(){var to=SKIP.to;SKIP={k:"",to:"",why:"",pick:""};if(to==="0")go(explorePickPage);else go(areaQsPage,"energy");}
  t.addEventListener("input",function(){SKIP.why=t.value;sd.textContent=t.value.trim()?"Send":"Continue";});
  sd.addEventListener("click",function(){var w=t.value.trim();if(!w){leave();return;}var m=document.getElementById("skmsg");sd.disabled=true;m.textContent="Sending…";
   fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance skipped section")+"&message="+encodeURIComponent("Skipped "+DN[k]+": "+w)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;leave();}).catch(function(){sd.disabled=false;m.textContent="Not sent. Please try again.";});});
