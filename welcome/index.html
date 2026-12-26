@@ -554,11 +554,11 @@ function savePage(){
  document.getElementById("in").addEventListener("click",function(){MINE.toAccount=Date.now();hold();location.href="/signin/?next="+encodeURIComponent(here());});
  document.getElementById("no").addEventListener("click",function(){go(notNow);});
 }
-function invite(){
+function invite(from){
  app.innerHTML='<div class="invite"><h2 class="ih">Would you like us to save your answers?</h2><p class="il">Your answers so far will be waiting for you. You can carry on from here after signing in.</p>'+(heldAns("Natural")||subjAll()||heldAns("expression")?'<p class="il">What comes most naturally to you, your subjects and what expresses you most are not kept until you sign in, so you will choose those again.</p>':'')+'<div class="acts"><button class="btn" type="button" id="up">Sign up</button><button class="btn ghost" type="button" id="no">No, thank you</button></div><div class="alts"><button class="lnk" type="button" id="in">I already have an account</button></div></div>';
  document.getElementById("up").addEventListener("click",function(){fmStat("signup_tapped");MINE.toAccount=Date.now();hold();location.href="/signup/?next="+encodeURIComponent(here());});
  document.getElementById("in").addEventListener("click",function(){MINE.toAccount=Date.now();hold();location.href="/signin/?next="+encodeURIComponent(here());});
- document.getElementById("no").addEventListener("click",function(){go(notNow);});
+ document.getElementById("no").addEventListener("click",function(){var f=from==="pick"&&sectionKeys()[0];if(f)goSection(f);else go(notNow);});
 }
 function notNow(){try{localStorage.removeItem(HELD);}catch(e){}app.innerHTML='<p class="stmt">If and when you\'re ready to begin, come back to explore how to tend to yourself. Start by exploring what you\'re good at, what lights you up, and where you get your energy.</p><div class="acts"><button class="btn" type="button" id="rem">Send me an email reminder</button></div>';
  document.getElementById("rem").addEventListener("click",function(){go(remind);});}
@@ -608,7 +608,7 @@ function explorePickPage(){
  var any=sectionKeys().length>0;
  app.innerHTML='<h1 class="q">'+(R.fd?"You just finished sharing more about disconnection. Now, would you like to explore a little more with what you like to do or set an intention?":"Which would you like to explore a little more?")+'</h1><div class="qb"><h2>What I like to do</h2><div class="chks">'+NEEDS.map(function(N){return '<label class="chk"><input type="checkbox" data-a="'+N.k+'"'+(R.exp[N.k]==="Yes"?" checked":"")+'><span><span style="margin-right:6px">'+NE[N.n]+'</span>'+esc(needTitle(N))+'</span></label>';}).join("")+'</div></div><div class="qb"><h2>Set intentions for myself</h2><div class="chks">'+ROWS.map(function(r){return '<label class="chk"><input type="checkbox" data-a="'+r.k+'"'+(R.exp[r.k]==="Yes"?" checked":"")+'><span>'+nm(r)+'</span></label>';}).join("")+'</div></div><div class="row"><button class="btn" type="button" id="next"'+(any?'':' style="display:none"')+'>Continue</button></div>';
  app.querySelectorAll(".chk input").forEach(function(c){c.addEventListener("change",function(){R.exp[c.getAttribute("data-a")]=c.checked?"Yes":"No";save(R);document.getElementById("next").style.display=sectionKeys().length?"":"none";});});
- document.getElementById("next").addEventListener("click",first);
+ document.getElementById("next").addEventListener("click",function(){if(me()){first();return;}R.invitedFor="explore";save(R);go(invite,"pick");});
 }
 function needQsPage(k){
  var N=need(k),R=load();flow(k).explore=N.x.slice();
