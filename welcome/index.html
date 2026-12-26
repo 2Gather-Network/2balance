@@ -475,7 +475,7 @@ function joinPage(){
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
    js.disabled=true;jm.textContent="Sending…";
    fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(donePage);});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(explorePickPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var RINFO={body:'How you notice and care for your body, where you live, who you spend time with, and what you surround yourself with.',feel:'What you feel and how emotions move through you.',energy:'How you notice what gives you energy (what lights you up) and what drains it (when you need to recover).',mind:'How you pay attention to yourself and the world around you, and how you notice yourself making decisions.',imag:'How you look at what\'s possible.'};
