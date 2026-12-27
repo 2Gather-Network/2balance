@@ -40,6 +40,7 @@
   .opt{padding:7px 14px;font-size:15px;line-height:1.3;}
   .opt:hover{border-color:var(--brand);}
   .opt.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}.opt.on .ico,.btn:not(.ghost) .ico{color:#fff !important;}.opt.on .emj,.btn:not(.ghost) .emj{filter:brightness(0) invert(1);}
+  #app .opt:not(.tile),#app.cen .opt[data-m]{font-size:15px;font-weight:700;}
   .opt.other{border:1.5px solid var(--brand);font-weight:700;}
   .opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
   .head{font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--soft);margin:20px 0 0;text-transform:uppercase;}
@@ -95,23 +96,23 @@ var MINE={when:{},rate:{},dive:{}};
 var ASKMORE=false;var WHEN=["Today","Last week","Last month","Last year","In my life"];
 var LV=["Not where I want it","Getting there","Good","Great"];
 var ROWS=[
-{k:"body",f:{when:"lastThoughtAboutBody",now:"bodyFeelsNow",q:["bodyMoreOf","bodyWhere"],need:"bodyNext5Minutes"},n:"🌍 My body",w:"my body",sv:"My body and physical surroundings",v:"feel",
+{k:"body",f:{when:"lastThoughtAboutBody",now:"bodyFeelsNow",q:["bodyMoreOf","bodyWhere"],need:"bodyNext5Minutes"},n:"My body",w:"my body",sv:"My body and physical surroundings",v:"feel",
  q:[{t:"How would you like to feel as a result of your surroundings?",l:["Safety","Grounding","Structure","Strength","Health","Comfort","Nurturing","Order","Attractiveness"]},
     {t:"Where would you like to experience what you selected above?",after:0,l:["My body","My home","My workspace","My neighborhood","Nature near me","My things","My relationships","My wardrobe"]}],
  needs:["Move","Rest","Eat and drink"]},
-{k:"feel",f:{when:"lastThoughtAboutFeelings",now:"feelingsFeelNow",q:["feelingsLately","feelingsMoreOf"],need:"feelingsNext5Minutes"},n:"🌊 My feelings",w:"my feelings",v:"feel",
+{k:"feel",f:{when:"lastThoughtAboutFeelings",now:"feelingsFeelNow",q:["feelingsLately","feelingsMoreOf"],need:"feelingsNext5Minutes"},n:"My feelings",w:"my feelings",v:"feel",
  q:[{t:"What have you been feeling lately?",l:["Happy","Sad","Angry","Afraid","Calm","Tender","Numb","Grateful"]},
     {t:"What would you like to experience more right now?",l:["Empathy","Ease","Being heard","Caring","Tenderness","Well-being"]}],
  needs:["Connect","Rest","Create"]},
-{k:"energy",f:{when:"lastThoughtAboutEnergy",now:"energyFeelsNow",q:["energyNotServing"],need:"energyNext5Minutes"},n:"🔥 My energy",w:"my energy",v:"feels",
+{k:"energy",f:{when:"lastThoughtAboutEnergy",now:"energyFeelsNow",q:["energyNotServing"],need:"energyNext5Minutes"},n:"My energy",w:"my energy",v:"feels",
  q:[
     {t:"Where is your energy being depleted? What isn't serving you right now?",cb:1,l:["Lack of direction","Constant overwhelm","Distraction overload","Unclear priorities","Life on autopilot","Waiting for one change to fix a big part of what I'm experiencing"]}],
  needs:["Move","Play","Create"]},
-{k:"mind",f:{when:"lastThoughtAboutMind",now:"mindFeelsNow",q:["mindMoreOf","mindTrueForMe"],need:"mindNext5Minutes"},n:"🍃 My mind",w:"my mind",v:"feels",
+{k:"mind",f:{when:"lastThoughtAboutMind",now:"mindFeelsNow",q:["mindMoreOf","mindTrueForMe"],need:"mindNext5Minutes"},n:"My mind",w:"my mind",v:"feels",
  q:[{t:"What would you like to experience more?",l:["Clarity","Focus","Curiosity","Calm thoughts","New ideas","Learning"]},
     {t:"Which of these are true for you?",cb:1,l:["I see the world clearly","I respond more than I react","I ask questions when I'm curious","I can weigh my options","I say what I mean"]}],
  needs:["Rest","Create","Connect"]},
-{k:"imag",f:{when:"lastThoughtAboutImagination",now:"imaginationFeelsNow",q:["imaginationMoreOf","imaginationWhen"],need:"imaginationNext5Minutes"},n:"✨ My imagination",w:"my imagination",v:"feels",
+{k:"imag",f:{when:"lastThoughtAboutImagination",now:"imaginationFeelsNow",q:["imaginationMoreOf","imaginationWhen"],need:"imaginationNext5Minutes"},n:"My imagination",w:"my imagination",v:"feels",
  q:[{t:"What would you like to experience more?",one:1,l:["Inspiration","Ah-ha!'s","Possibility","Creativity","Wonder","Abundance"]},
     {t:"Where are you, what are you doing, and/or when does it come to you?",after:0,tf:function(a){var n=a.map(function(x){return x.charAt(0).toLowerCase()+x.slice(1);}),j=n.length>1?n.slice(0,-1).join(", ")+" and "+n[n.length-1]:n[0];return "Where are you, what are you doing, and/or when "+(n.length>1?"do ":"does ")+j+" come to you?";},dk:"Not sure yet? People often find it in stillness, with others, or looking at something that exists. Tap any that sound close.",grp:[["With people",3],["Alone",3],["Getting inspired by others",3],["Doing",2]],l:["With others in a room","At a talk","In conversation","On my own","In stillness","During rest","Looking at something that exists","Social media","Podcasts","Creating things","Outdoors","I don't know"]}],
  needs:["Create","Play","Rest"]}];
@@ -119,9 +120,9 @@ var FE={"Connect":"Connected","Create":"Expressed","Eat and drink":"Nourished","
 var LAB={mind:{"Connected":"How to connect through my mind","Expressed":"How to express my mind","Nourished":"How to nourish my mind","Energized to move":"How to energize my mind","Playful":"How to have fun with my mind","Rested":"How to rest my mind"}};
 function youize(t){return t.replace(/^How to /,"how to ").replace(/^How I /,"how you ").replace(/ my /g," your ");}
 var EXP={"Connected":"connect","Expressed":"create","Nourished":"eat and drink","Energized to move":"move","Playful":"play","Rested":"rest"};
-var LISTS={"Energized to move":["Workout","Walk","Stretch","Garden","Cycle","Swim","Run","Dance","Sport"],"Rested":["Soak","Float","Nap time","Breathing","Body scan","Massage","Foam roll","Ball roll","Visualization","Journaling","Sound","Music","Meditation","Sun","Light therapy","Slow movement","Relaxing walk","Time outdoors"],"Expressed":["🎨 Making and designing", "🗂 Organizing and planning", "🔍 Finding problems to fix", "🧭 Consulting and advising", "🔧 Repairing and fixing", "📚 Demonstrating what I know", "🌀 Facilitating and coaching", "🩺 Diagnosing and treating", "🌿 Caring and healing"],"Playful":["Games & Strategy", "Collecting", "Movement & Performance", "Music", "Outdoor & Nature", "Sports"],"Connected":["With myself","With others","With a place","With nature","With animals","With something I believe in"],"Nourished":["Cook meals","Eat with others","Plant-based meals","Try new foods","+ Other"]};
+var LISTS={"Energized to move":["Workout","Walk","Stretch","Garden","Cycle","Swim","Run","Dance","Sport"],"Rested":["Soak","Float","Nap time","Breathing","Body scan","Massage","Foam roll","Ball roll","Visualization","Journaling","Sound","Music","Meditation","Sun","Light therapy","Slow movement","Relaxing walk","Time outdoors"],"Expressed":["Making and designing", "Organizing and planning", "Finding problems to fix", "Consulting and advising", "Repairing and fixing", "Demonstrating what I know", "Facilitating and coaching", "Diagnosing and treating", "Caring and healing"],"Playful":["Games & Strategy", "Collecting", "Movement & Performance", "Music", "Outdoor & Nature", "Sports"],"Connected":["With myself","With others","With a place","With nature","With animals","With something I believe in"],"Nourished":["Cook meals","Eat with others","Plant-based meals","Try new foods","+ Other"]};
 var DOVERBS=["Eat and drink","Move","Play","Create","Rest"];
-var GOPLACES=["🌲 Outdoors","✈️ Travel","🎉 Community & Culture","🎭 Arts & Expression","🥘 Food & Drink","💼 Professional","🏡 Home Life","💛 Rest & Recovery"];
+var GOPLACES=["Outdoors","Travel","Community & Culture","Arts & Expression","Food & Drink","Professional","Home Life","Rest & Recovery"];
 var BRANCH=[{k:"self",on:"With myself",need:"Connected",q:"What do you like to do solo?",l:DOVERBS},{k:"others",on:"With others",need:"Connected",q:"What do you like to do with others?",l:DOVERBS},{k:"place",on:"With a place",need:"Connected",q:"Where do you feel most connected?",l:GOPLACES},{k:"rec:Dance",on:"Dance",need:"Energized to move",q:"Dance: which do you enjoy?",l:["Ballet","Hip Hop","Salsa","Ballroom","Contemporary","Swing","Folk","Breaking","Tap","Line","Belly"]},{k:"rec:Sport",on:"Sport",need:"Energized to move",q:"Sport: which do you enjoy?"}];
 var RECS={"Games & Strategy": ["Chess", "Card Games", "Strategy Board Games", "Fantasy Sports", "eSports", "Tabletop RPG", "Trivia", "Puzzles", "Video Games"], "Collecting": ["Coins", "Stamps", "Trading Cards", "Vinyl Records", "Antiques", "Model Building"], "Making & Collecting": ["Photography", "Crafting", "Painting", "Drawing", "Illustration", "Printmaking", "Calligraphy", "Sculpture", "Ceramics", "Pottery", "Knitting", "Crochet", "Sewing", "Quilting", "Weaving", "Embroidery", "Macramé", "Woodworking", "Carpentry", "Furniture Making", "Whittling", "Metalworking", "Jewelry Making", "Scrapbooking", "Origami", "Bookbinding", "Card Making", "Zine Making", "Videography", "Digital Art", "Graphic Design", "Animation", "Podcasting", "Gunpla", "Craft Drinks"], "Movement & Performance": ["Rock Climbing", "Bouldering", "Indoor Climbing", "Sport Climbing", "Trad Climbing", "Ice Climbing", "Via Ferrata", "Ballet", "Hip Hop", "Salsa", "Ballroom", "Contemporary", "Swing", "Folk", "Breaking", "Tap", "Line", "Belly", "Horseback Riding", "Polo", "Rodeo", "Dressage", "Show Jumping", "Trail Riding", "Yoga", "Skateboarding", "Rollerblading"], "Music": ["Band", "Guitar", "Piano", "Drums", "Violin", "Ukulele"], "Outdoor & Nature": ["Hiking", "Fishing", "Camping", "Bird Watching", "Picnicking", "Foraging", "Grow food", "Stargazing", "Dog walking", "Walking in the rain"], "Sports": ["Tennis", "Pickleball", "Ping Pong", "Squash", "Badminton", "Racquetball", "Padel", "Rowing", "Paddling", "Kayaking", "Surfing", "Diving", "Water Polo", "Stand Up Paddleboarding", "Wakeboarding", "Water Skiing", "Open Water Swimming", "Freediving", "Skiing", "Snowboarding", "Ice Skating", "Hockey", "Curling", "Cross Country Skiing", "Snowshoeing", "Biathlon", "Bobsled", "Soccer", "Baseball", "Football", "Track and Field", "Lacrosse", "Rugby", "Cricket", "Ultimate Frisbee", "Flag Football", "Softball", "Field Hockey", "Basketball", "Volleyball", "Handball", "Netball", "Beach Volleyball", "Futsal", "Weightlifting", "Wrestling", "Gymnastics", "Powerlifting", "CrossFit", "Bodybuilding", "Olympic Lifting", "Strongman", "Martial Arts", "Boxing", "Fencing", "Judo", "Karate", "Taekwondo", "Brazilian Jiu Jitsu", "Muay Thai", "MMA", "Kickboxing", "Paragliding", "Skydiving", "Hang Gliding", "Drone Racing", "Hot Air Ballooning", "Wingsuit Flying", "Auto Racing", "Motorcycle Racing", "ATV Racing", "Motorboat Racing", "Go Kart Racing", "Motocross", "Rally Racing", "Marathon", "Triathlon", "Cross Country", "Ultra Running", "Obstacle Course Racing", "Duathlon", "Archery", "Golf", "Bowling", "Darts", "Shooting Sports", "Disc Golf", "Cornhole", "Bocce Ball", "Croquet", "Boating"]};
 BRANCH.forEach(function(b){if(b.k==="rec:Sport")b.l=RECS.Sports;});
@@ -139,7 +140,7 @@ function need(k){for(var i=0;i<NEEDS.length;i++)if(NEEDS[i].k===k)return NEEDS[i
 function needTitle(N){return "How I like to "+N.n.toLowerCase();}
 function needAsk(N){return "How do you like to "+N.n.toLowerCase()+"?";}
 function needsPicked(){var E=MINE.exp||{};return NEEDS.filter(function(N){return E[N.k]==="Yes";});}
-var NE={"Rest":"💙","Eat and drink":"🥘","Move":"🌀","Play":"🏓","Connect":"🌐","Create":"🎨"};
+var NE={"Rest":"","Eat and drink":"","Move":"","Play":"","Connect":"","Create":""};
 var STMT="At 2Balance, you are invited to explore how you relate to the who, what, where, when, how, and why of your life as a daily practice. As you do, we support you to reawaken to balance, joy, connection, and fulfillment in how you experience and engage with yourself and all outside of yourself.";
 function keyHTML(){return '<div class="keybox">'+LV.map(function(lb,i){return '<span class="kit"><span class="kc">'+(i+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div>';}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
@@ -314,7 +315,7 @@ window.addEventListener("popstate",function(e){var t=e.state&&typeof e.state.bs=
 function addBack(){if(!hist.length||document.getElementById("back"))return;var r=app.querySelector(".row");if(!r){r=document.createElement("div");r.className=cur===connectPage?"row wfade":"row";app.appendChild(r);}var b=document.createElement("button");b.type="button";b.id="back";b.className="btn ghost";b.textContent="Back";b.addEventListener("click",function(){if(history.state&&history.state.bs===hist.length)history.back();else back();});r.insertBefore(b,r.firstChild);}
 function crumbName(fn,arg){if(fn===needsRatePage)return "My needs";if(fn===skillsPage)return "My skills";if(fn===savePage)return "Save";if(fn===whenPage){var R=load(),C=R.conn||{},ks=DK.filter(function(k){return C[k]&&DQ[k].length;}),i=Math.min(R.di||0,ks.length-1),dk=ks[i];return dk?"Explore my "+DN[dk]:"Explore";}if(fn===welcomePage)return "Welcome";if(fn===sumPage)return "";if(fn===discPage){var dk2=DIS.list[DIS.i];return dk2?"Explore my "+DN[dk2]:"";}if(fn===connectPage||fn===joinPage)return "";if(fn===startWith)return "Begin";if(fn===dive)return "Right now";if(fn===explorePickPage)return "Explore more";if(fn===needQsPage)return needTitle(need(arg));if(fn===areaQsPage)return words(row(arg));if(fn===feelPage)return "How do you feel about…";if(fn===explorePage)return "Explore";if(fn===askedPage)return "A closer look";if(fn===feelWhatPage)return "What I would like to feel";if(fn===optionsPage)return words(row(arg));if(fn===offerPage)return "";if(fn===invite)return "";if(fn===notNow)return "";if(fn===remind)return "Email reminder";return "Thank you";}
 function drawRail(){var e=document.getElementById("rail"),R=load(),p=sectionKeys(),k=cur===needQsPage||cur===areaQsPage?curArg:"",i=p.indexOf(k);if(p.length<2||i<0){e.innerHTML="";return;}var did=R.areasDone||[];
- e.innerHTML='<div class="rdots">'+p.map(function(a,j){var d=did.indexOf(a)>-1,n=sectionTitle(a);return '<button type="button" class="rdot'+(j===i?" now":"")+(d?" did":"")+'" data-a="'+a+'" aria-label="'+esc(n)+(d?", finished":"")+'"'+(j===i?' aria-current="step"':'')+'>'+(need(a)?NE[need(a).n]:ico(a,18))+(d?'<span class="rchk" aria-hidden="true">✓</span>':'')+'</button>';}).join("")+'</div>';
+ e.innerHTML='<div class="rdots">'+p.map(function(a,j){var d=did.indexOf(a)>-1,n=sectionTitle(a);return '<button type="button" class="rdot'+(j===i?" now":"")+(d?" did":"")+'" data-a="'+a+'" aria-label="'+esc(n)+(d?", finished":"")+'"'+(j===i?' aria-current="step"':'')+'>'+(need(a)?String(j+1):ico(a,18))+(d?'<span class="rchk" aria-hidden="true">✓</span>':'')+'</button>';}).join("")+'</div>';
  e.querySelectorAll(".rdot").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-a");if(a===k)return;R.exp=R.exp||{};R.exp[a]="Yes";save(R);goSection(a);});});}
 function drawCrumbs(){drawCrumbs0();var nav=document.getElementById("crumbs");if(nav.innerHTML){nav.insertAdjacentHTML("afterbegin",'<a href="'+tHref([[welcomePage,null]])+'" id="crumbhome">Welcome</a><span aria-hidden="true">/</span>');var hb=document.getElementById("crumbhome");if(hb)hb.addEventListener("click",function(e){if(!plain(e))return;fwd=hist.concat([[cur,curArg]]).concat(fwd);hist=[];cur=welcomePage;curArg=null;render();});}}
 function drawCrumbs0(){var nav=document.getElementById("crumbs"),trail=hist.concat([[cur,curArg]]);if(cur===welcomePage||cur===connectPage||cur===joinPage||cur===sumPage){nav.innerHTML="";return;}if(trail.length<2){nav.innerHTML="";return;}
@@ -327,7 +328,7 @@ function drawCrumbs0(){var nav=document.getElementById("crumbs"),trail=hist.conc
  nav.innerHTML=trail.map(function(t,i){return [t,i];}).filter(function(x){return keep.indexOf(x[1])>-1&&x[0][0]!==welcomePage&&crumbName(x[0][0],x[0][1])!=="";}).map(function(x){var t=x[0],i=x[1];var n=esc(crumbName(t[0],t[1]));return i===lastK?'<b aria-current="page">'+n+'</b>':'<a href="'+tHref(trail.slice(0,i+1))+'" data-c="'+i+'">'+n+'</a><span aria-hidden="true">/</span>';}).join("");
  nav.querySelectorAll("a[data-c]").forEach(function(b){b.addEventListener("click",function(e){if(!plain(e))return;var i=+b.getAttribute("data-c"),t=hist[i];fwd=hist.slice(i+1).concat([[cur,curArg]]).concat(fwd);hist=hist.slice(0,i);cur=t[0];curArg=t[1];render();});});}
 function row(k){for(var i=0;i<ROWS.length;i++)if(ROWS[i].k===k)return ROWS[i];}
-var EMO2={"Inspiration":"\u{1F4AB}","Ah-ha!'s":"\u{1F4A1}","Possibility":"\u{1FA9F}","Creativity":"\u{1F3A8}","Wonder":"\u{1F31F}","Abundance":"\u{1F33E}","With others in a room":"\u{1F465}","At a talk":"\u{1F3A4}","In conversation":"\u{1F4AC}","On my own":"\u{1F464}","In stillness":"\u{1F56F}\u{FE0F}","During rest":"\u{1FAB7}","Looking at something that exists":"\u{1F440}","Social media":"\u{1F4F1}","Podcasts":"\u{1F3A7}","Creating things":"\u{1F6E0}\u{FE0F}","Outdoors":"\u{1F332}","I don't know":"\u2753"};
+var EMO2={"Inspiration":"","Ah-ha!'s":"","Possibility":"","Creativity":"","Wonder":"","Abundance":"","With others in a room":"","At a talk":"","In conversation":"","On my own":"","In stillness":"","During rest":"","Looking at something that exists":"","Social media":"","Podcasts":"","Creating things":"","Outdoors":"","I don't know":""};
 function emo2(x){return EMO2[x]?'<span class="emj">'+EMO2[x]+"</span> ":"";}
 var MORE={};
 function grpRow(key,q,list,sel,attr){var n=0,hid=[],h="";q.grp.forEach(function(g){var idx=[];for(var i=0;i<g[1];i++)idx.push(n++);g.idx=idx;});
@@ -712,26 +713,26 @@ var _gpMethodPicked={};
     return w;
   }
   var GP_STAGE_LIST = [
-    ['Analyzing', '\u{1F4CA}', 'p', 'researching, investigating, interviewing, comparing'],
-    ['Designing', '\u{1F3A8}', 'p', 'imagining, sketching, outlining, setting goals'],
-    ['Modeling', '\u{1F9E9}', 'p', 'prototyping, mocking up, simulating, diagramming'],
-    ['Planning', '\u{1F5C2}', 'p', 'organizing, scheduling, budgeting, prioritizing'],
-    ['Funding', '\u{1F4B0}', 'p', 'fundraising, investing, pitching, lending'],
-    ['Sourcing', '\u{1F50D}', 'p', 'gathering materials, finding suppliers, finding people, finding spaces'],
-    ['Making', '\u{1F6E0}\uFE0F', 'p', 'building, crafting, constructing, creating'],
-    ['Manufacturing', '\u{1F3ED}', 'p', 'producing, assembling, fabricating, processing'],
-    ['Testing', '\u{1F9EA}', 'p', 'checking quality, piloting, reviewing drafts, experimenting'],
-    ['Delivering', '\u{1F69A}', 'p', 'packaging, shipping, installing, launching'],
-    ['Demonstrating', '\u{1F4DA}', 'p', 'teaching, training, showing, explaining'],
-    ['Promoting', '\u{1F4E3}', 'p', 'storytelling, writing, photographing, marketing'],
-    ['Supporting', '\u{1F6DF}', 'p', 'helping, guiding, answering questions, troubleshooting'],
-    ['Repairing', '\u{1F527}', 'p', 'fixing, maintaining, restoring, mending'],
-    ['Evaluating', '\u2705', 'p', 'measuring results, assessing, surveying, reflecting'],
-    ['Improving', '\u{1F4C8}', 'p', 'listening, refining, iterating, updating'],
-    ['Repurposing', '\u267B\uFE0F', 'p', 'recycling, reselling, reusing, passing on'],
-    ['Advising', '\u{1F9ED}', 'a', 'consulting, advising, mentoring, recommending'],
-    ['Facilitating', '\u{1F300}', 'a', 'coaching, connecting, mediating, convening'],
-    ['Caring', '\u{1F33F}', 'a', 'healing, comforting, nurturing, tending']
+    ['Analyzing', '', 'p', 'researching, investigating, interviewing, comparing'],
+    ['Designing', '', 'p', 'imagining, sketching, outlining, setting goals'],
+    ['Modeling', '', 'p', 'prototyping, mocking up, simulating, diagramming'],
+    ['Planning', '', 'p', 'organizing, scheduling, budgeting, prioritizing'],
+    ['Funding', '', 'p', 'fundraising, investing, pitching, lending'],
+    ['Sourcing', '', 'p', 'gathering materials, finding suppliers, finding people, finding spaces'],
+    ['Making', '', 'p', 'building, crafting, constructing, creating'],
+    ['Manufacturing', '', 'p', 'producing, assembling, fabricating, processing'],
+    ['Testing', '', 'p', 'checking quality, piloting, reviewing drafts, experimenting'],
+    ['Delivering', '', 'p', 'packaging, shipping, installing, launching'],
+    ['Demonstrating', '', 'p', 'teaching, training, showing, explaining'],
+    ['Promoting', '', 'p', 'storytelling, writing, photographing, marketing'],
+    ['Supporting', '', 'p', 'helping, guiding, answering questions, troubleshooting'],
+    ['Repairing', '', 'p', 'fixing, maintaining, restoring, mending'],
+    ['Evaluating', '', 'p', 'measuring results, assessing, surveying, reflecting'],
+    ['Improving', '', 'p', 'listening, refining, iterating, updating'],
+    ['Repurposing', '', 'p', 'recycling, reselling, reusing, passing on'],
+    ['Advising', '', 'a', 'consulting, advising, mentoring, recommending'],
+    ['Facilitating', '', 'a', 'coaching, connecting, mediating, convening'],
+    ['Caring', '', 'a', 'healing, comforting, nurturing, tending']
   ];
   var _gpStageOpen = false;
   var GP_METHOD_OLD = { 'organizing and planning': ['Planning'], 'repairing and fixing': ['Repairing'], 'demonstrating what i know': ['Demonstrating'], 'consulting and advising': ['Advising'], 'facilitating and coaching': ['Facilitating'], 'making and designing': ['Making', 'Designing'], 'caring and healing': ['Caring'], 'finding problems to fix': ['Analyzing'], 'diagnosing and treating': ['Caring'] };
@@ -814,30 +815,30 @@ var _gpMethodPicked={};
     return body;
   }
   var GP_SUBJ_LIST = [
-    ['Art', '\u{1F3A8}', 'drawing, painting, sculpture, design'],
-    ['Biology', '\u{1F9EC}', 'living things, the body, plants, ecology'],
-    ['Chemistry', '⚗️', 'substances, reactions, mixing, lab work'],
-    ['Computers and coding', '\u{1F4BB}', 'programming, apps, data, troubleshooting'],
-    ['Drama and theater', '\u{1F3AD}', 'acting, staging, improv, directing'],
-    ['Economics', '\u{1F4C8}', 'money, markets, trade, budgets'],
-    ['Education and teaching', '\u{1F393}', 'teaching, tutoring, how people learn, schools'],
-    ['Engineering and building', '\u{1F3D7}️', 'designing, building, fixing, machines'],
-    ['English and writing', '✍️', 'grammar, essays, storytelling, editing'],
-    ['Foreign languages', '\u{1F5E3}️', 'speaking, translating, grammar, cultures'],
-    ['Geography', '\u{1F5FA}️', 'maps, places, landforms, cultures'],
-    ['Health', '\u{1FA7A}', 'nutrition, first aid, wellness, the body'],
-    ['History', '\u{1F3DB}️', 'past events, research, timelines, people’s stories'],
-    ['Math', '\u{1F522}', 'numbers, algebra, geometry, statistics'],
-    ['Music', '\u{1F3B5}', 'singing, instruments, rhythm, composing'],
-    ['Philosophy', '\u{1F914}', 'big questions, ethics, logic, debate'],
-    ['Physical education and sports', '⚽', 'fitness, teamwork, games, coaching'],
-    ['Physics', '\u{1F9F2}', 'motion, energy, forces, electricity'],
-    ['Professional', '\u{1F4BC}', 'selling, managing, starting, planning'],
-    ['Psychology', '\u{1F9E0}', 'behavior, emotions, why people do things'],
-    ['Public speaking', '\u{1F3A4}', 'presenting, debating, persuading, storytelling'],
-    ['Reading and literature', '\u{1F4D6}', 'novels, poetry, analysis, book clubs'],
-    ['Science', '\u{1F52C}', 'experiments, observing, lab work, the natural world'],
-    ['Social studies', '\u{1F465}', 'government, communities, civics, society']
+    ['Art', '', 'drawing, painting, sculpture, design'],
+    ['Biology', '', 'living things, the body, plants, ecology'],
+    ['Chemistry', '', 'substances, reactions, mixing, lab work'],
+    ['Computers and coding', '', 'programming, apps, data, troubleshooting'],
+    ['Drama and theater', '', 'acting, staging, improv, directing'],
+    ['Economics', '', 'money, markets, trade, budgets'],
+    ['Education and teaching', '', 'teaching, tutoring, how people learn, schools'],
+    ['Engineering and building', '', 'designing, building, fixing, machines'],
+    ['English and writing', '', 'grammar, essays, storytelling, editing'],
+    ['Foreign languages', '', 'speaking, translating, grammar, cultures'],
+    ['Geography', '', 'maps, places, landforms, cultures'],
+    ['Health', '', 'nutrition, first aid, wellness, the body'],
+    ['History', '', 'past events, research, timelines, people’s stories'],
+    ['Math', '', 'numbers, algebra, geometry, statistics'],
+    ['Music', '', 'singing, instruments, rhythm, composing'],
+    ['Philosophy', '', 'big questions, ethics, logic, debate'],
+    ['Physical education and sports', '', 'fitness, teamwork, games, coaching'],
+    ['Physics', '', 'motion, energy, forces, electricity'],
+    ['Professional', '', 'selling, managing, starting, planning'],
+    ['Psychology', '', 'behavior, emotions, why people do things'],
+    ['Public speaking', '', 'presenting, debating, persuading, storytelling'],
+    ['Reading and literature', '', 'novels, poetry, analysis, book clubs'],
+    ['Science', '', 'experiments, observing, lab work, the natural world'],
+    ['Social studies', '', 'government, communities, civics, society']
   ];
   var _gpSubjPicked = {}, _gpSubjOpen = false;
   function gpSubjectsBody(){
@@ -916,34 +917,35 @@ function ownerOf(k,key){var f=MINE.flow||{},r=Object.keys(f).filter(function(j){
 function ansText(j,key){var F=flow(j),v=(((F.opts||{})[key]||[]).length?F.opts[key]:((F.branch||{})[key]||[])).slice(),o=F.other||{},t=o["n:"+key]||o[key]||"";v=v.map(function(x){return x==="+ Other"&&t?t:x;}).filter(function(x){return x!=="+ Other";});if(key==="Natural")v=v.concat(F.subjects||[]);return v.join(", ");}
 function moveAns(j,k,key){var A=flow(j),B=flow(k);["opts","branch"].forEach(function(p){if(A[p]&&A[p][key]){B[p]=B[p]||{};B[p][key]=A[p][key];delete A[p][key];}});var ao=A.other||{},bo=B.other=B.other||{};["n:"+key,key].forEach(function(z){if(ao[z]){bo[z]=ao[z];delete ao[z];}});if(key==="Natural"&&A.subjects){B.subjects=A.subjects;A.subjects=[];}save(MINE);}
 function sumHTML(title,j,key){return '<div class="qb"><h2>'+esc(title)+'</h2><p class="said">You told us: '+esc(ansText(j,key))+' <button type="button" class="lnk" data-chg="'+esc(key)+'" data-from="'+j+'">Change</button></p></div>';}
-var EMO={"Rest":"💙","Eat and drink":"🥘","Move":"🌀","Play":"🏓","Connect":"🌐","Create":"🎨","Connected":"🌐","Expressed":"🎨","Nourished":"🥘","Energized":"🌀","Playful":"🏓","Rested":"💙","Walking":"👣","Running":"⏱️","Cycling":"🚲","Swimming":"🌊","Dancing":"🎶","Yoga":"🪷","Climbing":"⛰️","Weightlifting":"🔩","Gardening":"🌱","Playing sports":"⚽"};
-EMO["Workout"]="🔩";EMO["Stretch"]="🪷";EMO["Dance"]="🥁";EMO["Dancing"]="🥁";
-for(var ek in {"Soak": "🛁", "Nap time": "💤", "Breathing": "🌬️", "Visualization": "🌅", "Journaling": "📓", "Music": "🎵", "Sun": "☀️", "Relaxing walk": "👣", "Time outdoors": "🌲"})EMO[ek]={"Soak": "🛁", "Nap time": "💤", "Breathing": "🌬️", "Visualization": "🌅", "Journaling": "📓", "Music": "🎵", "Sun": "☀️", "Relaxing walk": "👣", "Time outdoors": "🌲"}[ek];
-EMO["Float"]="🌊";EMO["Body scan"]="🔦";EMO["Ball roll"]="🎾";EMO["Meditation"]="☮️";EMO["Light therapy"]="🔆";EMO["Slow movement"]="🍃";
-EMO["Massage"]="🛋️";EMO["Foam roll"]="🥖";EMO["Sound"]="🎼";
-for(var ek2 in {"Connect with self/others/place/nature": "🌱", "Create to express (explore/design/build/share)": "🎨", "Eat and drink to nourish (design/prepare/gather)": "🥘", "Move freely to energize (flexibility/agility/strength/endurance)": "🌀", "Play games/music": "🏓", "Time inwards to rest (breathe/notice/nap/sleep)": "💙", "Feedback": "💡", "Knowledge": "📚", "Access": "🔑", "Accountability": "🎯", "Collaboration": "⏰", "Funding": "💰", "A workspace": "🪑", "A resource": "🔧"})EMO[ek2]={"Connect with self/others/place/nature": "🌱", "Create to express (explore/design/build/share)": "🎨", "Eat and drink to nourish (design/prepare/gather)": "🥘", "Move freely to energize (flexibility/agility/strength/endurance)": "🌀", "Play games/music": "🏓", "Time inwards to rest (breathe/notice/nap/sleep)": "💙", "Feedback": "💡", "Knowledge": "📚", "Access": "🔑", "Accountability": "🎯", "Collaboration": "⏰", "Funding": "💰", "A workspace": "🪑", "A resource": "🔧"}[ek2];
-EMO["Games & Strategy"]="🎲";EMO["Collecting"]="🪙";EMO["Making & Collecting"]="🧶";EMO["Movement & Performance"]="🎭";EMO["Outdoor & Nature"]="🌲";EMO["Sports"]="⚽";
+var EMO={"Rest":"","Eat and drink":"","Move":"","Play":"","Connect":"","Create":"","Connected":"","Expressed":"","Nourished":"","Energized":"","Playful":"","Rested":"","Walking":"","Running":"","Cycling":"","Swimming":"","Dancing":"","Yoga":"","Climbing":"","Weightlifting":"","Gardening":"","Playing sports":""};
+EMO["Workout"]="";EMO["Stretch"]="";EMO["Dance"]="";EMO["Dancing"]="";
+for(var ek in {"Soak": "", "Nap time": "", "Breathing": "", "Visualization": "", "Journaling": "", "Music": "", "Sun": "", "Relaxing walk": "", "Time outdoors": ""})EMO[ek]={"Soak": "", "Nap time": "", "Breathing": "", "Visualization": "", "Journaling": "", "Music": "", "Sun": "", "Relaxing walk": "", "Time outdoors": ""}[ek];
+EMO["Float"]="";EMO["Body scan"]="";EMO["Ball roll"]="";EMO["Meditation"]="";EMO["Light therapy"]="";EMO["Slow movement"]="";
+EMO["Massage"]="";EMO["Foam roll"]="";EMO["Sound"]="";
+for(var ek2 in {"Connect with self/others/place/nature": "", "Create to express (explore/design/build/share)": "", "Eat and drink to nourish (design/prepare/gather)": "", "Move freely to energize (flexibility/agility/strength/endurance)": "", "Play games/music": "", "Time inwards to rest (breathe/notice/nap/sleep)": "", "Feedback": "", "Knowledge": "", "Access": "", "Accountability": "", "Collaboration": "", "Funding": "", "A workspace": "", "A resource": ""})EMO[ek2]={"Connect with self/others/place/nature": "", "Create to express (explore/design/build/share)": "", "Eat and drink to nourish (design/prepare/gather)": "", "Move freely to energize (flexibility/agility/strength/endurance)": "", "Play games/music": "", "Time inwards to rest (breathe/notice/nap/sleep)": "", "Feedback": "", "Knowledge": "", "Access": "", "Accountability": "", "Collaboration": "", "Funding": "", "A workspace": "", "A resource": ""}[ek2];
+EMO["Games & Strategy"]="";EMO["Collecting"]="";EMO["Making & Collecting"]="";EMO["Movement & Performance"]="";EMO["Outdoor & Nature"]="";EMO["Sports"]="";
 EMO["Walk"]=EMO["Walking"];EMO["Run"]=EMO["Running"];EMO["Cycle"]=EMO["Cycling"];EMO["Swim"]=EMO["Swimming"];EMO["Garden"]=EMO["Gardening"];EMO["Sport"]=EMO["Playing sports"];
 function emo(x){return EMO[x]?'<span class="emj">'+EMO[x]+"</span> ":"";}
 function recSearchHTML(key){return '<div class="own recsearch" data-recsearch="'+esc(key)+'"><input type="text" maxlength="60" class="recin" placeholder="Search" aria-label="Search activities" autocomplete="off"></div><div class="recres" data-recres="'+esc(key)+'"></div>';}
 var FINDM=["Connected","Energized to move","Playful","Rested"];
 function findHas(key){return key==="place"||key==="expression"||key.indexOf("rec:")===0;}
 function findBox(key){return '<div class="find" data-f="'+esc(key)+'"><p class="findsub">Select or search what you enjoy.</p><div class="findrow"><input type="search" maxlength="60" placeholder="Search" aria-label="Search or add" autocomplete="off"><button type="button" class="btn">Add</button></div><div class="opts pills findres"></div></div>';}
+var XOUT=' <span aria-hidden="true" style="margin-left:6px">\u00d7</span>';
 function withOwn(list,sel){var base=list.filter(function(l){return l!=="+ Other";}),own=(sel||[]).filter(function(v){return v!=="+ Other"&&list.indexOf(v)<0;});return base.concat(own).concat(list.indexOf("+ Other")>-1?["+ Other"]:[]);}
 function optionsPage(k){
  var host=document.getElementById("optshost");
  var F=flow(k),h="";
  var br=F.branch=F.branch||{},oth=F.other=F.other||{},bOwn=F.brOwn=F.brOwn||{},act=activeBr(F);
- function drawB(B){if(B.k==="expression"&&row(k)){var rw=row(k),dd=dv(k).a;if(!rw.noq&&[0,1].slice(0,rw.q.length).some(function(i){return !(dd[i]||[]).filter(function(x){return x!=="I don't know";}).length;}))return;}if(k==="body"&&(B.k==="mealsNow"||B.k==="mealsWant")&&dv(k).a[1].indexOf("My body")<0)return;var ow=ownerOf(k,B.k);if(ow){h+=sumHTML(B.q,ow,B.k);return;}if(B.after&&!(br[B.after]||[]).length)return;var c=br[B.k]=br[B.k]||[],isRec=B.k.indexOf("rec:")===0,list=withOwn(isRec?B.l.slice(0,-1).concat(bOwn[B.k]||[]).concat([B.l[B.l.length-1]]):B.l,findHas(B.k)?c.concat([]).filter(function(v){return (bOwn[B.k]||[]).indexOf(v)<0;}):[]);h+='<div class="qb"'+(isRec?' data-skip="1"':'')+'>'+(B.chart?mealChart():'')+'<h2>'+esc(B.q)+'</h2>'+(findHas(B.k)?findBox(B.k):'')+'<div class="opts pills">'+list.map(function(l){return '<button type="button" class="opt br'+(c.indexOf(l)>-1?" on":"")+(l==="+ Other"?" other":"")+'" data-b="'+esc(B.k)+'" data-v="'+esc(l)+'">'+emo(l)+esc(l)+'</button>';}).join("")+'</div>'+(c.indexOf("+ Other")>-1?(isRec?recSearchHTML(B.k):'<div class="own"><input type="text" maxlength="80" placeholder="In my own words" data-o="'+esc(B.k)+'" value="'+esc(oth[B.k]||"")+'" aria-label="Other"></div>'):'')+'</div>';}
+ function drawB(B){if(B.k==="expression"&&row(k)){var rw=row(k),dd=dv(k).a;if(!rw.noq&&[0,1].slice(0,rw.q.length).some(function(i){return !(dd[i]||[]).filter(function(x){return x!=="I don't know";}).length;}))return;}if(k==="body"&&(B.k==="mealsNow"||B.k==="mealsWant")&&dv(k).a[1].indexOf("My body")<0)return;var ow=ownerOf(k,B.k);if(ow){h+=sumHTML(B.q,ow,B.k);return;}if(B.after&&!(br[B.after]||[]).length)return;var c=br[B.k]=br[B.k]||[],isRec=B.k.indexOf("rec:")===0,list=withOwn(isRec?B.l.slice(0,-1).concat(bOwn[B.k]||[]).concat([B.l[B.l.length-1]]):B.l,findHas(B.k)?c.concat([]).filter(function(v){return (bOwn[B.k]||[]).indexOf(v)<0;}):[]);h+='<div class="qb"'+(isRec?' data-skip="1"':'')+'>'+(B.chart?mealChart():'')+'<h2>'+esc(B.q)+'</h2>'+(findHas(B.k)?findBox(B.k):'')+'<div class="opts pills">'+list.map(function(l){return '<button type="button" class="opt br'+(c.indexOf(l)>-1?" on":"")+(l==="+ Other"?" other":"")+'" data-b="'+esc(B.k)+'" data-v="'+esc(l)+'">'+emo(l)+esc(l)+(B.l.indexOf(l)<0&&c.indexOf(l)>-1?XOUT:"")+'</button>';}).join("")+'</div>'+(c.indexOf("+ Other")>-1?(isRec?recSearchHTML(B.k):'<div class="own"><input type="text" maxlength="80" placeholder="In my own words" data-o="'+esc(B.k)+'" value="'+esc(oth[B.k]||"")+'" aria-label="Other"></div>'):'')+'</div>';}
  F.explore.forEach(function(x,xi){var q=(k==="energy"||k==="needs")&&x==="Playful"?"What energizes you?":"How do you like to "+EXP[x]+"?";
   var ow=ownerOf(k,x);
-  if(ow){h+=sumHTML(x==="Natural"?"What comes most naturally to you?":q,ow,x);}else if(x==="Natural"){h+=findBox("nat")+'<div data-gp="1"></div>';}else if(x==="Expression"){}else if(LISTS[x]){var cur=F.opts[x]=F.opts[x]||[];h+='<div class="qb">'+(need(k)?'':'<h2>'+esc(q)+'</h2>')+(FINDM.indexOf(x)>-1?findBox("m:"+x):'')+'<div class="opts pills">'+withOwn(LISTS[x],FINDM.indexOf(x)>-1?cur:[]).map(function(l){return '<button type="button" class="opt'+(cur.indexOf(l)>-1?" on":"")+(l==="+ Other"?" other":"")+'" data-x="'+xi+'" data-v="'+esc(l)+'">'+emo(l)+esc(l)+'</button>';}).join("")+'</div></div>';}
+  if(ow){h+=sumHTML(x==="Natural"?"What comes most naturally to you?":q,ow,x);}else if(x==="Natural"){h+=findBox("nat")+'<div data-gp="1"></div>';}else if(x==="Expression"){}else if(LISTS[x]){var cur=F.opts[x]=F.opts[x]||[];h+='<div class="qb">'+(need(k)?'':'<h2>'+esc(q)+'</h2>')+(FINDM.indexOf(x)>-1?findBox("m:"+x):'')+'<div class="opts pills">'+withOwn(LISTS[x],FINDM.indexOf(x)>-1?cur:[]).map(function(l){return '<button type="button" class="opt'+(cur.indexOf(l)>-1?" on":"")+(l==="+ Other"?" other":"")+'" data-x="'+xi+'" data-v="'+esc(l)+'">'+emo(l)+esc(l)+(LISTS[x].indexOf(l)<0?XOUT:"")+'</button>';}).join("")+'</div></div>';}
   else{h+='<div class="qb"><h2>'+esc(TXT[x])+'</h2><div class="own"><input type="text" maxlength="80" placeholder="In my own words" data-t="'+xi+'" value="'+esc((F.opts[x]||[""])[0]||"")+'" aria-label="'+esc(TXT[x])+'"></div></div>';}if((F.opts[x]||[]).indexOf("+ Other")>-1)h+='<div class="own"><input type="text" maxlength="80" placeholder="In my own words" data-o="n:'+esc(x)+'" value="'+esc(oth["n:"+x]||"")+'" aria-label="Other"></div>';act.filter(function(B){return B.need===x;}).forEach(drawB);});
  host.innerHTML=h;
  host.querySelectorAll("[data-chg]").forEach(function(b){b.addEventListener("click",function(){moveAns(b.getAttribute("data-from"),k,b.getAttribute("data-chg"));save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);});});
  var gph=host.querySelector('[data-gp]');if(gph){gph.replaceWith(gpNaturalBlock(k));var card=host.querySelector("[data-gp-card]"),nb=host.querySelector('.find[data-f="nat"]');if(card&&nb)card.insertBefore(nb,card.children[2]||null);}
  var y=window.scrollY;
- host.querySelectorAll(".opt.br").forEach(function(b){b.addEventListener("click",function(){var B=act.filter(function(x){return x.k===b.getAttribute("data-b");})[0],v=b.getAttribute("data-v"),c=br[B.k],i=c.indexOf(v);if(i>-1)c.splice(i,1);else{if(B.one)c.length=0;c.push(v);}save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);});});
+ host.querySelectorAll(".opt.br").forEach(function(b){b.addEventListener("click",function(){var B=act.filter(function(x){return x.k===b.getAttribute("data-b");})[0],v=b.getAttribute("data-v"),c=br[B.k],i=c.indexOf(v);if(i>-1){c.splice(i,1);if(B.l.indexOf(v)<0&&bOwn[B.k]){var j=bOwn[B.k].indexOf(v);if(j>-1)bOwn[B.k].splice(j,1);}}else{if(B.one)c.length=0;c.push(v);}save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);});});
  host.querySelectorAll("input[data-o]").forEach(function(t){t.addEventListener("input",function(){oth[t.getAttribute("data-o")]=t.value.trim();save(MINE);});});
  function recAdd(key,v){if(!v)return;var B2=act.filter(function(x){return x.k===key;})[0];if(B2&&B2.l.indexOf(v)<0&&(bOwn[key]||[]).indexOf(v)<0){bOwn[key]=bOwn[key]||[];bOwn[key].push(v);}var cc=br[key]=br[key]||[];if(cc.indexOf(v)<0)cc.push(v);save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);}
  host.querySelectorAll(".recin").forEach(function(inp){inp.addEventListener("input",function(){var key=inp.closest(".recsearch").getAttribute("data-recsearch"),res=host.querySelector('[data-recres="'+key+'"]'),q=inp.value.trim(),ql=q.toLowerCase();if(!res)return;if(!ql){res.innerHTML="";return;}var have=(br[key]||[]).concat(bOwn[key]||[]),m=RECS_ALL.filter(function(x){return x.toLowerCase().indexOf(ql)>-1&&have.indexOf(x)<0;}).slice(0,8),rh=m.map(function(x){return '<button type="button" class="opt recadd" data-add="'+esc(x)+'">'+emo(x)+esc(x)+'</button>';}).join("");if(!m.length)rh+='<button type="button" class="opt recadd other" data-add="'+esc(q)+'">+ Add “'+esc(q)+'”</button>';res.innerHTML='<div class="opts pills">'+rh+'</div>';res.querySelectorAll(".recadd").forEach(function(b){b.addEventListener("click",function(){recAdd(key,b.getAttribute("data-add"));});});});});
@@ -954,7 +956,7 @@ function optionsPage(k){
   function redraw(){save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);}
   function add(v){if(nat){var sub=GP_SUBJ_LIST.some(function(a){return a[0]===v;}),a=sub?(F.subjects=F.subjects||[]):(F.opts.Natural=F.opts.Natural||[]);if(a.indexOf(v)<0)a.push(v);}else{var c=main?(F.opts[x]=F.opts[x]||[]):(br[key]=br[key]||[]);if(B&&B.one)c.length=0;if(c.indexOf(v)<0)c.push(v);}redraw();}
   function chip(v,label,on,fn){var b=document.createElement("button");b.type="button";b.className="opt"+(on?" on":"")+(label!==v?" other":"");b.textContent=label;b.addEventListener("click",function(){fn(v);});res.appendChild(b);}
-  function show(){res.textContent="";var t=inp.value.trim().toLowerCase();if(!t){if(nat)(F.opts.Natural||[]).filter(function(v){return pool.indexOf(v)<0;}).forEach(function(v){chip(v,v,true,function(){F.opts.Natural.splice(F.opts.Natural.indexOf(v),1);redraw();});});return;}pool.filter(function(v){return v.toLowerCase().indexOf(t)>-1&&sel().indexOf(v)<0;}).slice(0,8).forEach(function(v){chip(v,v,false,add);});}
+  function show(){res.textContent="";var t=inp.value.trim().toLowerCase();if(!t){if(nat)(F.opts.Natural||[]).filter(function(v){return pool.indexOf(v)<0;}).forEach(function(v){chip(v,v,true,function(){F.opts.Natural.splice(F.opts.Natural.indexOf(v),1);redraw();});res.lastChild.insertAdjacentHTML("beforeend",XOUT);});return;}pool.filter(function(v){return v.toLowerCase().indexOf(t)>-1;}).slice(0,8).forEach(function(v){chip(v,v,sel().indexOf(v)>-1,add);});}
   function typed(){var v=inp.value.trim();if(!v){inp.focus();return;}var m=pool.filter(function(a){return a.toLowerCase()===v.toLowerCase();})[0];add(m||v);}
   inp.addEventListener("input",show);inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();typed();}});box.querySelector(".btn").addEventListener("click",typed);show();});
  host.querySelectorAll("input[data-t]").forEach(function(t){t.addEventListener("input",function(){F.opts[F.explore[+t.getAttribute("data-t")]]=[t.value.trim()].filter(Boolean);save(MINE);});});
