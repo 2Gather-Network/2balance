@@ -216,6 +216,7 @@ function hasMore(){return (S.help[key()]||[]).length>0;}
 function step(n){S.step=n;draw();window.scrollTo(0,0);}
 function last(){return hasMore()?"more":"help";}
 function seed(k,all,had){var m=S.more[key()]=S.more[key()]||{};if(!m[k])m[k]=had.filter(function(x){return all.indexOf(x)>-1;});}
+function onward(){if(S.at<chosen().length-1){S.at++;S.step="help";}else S.step="done";draw();window.scrollTo(0,0);}
 function group(title,k,list,one,other){
   var sel=ans(k),own=ans(k+"Own");
   var h='<h2 class="q">'+esc(title)+'</h2><div class="opts pills">';
