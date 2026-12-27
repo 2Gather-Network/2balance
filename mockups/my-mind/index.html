@@ -88,6 +88,7 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 .res{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #DDE4EE;padding:10px 12px;cursor:pointer;}
 .res.add{color:var(--brand);}
 #app .own .btn{font-weight:400;}
+.said{font-size:16px;line-height:1.5;margin:18px 0 14px}.said a{color:#1F699E;font-weight:700}
 .test{font-size:13px;color:var(--soft);margin:0;}
 .upd{color:var(--brand);font-size:15px;animation:breathe 1.6s ease-in-out infinite;}
 @keyframes breathe{50%{opacity:.35;}}
@@ -119,7 +120,7 @@ var PLAYS=["Games & Strategy", "Collecting", "Movement & Performance", "Music", 
 var TIPS={"mindPerceptive": {"create": "Drawing makes you look closely.", "connect": "Time in a place or nature opens your senses.", "move": "You see more on foot.", "eat": "Tasting slowly trains attention."}, "mindCurious": {"create": "Exploring leads to more.", "connect": "Other people's lives raise questions.", "play": "Games ask what if.", "move": "A new route shows you new things.", "eat": "New foods open up places."}, "mindDetail": {"create": "Making something well takes care.", "connect": "Listening closely is attention.", "play": "Music practice takes care.", "eat": "Following a recipe takes care."}, "mindClearEyed": {"create": "Writing it down sorts it out.", "connect": "Others see what you miss.", "move": "A walk clears your head.", "eat": "It is hard to think when hungry."}, "mindDirect": {"create": "Writing it first helps you say it.", "connect": "Trust makes honesty easier."}, "mindSuccinct": {"create": "Editing teaches you to cut.", "connect": "Watching a listener shows you what matters.", "play": "Word games reward few words."}, "mindArticulate": {"create": "Writing is practice.", "connect": "Conversation is practice.", "play": "Word games give you more words."}, "mindIntelligent": {"create": "Building things puts it to use.", "connect": "Others teach you.", "play": "Puzzles stretch it.", "move": "Moving sharpens thinking.", "eat": "Your brain needs fuel."}, "mindCapable": {"create": "Making things is solving problems.", "connect": "Someone can show you how.", "play": "Puzzles are problem solving.", "move": "A walk helps when you are stuck."}, "mindAnalytical": {"create": "Design means seeing how parts fit.", "connect": "Another person's questions make you look again.", "play": "Strategy games show you how parts fit."}, "mindReasoned": {"create": "Writing shows the steps.", "connect": "Talking it out tests it.", "play": "Strategy games practice it.", "eat": "Hunger makes patience harder."}, "mindDiscerning": {"create": "Making something means choosing what to keep.", "connect": "Quiet time with yourself shows you.", "move": "A walk helps things settle."}, "mindDiscriminating": {"create": "Every design is a set of choices.", "connect": "You choose who to spend time with.", "eat": "You choose what to eat every day."}, "mindBigPicture": {"create": "Drawing it out shows how it fits.", "connect": "Others see parts you miss.", "move": "Stepping outside gives you distance."}, "mindExpansive": {"create": "Exploring stretches you.", "connect": "New people bring new views.", "play": "Playing a role lets you be someone else.", "move": "New places bring new views.", "eat": "Foods from other cultures bring new views."}, "mindInsightful": {"create": "Making things teaches you.", "connect": "Someone's question can unlock one.", "play": "Play lets the answer come on its own.", "move": "Ideas come on walks."}, "mindHumorous": {"create": "Silly stories and drawings are fun to make.", "connect": "Laughter spreads between people.", "play": "Play keeps you light."}};
 function tip(w,k){var m=MIND.filter(function(x){return x[1]===w;})[0];return m&&TIPS[m[0]]&&TIPS[m[0]][k]||"";}
 var LINKS=["With myself", "With others", "With a place", "With nature", "With animals", "With something I believe in"];
-var S={ratings:null,sample:false,answers:{},loading:true,words:[],added:[],all:false,otherOpen:false,typed:"",step:"pick",at:0,help:{},more:{}};
+var S={ratings:null,sample:false,answers:{},loading:true,words:[],added:[],all:false,otherOpen:false,typed:"",step:"pick",when:"",at:0,help:{},more:{}};
 var WORDS=null,wordsAsked=false;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function me(){try{var m=window.CW&&CW.me&&CW.me();if(!m||!m.id||m.viewing||!CW.passParam())return "";return m.id;}catch(e){return "";}}
@@ -291,8 +292,14 @@ function picks(){
   });
   [].slice.call(app.querySelectorAll("[data-empty]")).forEach(function(x){x.click();x.style.display="none";});
 }
+var WHENS=[["now","Now","Great! Enjoy! At any time, you can create intentions "],["later","Later sometime","At your own pace. At any time, you can create intentions "],["unsure","Not sure","At any time, you can create and live into your intentions "]];
 function done(){
-  app.innerHTML=H1+'<p class="test">That is the end of this test. Nothing was saved.</p>'+foot(false);
+  var h=H1+'<h2 class="q">When would you like to do this?</h2><div class="opts pills">';
+  WHENS.forEach(function(w){h+=pill(w[1],S.when===w[0],'data-when="'+w[0]+'" aria-pressed="'+(S.when===w[0])+'"');});
+  h+='</div>';
+  WHENS.forEach(function(w){if(S.when===w[0])h+='<p class="said">'+w[2]+'<a href="/intentions">here</a>.</p>';});
+  app.innerHTML=h+'<p class="test">That is the end of this test. Nothing was saved.</p>'+foot(false);
+  on("[data-when]",function(b){S.when=b.getAttribute("data-when");draw();});
   on("#back",function(){step(last());});
 }
 draw();load();
