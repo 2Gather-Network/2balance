@@ -718,7 +718,7 @@ function needQsPage(k){
  var N=need(k),R=load();flow(k).explore=N.x.slice();
  app.innerHTML='<div class="qhead"><h1>'+esc(needAsk(N))+'</h1><div class="qside"><span aria-hidden="true">'+NE[N.n]+'</span><div id="qstep"></div></div></div><div id="optshost"></div><div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
  optionsPage(k);
- document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);save(R);go(offerPage,k);});
+ document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);save(R);intentOrNext(k);});
 }
 function areaQsPage(k){
  var r=row(k),R=load(),D=dv(k);
@@ -745,7 +745,7 @@ function areaQsPage(k){
    var o=app.querySelector('[data-q="'+qi+'"][data-other], .chk .oth[data-q="'+qi+'"]');
    if(o)o.addEventListener(o.tagName==="INPUT"?"change":"click",function(){if(o.tagName==="INPUT")o.checked=false;ownBox(qi,function(v){if(D.own[qi].indexOf(v)<0&&q.l.indexOf(v)<0)D.own[qi].push(v);toggle(v,true);draw();},q.l);});
   });
-  document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);D.need=needWords(k);save(R);go(offerPage,k);});
+  document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);D.need=needWords(k);save(R);intentOrNext(k);});
  }
  draw();
 }
@@ -1034,6 +1034,7 @@ function optionsPage(k){
  host.querySelectorAll(".exx").forEach(function(b){b.addEventListener("click",function(){var c=br.expression||[],i=c.indexOf(b.getAttribute("data-v"));if(i>-1)c.splice(i,1);save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);});});
  host.querySelectorAll("input[data-t]").forEach(function(t){t.addEventListener("input",function(){F.opts[F.explore[+t.getAttribute("data-t")]]=[t.value.trim()].filter(Boolean);save(MINE);});});
 }
+function intentOrNext(k){var nx=nextExplore(k);if(nx)goSection(nx);else go(offerPage,k);}
 function offerPage(k){
  var nx=nextExplore(k);
  app.innerHTML='<h1 class="q">Would you like to create an intention?</h1><div class="opts pills"><button type="button" class="opt" data-o="yes">'+lw("c","209","Yes")+'</button><button type="button" class="opt" data-o="no">'+lw("c","209","Not now")+'</button></div>';
