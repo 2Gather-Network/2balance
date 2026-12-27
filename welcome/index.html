@@ -441,6 +441,7 @@ function careBox(k,A){
 function discPage(){
  var R=load(),DD=R.deepDone||[],i=Math.min(DIS.i,DIS.list.length-1),k=DIS.list[i];
  if(!k){sumPage();return;}
+ if(breathe())return;
  var off=R.off||(R.off={}),A=off[k]||(off[k]=[]),y=window.scrollY,icons=areaIcons(k,DD.concat(DIS.done));
  app.classList.remove("cen");
  app.innerHTML='<div class="deepw d2 cwpf"><div class="modal-form"><aside class="deepk efb-side" aria-label="Key">'+keyBox(FLV,k)+'<div class="arow side">'+icons+'</div></aside>'
@@ -456,11 +457,18 @@ function discPage(){
  var cg=document.getElementById("cgoon");if(cg){cg.addEventListener("click",fin);document.getElementById("cstop").addEventListener("click",function(){document.getElementById("cbye").textContent="That\u2019s okay. Take the time you need and come back whenever you feel ready.";});}
 }
 var SKIP={k:"",to:"",why:"",pick:""};
+var BRW=["Take a deep breath","Feel your body","Notice what is happening","Hold it gently","Release the tension"],BRN=0,BRT=null,BRD=false;
+function breathed(){try{return BRD||sessionStorage.getItem("cw-breathed")==="1";}catch(e){return BRD;}}
+function breathe(){if(looking||breathed())return false;
+ app.innerHTML='<div style="text-align:center;padding:90px 0"><span id="breath" class="cw-loading" role="status" style="margin:0">'+BRW[BRN]+'</span></div>';
+ if(!BRT)BRT=setInterval(function(){var e=document.getElementById("breath");if(!e){clearInterval(BRT);BRT=null;BRN=0;return;}BRN++;if(BRN<BRW.length){e.textContent=BRW[BRN];return;}clearInterval(BRT);BRT=null;BRN=0;BRD=true;try{sessionStorage.setItem("cw-breathed","1");}catch(x){}render();},2000);
+ return true;}
 function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),DD=R.deepDone||(R.deepDone=[]),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
  if(!ks.length&&me()&&!LOADED){app.innerHTML="";return;}
  if(BOOT_AREA){var bi=ks.indexOf(BOOT_AREA);BOOT_AREA="";if(bi>-1&&(R.di||0)!==bi){R.di=bi;save(R);}}
  if(!ks.length){cur=explorePickPage;curArg="";fmStat("six_done");render();return;}
+ if(breathe()){syncCleanUrl();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
  if(bodyOrder(R)){save(R);A=D[k]||(D[k]=[]);}
  var icons=FIRSTP.map(function(p){var pk=p[0],on=!!C[pk],done=DD.indexOf(pk)>-1;return '<span class="aitem'+(on?" on":"")+(done?" done":"")+'" title="'+esc(p[1])+'">'+icoP(pk,30)+'<span class="adone" aria-hidden="true">'+(done?"\u2713":"")+'</span>'+(pk===k?'<span class="aword">'+esc(pk==="energy"?"power":DN[pk])+'</span>':"")+'</span>';}).join("");
