@@ -85,6 +85,7 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
   <div class="card"><div class="rail" id="rail"></div><div id="consent"></div><div id="app" aria-live="polite"></div><p class="sv" id="sv" aria-live="polite"></p></div>
 </div>
 <script>window.CW_SIGNIN="/signin/?next="+encodeURIComponent(location.pathname+location.search);window.CW_SIGNUP="/signup/?next="+encodeURIComponent(location.pathname+location.search);</script>
+<script src="/breath.js?v=1"></script>
 <script src="https://2gather.network/nav/identity.js?v=92"></script>
 <script src="https://2gather.network/nav/topbar.js?v=8.31" defer></script>
 <script src="https://2gather.network/nav/waiting-words.js?v=15"></script>
@@ -208,7 +209,7 @@ function welcomeFill(take){var v;
   if(x.v&&x.t&&(x.v==="up"||x.m))MINE.rdone[k]=true;});}
 function markDone(){try{if(!me())return;localStorage.setItem("cw-firstmin",JSON.stringify({who:String(CW.me().id||"").split(".").join("").toLowerCase(),yes:true}));}catch(e){}}
 function note(t){document.getElementById("sv").textContent=t;}
-function wait(on){var e=document.getElementById("cwl");if(on&&!e){e=document.createElement("div");e.id="cwl";e.className="cw-loading";e.textContent=(function(W){return W[Math.floor(Math.random()*W.length)]+"…";})(window.CW_WAITING_WORDS||["Settling in"]);var c=document.querySelector(".card");c.parentNode.insertBefore(e,c);}else if(!on&&e)e.remove();}
+function wait(on){var e=document.getElementById("cwl");if(on&&!e){e=document.createElement("div");e.id="cwl";e.className="cw-loading";var c=document.querySelector(".card");c.parentNode.insertBefore(e,c);cwBreath(e);}else if(!on&&e)e.remove();}
 var PEND={};var NOT_KEPT="Not saved yet: we could not load your earlier answers, so some of your picks are only on this screen.",DROPPED=["howIMove","howIRest","methods","subjects","expression"],rereads=0,rereadAt=0;
 function holding(all){return !readOk&&DROPPED.some(function(f){return all[f]!=="";});}
 function noEmoji(t){var B=["✈️ Travel", "✨ My imagination", "🌀 Facilitating and coaching", "🌊 My feelings", "🌍 My body", "🌲 Outdoors", "🌿 Caring and healing", "🍃 My mind", "🎉 Community & Culture", "🎨 Making and designing", "🎭 Arts & Expression", "🏡 Home Life", "💛 Rest & Recovery", "💼 Professional", "📚 Demonstrating what I know", "🔍 Finding problems to fix", "🔥 My energy", "🔧 Repairing and fixing", "🗂 Organizing and planning", "🥘 Food & Drink", "🧭 Consulting and advising", "🩺 Diagnosing and treating"];return t.split("|").map(function(x){return B.indexOf(x)>-1?x.slice(x.indexOf(" ")+1):x;}).join("|").trim();}
@@ -252,7 +253,7 @@ function consentBox(){clearBox();var h=document.getElementById("consent"),quiet=
 function consentSend(){var id=me(),h=document.getElementById("consent"),pick=h.querySelector("input[name=cpick]:checked");if(!id||!pick)return;
  if(pick.value==="no"){fmStat("save_no");try{sessionStorage.setItem(CNO,cwho());}catch(e){}keepNo();CASK=false;h.innerHTML="";note("");consentBox();pickNext();return;}
  var row=document.getElementById("crow"),msg=document.getElementById("cmsg"),go_=document.getElementById("cgo"),radios=h.querySelectorAll("input[name=cpick]");radios.forEach(function(r){r.disabled=true;});
- var u=document.createElement("p");u.className="upd";u.textContent="Updating...";go_.style.display="none";row.appendChild(u);msg.textContent="";
+ var u=document.createElement("p");u.className="upd";cwBreath(u);go_.style.display="none";row.appendChild(u);msg.textContent="";
  fetch(GS+"?action=saveBalanceAnswers&appearId="+encodeURIComponent(id)+"&consent="+CVER+"&match=yes",{method:"POST",keepalive:true}).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;delete MINE.declined;consentKeep(true);CASK=false;CDONE=cur;h.innerHTML="";consentBox();pickNext();flush();}).catch(function(){u.remove();radios.forEach(function(r){r.disabled=false;});go_.style.display="";msg.textContent="Could not save. Try again.";});}
 function flush(){clearTimeout(timer);timer=null;var id=me();if(!id||looking||MINE.declined||!consented())return;sendRates();var all=vals(),out={},any=false,hd=holding(all);Object.keys(all).forEach(function(f){if(typeof all[f]==="string")all[f]=noEmoji(all[f]);});if(hd&&!document.hidden&&rereads<3&&Date.now()-rereadAt>20000){rereads++;rereadAt=Date.now();lookUp();return;}if(!readOk)DROPPED.forEach(function(f){delete all[f];});Object.keys(all).forEach(function(f){var last=Object.prototype.hasOwnProperty.call(PEND,f)?PEND[f]:(sent[f]||"");if(all[f]!==last){out[f]=all[f];PEND[f]=all[f];any=true;}});if(hd)note(NOT_KEPT);if(!any)return;
  var base=GS+"?action=saveBalanceAnswers&appearId="+encodeURIComponent(id)+"&answers=",TOO="Not saved yet: this answer is too long to keep. Please shorten it.",big=false,bad=false,good=0,parts=[],c={};
@@ -499,7 +500,7 @@ function skipWire(k,i,ks,R){
  var t=document.getElementById("skwhy"),sd=document.getElementById("sksend");if(!t)return;
  function leave(){var to=SKIP.to;SKIP={k:"",to:"",why:"",pick:""};if(to==="0")go(explorePickPage);else go(areaQsPage,"energy");}
  t.addEventListener("input",function(){SKIP.why=t.value;sd.textContent=t.value.trim()?"Send":"Continue";});
- sd.addEventListener("click",function(){var w=t.value.trim();if(!w){leave();return;}var m=document.getElementById("skmsg");sd.disabled=true;m.textContent="Sending…";
+ sd.addEventListener("click",function(){var w=t.value.trim();if(!w){leave();return;}var m=document.getElementById("skmsg");sd.disabled=true;cwBreath(m);
   fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance skipped section")+"&message="+encodeURIComponent("Skipped "+DN[k]+": "+w)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;leave();}).catch(function(){sd.disabled=false;m.textContent="Not sent. Please try again.";});});
 }
 var JOINB=["Yes, join","Tell me more","I have a question"],JOINA="",JOINQ={q:"",n:"",e:"",sent:""};
@@ -518,7 +519,7 @@ function joinPage(){
   [jq,jn,je].forEach(function(x){x.addEventListener("input",function(){JOINQ.q=jq.value;JOINQ.n=jn.value;JOINQ.e=je.value;});});
   js.addEventListener("click",function(){var q=jq.value.trim(),nm=jn.value.trim(),em=je.value.trim();
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
-   js.disabled=true;jm.textContent="Sending…";
+   js.disabled=true;cwBreath(jm);
    fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
  var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){if(load().invitedFor==="explore"){var f=sectionKeys()[0];if(f)goSection(f);else go(donePage);}else go(explorePickPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
@@ -609,12 +610,12 @@ function invite(from){
 }
 var FBSENT=false,FBPICK=false;
 function answersText(){var R=load(),out=[];[[R.deep,DQ,QNAME],[R.off,DH,FNAME]].forEach(function(p){DK.forEach(function(k){var A=p[0]&&p[0][k];if(!A)return;p[2][k].forEach(function(n,i){if(A[i]&&p[1][k][i])out.push(p[1][k][i]+": "+A[i]+" of 4");});});});var v=vals();Object.keys(v).forEach(function(f){var t=noEmoji(String(v[f]||""));if(!t)return;var l=f.replace(/^1st/,"").replace(/([a-z0-9])([A-Z])/g,"$1 $2").toLowerCase();out.push(l.charAt(0).toUpperCase()+l.slice(1)+": "+t.split("|").join(", "));});return out.join("\n").slice(0,5500);}
-function fbBox(){if(me()||FBSENT||document.getElementById("fbbox"))return;var d=document.createElement("div");d.id="fbbox";d.className="invite";d.style.cssText="margin-top:26px;text-align:left";d.innerHTML='<label class="elbl" for="fbt">Would you like to share any feedback? (optional)</label><textarea id="fbt" rows="4" maxlength="1000" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #C9DFF3;border-radius:16px;resize:vertical"></textarea><p class="sub" style="margin:6px 0 10px">No name is sent with this.</p><label class="chk"><input type="checkbox" id="fba"><span>Include my answers without my name, to help 2Balance improve.</span></label><div class="row"><button class="btn" type="button" id="fbs" style="display:none">Send</button></div><p class="emsg" id="fbm" aria-live="polite"></p>';app.appendChild(d);var t=d.querySelector("#fbt"),c=d.querySelector("#fba"),b=d.querySelector("#fbs"),m=d.querySelector("#fbm");function show(){b.style.display=t.value.trim()||c.checked?"":"none";}t.addEventListener("input",show);c.addEventListener("change",show);b.addEventListener("click",function(){var a=new Uint8Array(10);crypto.getRandomValues(a);var v=Array.prototype.map.call(a,function(x){return "abcdefghijklmnopqrstuvwxyz0123456789".charAt(x%36);}).join("");b.style.display="none";m.textContent="Sending…";fetch(GS+"?action=logFirstMinuteStep&step=feedback&visit="+v,{method:"POST",body:JSON.stringify({feedback:t.value.trim(),answers:c.checked?answersText():""})}).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;FBSENT=true;d.innerHTML='<p class="stmt">Thank you. Your feedback matters.</p>';}).catch(function(){m.textContent="Not sent. Please try again.";show();});});}
+function fbBox(){if(me()||FBSENT||document.getElementById("fbbox"))return;var d=document.createElement("div");d.id="fbbox";d.className="invite";d.style.cssText="margin-top:26px;text-align:left";d.innerHTML='<label class="elbl" for="fbt">Would you like to share any feedback? (optional)</label><textarea id="fbt" rows="4" maxlength="1000" style="width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #C9DFF3;border-radius:16px;resize:vertical"></textarea><p class="sub" style="margin:6px 0 10px">No name is sent with this.</p><label class="chk"><input type="checkbox" id="fba"><span>Include my answers without my name, to help 2Balance improve.</span></label><div class="row"><button class="btn" type="button" id="fbs" style="display:none">Send</button></div><p class="emsg" id="fbm" aria-live="polite"></p>';app.appendChild(d);var t=d.querySelector("#fbt"),c=d.querySelector("#fba"),b=d.querySelector("#fbs"),m=d.querySelector("#fbm");function show(){b.style.display=t.value.trim()||c.checked?"":"none";}t.addEventListener("input",show);c.addEventListener("change",show);b.addEventListener("click",function(){var a=new Uint8Array(10);crypto.getRandomValues(a);var v=Array.prototype.map.call(a,function(x){return "abcdefghijklmnopqrstuvwxyz0123456789".charAt(x%36);}).join("");b.style.display="none";cwBreath(m);fetch(GS+"?action=logFirstMinuteStep&step=feedback&visit="+v,{method:"POST",body:JSON.stringify({feedback:t.value.trim(),answers:c.checked?answersText():""})}).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;FBSENT=true;d.innerHTML='<p class="stmt">Thank you. Your feedback matters.</p>';}).catch(function(){m.textContent="Not sent. Please try again.";show();});});}
 function notNow(){if(!me())keepNo();app.innerHTML='<p class="stmt">If and when you\'re ready to begin, come back to explore how to tend to yourself. Start by exploring what you\'re good at, what lights you up, and where you get your energy.</p><div class="acts"><button class="btn" type="button" id="rem">Send me an email reminder</button></div>';
  document.getElementById("rem").addEventListener("click",function(){go(remind);});fbBox();}
 var REMIND_SELF=true,BUDDY_MATCH=false;
 function remindMe(id){
- app.innerHTML='<div class="invite"><h2 class="ih" id="rh">Sending your reminder…</h2></div>';
+ app.innerHTML='<div class="invite"><h2 class="ih" id="rh"></h2></div>';cwBreath(document.getElementById("rh"));
  function say(t){var e=document.getElementById("rh");if(e)e.textContent=t;}
  fetch(GS+"?action=sendMyBalanceReminder&appearId="+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(r){
   if(r&&r.status==="ok"&&r.sent&&r.email)say("Your reminder was sent to "+r.email+".");
@@ -626,7 +627,7 @@ function remind(){var id=me();if(id&&REMIND_SELF){remindMe(id);return;}
  app.innerHTML='<div class="invite"><h2 class="ih">Where should we send it?</h2><p class="il">We use your email once, to send this one reminder.</p><label class="elbl" for="em">Your email</label><div class="eform"><input id="em" type="email" autocomplete="email" inputmode="email"><button class="btn" type="button" id="sendrem">Send</button></div><p class="emsg" id="emsg" aria-live="polite"></p></div>';
  var em=document.getElementById("em"),msg=document.getElementById("emsg");
  function send(){var v=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent="Please check the email address.";return;}
-  msg.textContent="Sending…";
+  cwBreath(msg);
   fetch(GS+"?action=requestBalanceReminder&email="+encodeURIComponent(v)).then(function(r){return r.json();}).then(function(r){msg.textContent=r&&r.status==="ok"?"One reminder is on its way.":"We could not send it. Please try again.";}).catch(function(){msg.textContent="We could not send it. Please try again.";});}
  document.getElementById("sendrem").addEventListener("click",send);em.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 }
@@ -655,7 +656,7 @@ function dive(){
 function needsYes(){return !!me()&&!consented()&&!CPEND;}
 function gate(){if(LOADED&&!looking&&needsYes()&&[needQsPage,areaQsPage,feelWhatPage,explorePage,offerPage].indexOf(cur)>-1){cur=explorePickPage;curArg=undefined;}}
 function pickNext(){var b=document.getElementById("next"),m=document.getElementById("pickmsg");if(!b||!m)return;var no=needsYes(),wait=no&&(looking||!LOADED);
- b.style.display=!no&&sectionKeys().length?"":"none";m.className=wait?"sub cw-wait":"sub";m.textContent=!no?"":wait?"Updating...":"To explore these questions, we need to save your answers.";}
+ b.style.display=!no&&sectionKeys().length?"":"none";m.className=wait?"sub cw-wait":"sub";if(no&&wait)cwBreath(m);else m.textContent=!no?"":"To explore these questions, we need to save your answers.";}
 var N3=["Release tension","Calm my mind","Find joy"],NHOW=["move","rest","connect","create","play","eat"],NSC=["Not where I want it","Getting there","Doing well","As good as it gets"];
 function explorePickPage(step){
  step=step||0;var R=load(),P=R.n3||(R.n3={});if(!step&&P.at&&me()){step=P.at;delete P.at;}
