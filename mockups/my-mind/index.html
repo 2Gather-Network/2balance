@@ -177,7 +177,7 @@ function pick(){
   if(S.added.length){h+='<div class="opts pills">';S.added.forEach(function(w,i){h+=pill(w+" \u00D7",true,'data-x="'+i+'"');});h+='</div>';}
   h+=foot(chosen().length>0);
   app.innerHTML=h;
-  on("[data-w]",function(b){flip(S.words,b.getAttribute("data-w"));draw();});
+  on("[data-w]",function(b){flip(S.words,b.getAttribute("data-w"),true);S.added=[];draw();});
   on("#more",function(){S.all=true;draw();});
   on("#other",function(){S.otherOpen=true;draw();loadWords();var f=document.getElementById("find");if(f)f.focus();});
   on("[data-x]",function(b){S.added.splice(+b.getAttribute("data-x"),1);draw();});
@@ -188,8 +188,8 @@ function pick(){
 }
 function add(w){
   var low=w.toLowerCase(),hit=mine().filter(function(x){return x.toLowerCase()===low;})[0];
-  if(hit){if(S.words.indexOf(hit)<0)S.words.push(hit);S.all=true;}
-  else if(!S.added.some(function(x){return x.toLowerCase()===low;}))S.added.push(w);
+  if(hit){S.words=[hit];S.added=[];S.all=true;}
+  else{S.added=[w];S.words=[];}
   S.typed="";draw();var f=document.getElementById("find");if(f)f.focus();
 }
 function results(){
@@ -208,7 +208,7 @@ function helpStep(){
   HELP.forEach(function(p){var t=tip(key(),p[0]);h+='<button type="button" class="hbox'+(cur.indexOf(p[0])>-1?" on":"")+'" aria-pressed="'+(cur.indexOf(p[0])>-1)+'" data-h="'+p[0]+'"><i class="hic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+HICON[p[0]]+'</svg></i><b>'+esc(p[1])+'</b>'+(t?'<span class="htip">'+esc(t)+'</span>':"")+'</button>';});
   h+='</div>'+foot(cur.length>0);
   app.innerHTML=h;
-  on("[data-h]",function(b){var v=b.getAttribute("data-h");flip(S.help[key()]=S.help[key()]||[],v);draw();});
+  on("[data-h]",function(b){var v=b.getAttribute("data-h");flip(S.help[key()]=S.help[key()]||[],v,true);draw();});
   on("#back",function(){if(S.at>0){S.at--;S.step=last();}else S.step="pick";draw();window.scrollTo(0,0);});
   on("#next",function(){if(!hasMore())return onward();step("more");});
 }
