@@ -1052,5 +1052,21 @@ function donePage(){flush();markDone();if(me()&&!MINE.declined&&!declined()){cur
  app.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("button.opt,input[type=checkbox],input[type=radio],.own button");if(t&&[needQsPage,areaQsPage,optionsPage].indexOf(cur)>-1)fmStat("explore_started");},true);app.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("button#no");if(t&&!me()&&t.textContent==="No, thank you")fmStat("join_no");},true);if(held&&held.toAccount&&me()&&!consented()&&!declined())CASK=true;preChoice();render();lookUp();fmStat("opened");}
 })();
 </script>
+<script>
+(function(){
+var W={"3":"What thing in your life expresses you the most?","6":"What comes most naturally to you?","1119":"Has anybody besides you ever asked you these questions?","1120":"Would you like to look at one or more of these more closely?","1121":"Would you like to start with one or more of these?","1122":"Which would you like to explore a little more?","1124":"Based on the chart above, where do your meals typically land?","1125":"Where do you want your meals to land?","1127":"What do you like to do solo?","1128":"What do you like to do with others?","1129":"Where do you feel most connected?","1131":"What energizes you?","1137":"How do your surroundings work for you right now?","188":"How would you like to feel as a result of your surroundings?","189":"Where would you like to experience what you selected above?","190":"What have you been feeling lately?","191":"What would you like to experience more right now?","192":"Where is your energy being depleted? What isn't serving you right now?","193":"What would you like to experience more?","194":"Which of these are true for you?","195":"Where are you, what are you doing, and/or when does it come to you?","196":"Dance: which do you enjoy?","197":"Sport: which do you enjoy?","198":"Which connection(s) would you like to make?","199":"What would you like to eat or drink?","200":"How does your body feel right now?","201":"How do you feel right now?","202":"How does your energy feel right now?","203":"How does your mind feel right now?","204":"How does your imagination feel right now?","205":"What do you need right now?","206":"What would you like to feel?","207":"Would you like to explore these?","208":"Would you like to go a little deeper on disconnected?","209":"Would you like to create an intention?","210":"What would you like to know?","211":"Would you like to tell us why you skipped this section?","212":"Would you like to share any feedback?"};
+var app=document.getElementById("app");if(!app)return;
+var KEY="cw-bal-words",L={},ID={};
+try{L=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
+Object.keys(W).forEach(function(i){ID[W[i]]=i;});
+function paint(){var t=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),n;while((n=t.nextNode())){var cur=n.nodeValue.trim(),i=n.cwQ||ID[cur];if(!i)continue;n.cwQ=i;var want=L[i]||W[i];if(cur!==want)n.nodeValue=n.nodeValue.replace(cur,function(){return want;});}}
+new MutationObserver(paint).observe(app,{childList:true,subtree:true});
+paint();
+var x=new XMLHttpRequest();
+x.open("GET","https://cw-api-gate.jessieupp.workers.dev?action=getBalanceQuestions");
+x.onload=function(){try{var r=JSON.parse(x.responseText);if(r.status!=="ok"||!r.words)return;L=r.words;paint();localStorage.setItem(KEY,JSON.stringify(L));}catch(e){}};
+x.send();
+})();
+</script>
 </body>
 </html>
