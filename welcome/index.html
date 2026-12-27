@@ -333,13 +333,13 @@ function fitIcons(){app.querySelectorAll("svg.ico:not([data-fit])").forEach(func
 new MutationObserver(function(){addBack();addFwd();gateNext();fitIcons();consentBox();}).observe(app,{childList:true,subtree:true});
 app.addEventListener("input",gateNext);
 app.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-m]");if(!b)return;var n=document.getElementById("m-"+b.getAttribute("data-m"));if(!n)return;n.hidden=!n.hidden;b.setAttribute("aria-expanded",n.hidden?"false":"true");});
-function render(){if(looking)wait(cur!==welcomePage);gate();app.classList.remove("cen");cur(curArg);addBack();addFwd();drawCrumbs();drawRail();syncStack();syncCleanUrl();stepHold();window.scrollTo(0,0);}
+function render(){if(looking)wait(cur!==welcomePage);gate();if(cur!==connectPage)CPICK="";app.classList.remove("cen");cur(curArg);addBack();addFwd();drawCrumbs();drawRail();syncStack();syncCleanUrl();stepHold();window.scrollTo(0,0);}
 var lastS=0,popping=false,stackSet=false;
 function syncStack(){if(popping)return;var s=hist.length;try{if(!stackSet){stackSet=true;history.replaceState({bs:0},"");for(var i=1;i<=s;i++)history.pushState({bs:i},"");}else if(s>lastS)history.pushState({bs:s},"");else history.replaceState({bs:s},"");}catch(e){}lastS=s;}
 function stepHold(){if(me())return;try{if(sessionStorage.getItem(HELD))hold();}catch(e){}}
 window.addEventListener("popstate",function(e){var t=e.state&&typeof e.state.bs==="number"?e.state.bs:null;if(t===null)return;popping=true;try{while(hist.length>t&&hist.length)back();while(hist.length<t&&fwd.length)forward();}finally{popping=false;}lastS=hist.length;});
 function addBack(){if(!hist.length||document.getElementById("back"))return;var r=app.querySelector(".row");if(!r){r=document.createElement("div");r.className=cur===connectPage?"row wfade":"row";app.appendChild(r);}var b=document.createElement("button");b.type="button";b.id="back";b.className="btn ghost";b.textContent="Back";b.addEventListener("click",function(){if(history.state&&history.state.bs===hist.length)history.back();else back();});r.insertBefore(b,r.firstChild);}
-function crumbName(fn,arg){if(fn===askSavePage)return "";if(fn===needsRatePage)return "My needs";if(fn===skillsPage)return "My skills";if(fn===savePage)return "Save";if(fn===whenPage){var R=load(),C=R.conn||{},ks=DK.filter(function(k){return C[k]&&DQ[k].length;}),i=Math.min(R.di||0,ks.length-1),dk=ks[i];return dk?"Explore my "+DN[dk]:"Explore";}if(fn===welcomePage)return "Welcome";if(fn===sumPage)return "";if(fn===discPage){var dk2=DIS.list[DIS.i];return dk2?"Explore my "+DN[dk2]:"";}if(fn===connectPage||fn===joinPage)return "";if(fn===startWith)return "Begin";if(fn===dive)return "Right now";if(fn===explorePickPage||fn===explorePickOld)return "Explore more";if(fn===needQsPage)return needTitle(need(arg));if(fn===areaQsPage)return words(row(arg));if(fn===feelPage)return "How do you feel about…";if(fn===explorePage)return "Explore";if(fn===askedPage)return "A closer look";if(fn===feelWhatPage)return "What I would like to feel";if(fn===optionsPage)return words(row(arg));if(fn===offerPage)return "";if(fn===invite)return "";if(fn===notNow)return "";if(fn===remind)return "Email reminder";return "Thank you";}
+function crumbName(fn,arg){if(fn===askSavePage)return "";if(fn===needsRatePage)return "My needs";if(fn===skillsPage)return "My skills";if(fn===savePage)return "Save";if(fn===whenPage){var R=load(),C=R.conn||{},ks=DK.filter(function(k){return C[k]&&DQ[k].length;}),i=Math.min(R.di||0,ks.length-1),dk=ks[i];return dk?"Explore my "+DN[dk]:"Explore";}if(fn===welcomePage)return "Welcome";if(fn===sumPage)return "";if(fn===discPage){var dk2=DIS.list[DIS.i];return dk2?"Explore my "+DN[dk2]:"";}if(fn===connectPage||fn===joinPage)return "";if(fn===startWith)return "Begin";if(fn===dive)return "Right now";if(fn===explorePickPage||fn===explorePickOld)return "Explore more";if(fn===needQsPage)return needTitle(need(arg));if(fn===areaQsPage)return row(arg).n;if(fn===feelPage)return "How do you feel about…";if(fn===explorePage)return "Explore";if(fn===askedPage)return "A closer look";if(fn===feelWhatPage)return "What I would like to feel";if(fn===optionsPage)return row(arg).n;if(fn===offerPage)return "";if(fn===invite)return "";if(fn===notNow)return "";if(fn===remind)return "Email reminder";return "Thank you";}
 function drawRail(){var e=document.getElementById("rail"),R=load(),p=sectionKeys(),k=cur===needQsPage||cur===areaQsPage?curArg:"",i=p.indexOf(k);if(p.length<2||i<0){e.innerHTML="";return;}var did=R.areasDone||[];
  e.innerHTML='<div class="rdots">'+p.map(function(a,j){var d=did.indexOf(a)>-1,n=sectionTitle(a);return '<button type="button" class="rdot'+(j===i?" now":"")+(d?" did":"")+'" data-a="'+a+'" aria-label="'+esc(n)+(d?", finished":"")+'"'+(j===i?' aria-current="step"':'')+'>'+(need(a)?String(j+1):ico(a,18))+(d?'<span class="rchk" aria-hidden="true">✓</span>':'')+'</button>';}).join("")+'</div>';
  e.querySelectorAll(".rdot").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-a");if(a===k)return;R.exp=R.exp||{};R.exp[a]="Yes";save(R);goSection(a);});});}
@@ -407,8 +407,9 @@ function pinKey(){var k=document.querySelector(".deepk .keybox");if(k)document.d
 window.addEventListener("resize",pinKey);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinKey);
 var MORE=["Yes","Not right now"];
 var DK=["body","feel","energy","mind","imag"],DN={body:"body",feel:"feelings",energy:"inner power",mind:"mind",imag:"imagination"};
+var CPICK="";
 function connectPage(){
- var C=MINE.conn||{},a=MINE.connMore||"",aff=DK.filter(function(k){return C[k];}).map(function(k){return '<span style="color:var(--brand)">'+DN[k]+'</span>';});
+ var C=MINE.conn||{},a=CPICK,aff=DK.filter(function(k){return C[k];}).map(function(k){return '<span style="color:var(--brand)">'+DN[k]+'</span>';});
  var lst=aff.length<3?aff.join(" and "):aff.slice(0,-1).join(", ")+", and "+aff[aff.length-1],h;
  var ICR='<div style="display:flex;justify-content:center;gap:28px;margin:36px 0 8px">'+FIRSTP.map(function(p){return '<span style="display:inline-flex;flex-direction:column;align-items:center;gap:4px"><span style="display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;box-sizing:content-box;padding-bottom:4px;border-bottom:3px solid '+(C[p[0]]?'#000':'transparent')+'" title="'+esc(shown(p))+'">'+icoP(p[0],30)+'</span>'+(C[p[0]]?'<span style="font-size:12px;font-weight:700;color:#000">'+esc(shown(p))+'</span>':'')+'</span>';}).join("")+'</div>';
  if(aff.length){h='<h1 class="q" style="margin:0 0 22px">'+tq("451","Would you like to go a little deeper into how your {x} for you right now?",lst+(aff.length>1||C.feel?" are":" is"))+'</h1><div class="opts pills">'+MORE.map(function(x,i){return '<button type="button" class="opt'+(a===x?" on":"")+'" data-m="'+i+'">'+esc(i?"Not now":x)+'</button>';}).join("")+'</div>'+ICR;}
@@ -416,7 +417,7 @@ function connectPage(){
  if(aff.length&&a===MORE[1])h+='<p class="stmt wfade" style="margin-top:18px">Thank you for being here with us. If you\'d like to come back later, we can send you an email reminder.</p><div class="stack wfade wfade2"><button class="btn ghost" type="button" id="rem">Send me a reminder</button>'+(me()?'':'<button class="btn ghost" type="button" id="upsave">Sign up to save</button>')+'</div>';
  h+='<div class="row" id="nextrow">'+(aff.length&&a!==MORE[0]&&a!==MORE[1]?'':'<button class="btn" type="button" id="next">Continue</button>')+'</div>';
  app.classList.add("cen");app.innerHTML=h;
- app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];MINE.connMore=v===MORE[0]||MINE.connMore!==v?v:"";save(MINE);connectPage();});});
+ app.querySelectorAll(".opt[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=MORE[+b.getAttribute("data-m")];CPICK=MINE.connMore=v===MORE[0]||CPICK!==v?v:"";save(MINE);connectPage();});});
  var n=document.getElementById("next");if(n)n.addEventListener("click",function(){SUM.back="";if(aff.length&&a===MORE[1]){go(explorePickPage);return;}if(!aff.length&&mustAsk()){go(askSavePage);return;}go(whenPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});var ub=document.getElementById("upsave");if(ub)ub.addEventListener("click",askJoin);
 }
@@ -488,7 +489,7 @@ function discPage(){
  var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",fin);
  var cg=document.getElementById("cgoon");if(cg){cg.addEventListener("click",fin);document.getElementById("cstop").addEventListener("click",function(){document.getElementById("cbye").textContent="That\u2019s okay. Take the time you need and come back whenever you feel ready.";});}
 }
-var SKIP={k:"",to:"",why:"",pick:""};
+var SKIP={k:"",why:"",pick:""};
 var BRW=["Take a deep breath","Feel your body","Notice what is happening","Hold it gently","Release the tension"],BRN=0,BRT=null,BRD=false;
 function breathed(){try{return BRD||sessionStorage.getItem("cw-breathed")==="1";}catch(e){return BRD;}}
 function breathe(){if(looking||breathed())return false;
@@ -515,21 +516,17 @@ function deepPage(){
  var bb=SKIP.k===k||SUM.back===k?null:document.getElementById("back");if(bb)bb.addEventListener("click",function(){R.di=i-1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);});
  var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",function(){LASTN=0;if(DD.indexOf(k)<0)DD.push(k);if(SUM.back===k){if(SUM.rated.indexOf(k)<0)SUM.rated.push(k);save(R);toSummary();return;}if(i<ks.length-1){R.di=i+1;save(R);deepPage();drawCrumbs();window.scrollTo(0,0);return;}R.di=0;R.picks=null;save(R);fmStat("six_done");SUM.more="";SUM.open="";SUM.rated=[];SUM.asked=[];R.fd=0;if(mustAsk()){go(askSavePage);return;}if(DK.some(function(x){return !C[x];})){go(sumPage);return;}onward();});
 }
-var SKIPGO=["Share what I like in life","Explore what isn't working for me"];
+var SKIPGO=["Share what I like in life","Explore what isn't working for me in life"];
 function skipPanel(){
- var h='<div style="margin-top:22px;text-align:left">';
- if(SKIP.to==="")return h+'<div class="skbox"><p id="skq">Where would you like to go next?</p><div role="radiogroup" aria-labelledby="skq">'+SKIPGO.map(function(x,j){return '<label><input type="radio" name="skgo" value="'+j+'"'+(SKIP.pick===String(j)?" checked":"")+'>'+lw("c","312",x)+'</label>';}).join("")+'</div><div class="row"><button class="skc" type="button" id="back">Cancel</button><button class="btn" type="button" id="skgonext"'+(SKIP.pick===""?' style="display:none"':'')+'>Continue</button></div></div></div>';
- h+='<label class="elbl" for="skwhy" style="display:block;font-size:15px;font-weight:700;margin:0 0 6px">Would you like to tell us why you skipped this section? (optional)</label><input class="skin" type="text" id="skwhy" maxlength="1000" value="'+esc(SKIP.why)+'"><p class="sub" id="skmsg" aria-live="polite" style="margin:6px 0 0"></p>';
- return h+'<div class="row"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="button" id="sksend">'+(SKIP.why.trim()?"Send":"Continue")+'</button></div></div>';
+ return '<div style="margin-top:22px;text-align:left"><div class="skbox"><p id="skq">Where would you like to go next?</p><div role="radiogroup" aria-labelledby="skq">'+SKIPGO.map(function(x,j){return '<label><input type="radio" name="skgo" value="'+j+'"'+(SKIP.pick===String(j)?" checked":"")+'>'+lw("c","312",x)+'</label>';}).join("")+'</div></div><label class="elbl" for="skwhy" style="display:block;font-size:15px;font-weight:700;margin:14px 0 6px">Would you like to tell us why you skipped this section? (optional)</label><input class="skin" type="text" id="skwhy" maxlength="1000" value="'+esc(SKIP.why)+'"><p class="sub" id="skmsg" aria-live="polite" style="margin:6px 0 0"></p><div class="row"><button class="skc" type="button" id="back">Cancel</button><button class="btn" type="button" id="sksend"'+(SKIP.pick===""?' style="display:none"':'')+'>'+(SKIP.why.trim()?"Send":"Continue")+'</button></div></div>';
 }
 function skipWire(k,i,ks,R){
- var sk=document.getElementById("skip");if(sk)sk.addEventListener("click",function(){SKIP={k:k,to:"",why:"",pick:""};deepPage();document.getElementById("back").scrollIntoView({block:"nearest"});});
+ var sk=document.getElementById("skip");if(sk)sk.addEventListener("click",function(){SKIP={k:k,why:"",pick:""};deepPage();document.getElementById("back").scrollIntoView({block:"nearest"});});
  if(SKIP.k!==k)return;
- var gn=document.getElementById("skgonext");app.querySelectorAll("input[name=skgo]").forEach(function(r){r.addEventListener("change",function(){SKIP.pick=r.value;gn.style.display="";});});
- if(gn)gn.addEventListener("click",function(){SKIP.to=SKIP.pick;deepPage();});
- document.getElementById("back").addEventListener("click",function(){if(SKIP.to!=="")SKIP.to="";else SKIP.k="";deepPage();});
  var t=document.getElementById("skwhy"),sd=document.getElementById("sksend");if(!t)return;
- function leave(){var to=SKIP.to;SKIP={k:"",to:"",why:"",pick:""};if(to==="0")go(explorePickPage);else go(areaQsPage,"energy");}
+ app.querySelectorAll("input[name=skgo]").forEach(function(r){r.addEventListener("change",function(){SKIP.pick=r.value;sd.style.display="";});});
+ document.getElementById("back").addEventListener("click",function(){SKIP.k="";deepPage();});
+ function leave(){var to=SKIP.pick;SKIP={k:"",why:"",pick:""};if(to==="0")go(explorePickPage);else go(areaQsPage,"energy");}
  t.addEventListener("input",function(){SKIP.why=t.value;sd.textContent=t.value.trim()?"Send":"Continue";});
  sd.addEventListener("click",function(){var w=t.value.trim();if(!w){leave();return;}var m=document.getElementById("skmsg");sd.disabled=true;cwBreath(m);
   fetch(GS+"?action=saveSupportTicket",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"2Balance skipped section",message:"Skipped "+DN[k]+": "+w,page:location.pathname})}).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;leave();}).catch(function(){sd.disabled=false;m.textContent="Not sent. Please try again.";});});
@@ -666,7 +663,7 @@ function areasList(){var R=load();return R.picks&&R.picks.length?R.picks.slice()
 function areasPicked(){var E=MINE.exp||{};return ROWS.filter(function(r){return E[r.k]==="Yes";});}
 function sectionKeys(){return needsPicked().map(function(N){return N.k;}).concat(areasPicked().map(function(r){return r.k;}));}
 function goSection(k){go(need(k)?needQsPage:areaQsPage,k);}
-function sectionTitle(k){return need(k)?needTitle(need(k)):words(row(k));}
+function sectionTitle(k){return need(k)?needTitle(need(k)):row(k).n;}
 function nextExplore(k){var L=sectionKeys(),i=L.indexOf(k);return L[i+1]||"";}
 function dive(){
  var R=load(),L=areasList();R.exp=R.exp||{};
@@ -724,7 +721,7 @@ function areaQsPage(k){
  var r=row(k),R=load(),D=dv(k);
  function draw(){
   setExplore(k);var y=window.scrollY;
-  var h='<div class="qhead"><h1>'+esc(words(r))+'</h1><div class="qside"><span aria-hidden="true">'+ico(r.k,28)+'</span><div id="qstep"></div></div></div>';
+  var h='<div class="qhead"><h1>'+esc(r.n)+'</h1><div class="qside"><span aria-hidden="true">'+ico(r.k,28)+'</span><div id="qstep"></div></div></div>';
   r.q.forEach(function(q,qi){
    if(r.noq)return;
    if(q.after!==undefined&&!D.a[q.after].length)return;
