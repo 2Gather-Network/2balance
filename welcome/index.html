@@ -151,7 +151,7 @@ function me(){try{var m=window.CW&&CW.me&&CW.me();if(!m||!m.id||m.viewing||!CW.p
 var ICONS={"body": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path class=\"t\" d=\"M24 6 C14 6 14 24 24 24 C34 24 34 42 24 42 A18 18 0 0 0 24 6 Z\"/>", "feel": "<path d=\"M24 24 C24 20 30 20 30 25 C30 32 20 33 17 26 C13 17 22 10 31 13 C41 17 42 30 34 37 C28 42 18 42 12 36\"/>", "energy": "<path class=\"t\" d=\"M27 3 C27 11 36 16 37 27 C38 36 32 44 24 44 C15 44 10 37 11 29 C12 24 15 21 17 16 C19 19 21 20 22 22 C23 16 25 10 27 3 Z\"/><path d=\"M24 41 C19 41 17 37 19 33 C21 35 23 33 24 29 C28 32 30 36 28 39 C27 40 26 41 24 41 Z\"/>", "mind": "<path d=\"M4 14 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 24 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 34 q5 -5 10 0 t10 0 t10 0 t10 0\"/>", "imag": "<path class=\"t\" d=\"M22 6 C23 17 29 23 40 24 C29 25 23 31 22 42 C21 31 15 25 4 24 C15 23 21 17 22 6 Z\"/><path d=\"M38 5 C38 8 40 10 43 10 C40 10 38 12 38 15 C38 12 36 10 33 10 C36 10 38 8 38 5 Z\"/><path d=\"M38 33 C38 35 39 36 41 36 C39 36 38 37 38 39 C38 37 37 36 35 36 C37 36 38 35 38 33 Z\"/>"};
 ICONS.surr="<circle cx=\"24.0\" cy=\"8.0\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"35.3\" cy=\"12.7\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"40.0\" cy=\"24.0\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"35.3\" cy=\"35.3\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24.0\" cy=\"40.0\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.7\" cy=\"35.3\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8.0\" cy=\"24.0\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.7\" cy=\"12.7\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"24.0\" cy=\"24.0\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"/>";var ICOL={surr:"#0E6F7A",body:"#7A4A21",feel:"#1F5FA8",energy:"#C62828",mind:"#2E7D32",imag:"#7A2E8E"};
 function ico(k,s){return '<svg class="ico" viewBox="0 0 48 48" width="'+s+'" height="'+s+'" style="color:'+ICOL[k]+'" aria-hidden="true">'+ICONS[k]+'</svg>';}
-function nm(r){return ico(r.k,24)+' '+esc(words(r));}
+function nm(r){return ico(r.k,24)+' '+esc(r.k==="energy"?"power":words(r));}
 function words(r){return r.n.replace(/^\S+\s+/,"");}
 function dv(k){var D=MINE.dive[k]=MINE.dive[k]||{a:[[],[]],own:[[],[]],need:"",feels:[]};while(D.a.length<3)D.a.push([]);while(D.own.length<3)D.own.push([]);return D;}
 var SAVE_NEW=true;
@@ -401,7 +401,7 @@ var QSUB='<p class="sub qsub">Update your answers anytime.</p>';
 var SUM={more:"",asked:[],back:"",open:"",rated:[]},DIS={list:[],i:0,done:[]};
 function blueList(ks){var a=ks.map(function(k){return '<span style="color:var(--brand)">'+DN[k]+'</span>';});return a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+", and "+a[a.length-1];}
 function toSummary(){SUM.back="";if(history.state&&history.state.bs===hist.length)history.back();else back();}
-function onward(){go(me()?explorePickPage:joinPage);}
+function onward(){go(explorePickPage);}
 function areaIcons(k,done){var C=load().conn||{};return FIRSTP.map(function(p){var pk=p[0],d=done.indexOf(pk)>-1;return '<span class="aitem'+(C[pk]?" on":"")+(d?" done":"")+'" title="'+esc(p[1])+'">'+icoP(pk,30)+'<span class="adone" aria-hidden="true">'+(d?"\u2713":"")+'</span>'+(pk===k?'<span class="aword">'+esc(DN[pk])+'</span>':"")+'</span>';}).join("");}
 function sumPage(){
  var R=load(),C=R.conn||(R.conn={}),DD=R.deepDone||[],on=DK.filter(function(k){return C[k];}),off=DK.filter(function(k){return !C[k];}),y=window.scrollY;SUM.back="";
@@ -458,7 +458,7 @@ function deepPage(){
  var R=load(),C=R.conn||{},D=R.deep||(R.deep={}),DD=R.deepDone||(R.deepDone=[]),ks=DK.filter(function(k){return C[k]&&DQ[k].length;});
  if(!ks.length&&me()&&!LOADED){app.innerHTML="";return;}
  if(BOOT_AREA){var bi=ks.indexOf(BOOT_AREA);BOOT_AREA="";if(bi>-1&&(R.di||0)!==bi){R.di=bi;save(R);}}
- if(!ks.length){cur=me()?explorePickPage:joinPage;curArg="";fmStat("six_done");render();return;}
+ if(!ks.length){cur=explorePickPage;curArg="";fmStat("six_done");render();return;}
  var i=Math.min(R.di||0,ks.length-1),k=ks[i],A=D[k]||(D[k]=[]),y=window.scrollY;
  if(bodyOrder(R)){save(R);A=D[k]||(D[k]=[]);}
  var icons=FIRSTP.map(function(p){var pk=p[0],on=!!C[pk],done=DD.indexOf(pk)>-1;return '<span class="aitem'+(on?" on":"")+(done?" done":"")+'" title="'+esc(p[1])+'">'+icoP(pk,30)+'<span class="adone" aria-hidden="true">'+(done?"\u2713":"")+'</span>'+(pk===k?'<span class="aword">'+esc(DN[pk])+'</span>':"")+'</span>';}).join("");
@@ -510,7 +510,7 @@ function joinPage(){
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
    js.disabled=true;jm.textContent="Sending…";
    fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
- var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){go(explorePickPage);});
+ var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){if(load().invitedFor==="explore"){var f=sectionKeys()[0];if(f)goSection(f);else go(donePage);}else go(explorePickPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
 var RINFO={body:'How you notice and care for your body, where you live, who you spend time with, and what you surround yourself with.',feel:'What you feel and how emotions move through you.',energy:'How you notice what gives you energy (what lights you up) and what drains it (when you need to recover).',mind:'How you pay attention to yourself and the world around you, and how you notice yourself making decisions.',imag:'How you look at what\'s possible.'};
@@ -650,7 +650,7 @@ function explorePickPage(){
  var any=sectionKeys().length>0;
  app.innerHTML='<h1 class="q">'+(R.fd?"You just finished sharing more about disconnection. Now, would you like to explore a little more with what you like to do or set an intention?":"Which would you like to explore a little more?")+'</h1><div class="exg"><div class="qb"><h2>Explore what I like to do</h2><div class="chks">'+NEEDS.map(function(N){return '<label class="chk"><input type="checkbox" data-a="'+N.k+'"'+(R.exp[N.k]==="Yes"?" checked":"")+'><span><span style="margin-right:6px">'+NE[N.n]+'</span>'+esc(needTitle(N))+'</span></label>';}).join("")+'</div></div><div class="qb"><h2>Set intentions for myself</h2><div class="chks">'+ROWS.map(function(r){return '<label class="chk"><input type="checkbox" data-a="'+r.k+'"'+(R.exp[r.k]==="Yes"?" checked":"")+'><span>'+nm(r)+'</span></label>';}).join("")+'</div></div></div><div class="row"><button class="btn" type="button" id="next" style="display:none">Continue</button></div><p class="sub" id="pickmsg" role="status" style="text-align:right;margin:10px 0 0"></p>';
  app.querySelectorAll(".chk input").forEach(function(c){c.addEventListener("change",function(){R.exp[c.getAttribute("data-a")]=c.checked?"Yes":"No";save(R);pickNext();});});pickNext();
- document.getElementById("next").addEventListener("click",function(){if(needsYes())return;if(me()){first();return;}R.invitedFor="explore";save(R);go(invite,"pick");});
+ document.getElementById("next").addEventListener("click",function(){if(needsYes())return;if(me()){first();return;}R.invitedFor="explore";save(R);go(joinPage);});
 }
 function needQsPage(k){
  var N=need(k),R=load();flow(k).explore=N.x.slice();
