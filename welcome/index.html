@@ -507,7 +507,7 @@ function skipWire(k,i,ks,R){
  function leave(){var to=SKIP.to;SKIP={k:"",to:"",why:"",pick:""};if(to==="0")go(explorePickPage);else go(areaQsPage,"energy");}
  t.addEventListener("input",function(){SKIP.why=t.value;sd.textContent=t.value.trim()?"Send":"Continue";});
  sd.addEventListener("click",function(){var w=t.value.trim();if(!w){leave();return;}var m=document.getElementById("skmsg");sd.disabled=true;cwBreath(m);
-  fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance skipped section")+"&message="+encodeURIComponent("Skipped "+DN[k]+": "+w)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;leave();}).catch(function(){sd.disabled=false;m.textContent="Not sent. Please try again.";});});
+  fetch(GS+"?action=saveSupportTicket",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"2Balance skipped section",message:"Skipped "+DN[k]+": "+w,page:location.pathname})}).then(function(r){return r.json();}).then(function(r){if(!r||r.status!=="ok")throw 0;leave();}).catch(function(){sd.disabled=false;m.textContent="Not sent. Please try again.";});});
 }
 var JOINB=["Yes, join","Tell me more","I have a question"],JOINA="",JOINQ={q:"",n:"",e:"",sent:""};
 function joinPage(){
@@ -526,7 +526,7 @@ function joinPage(){
   js.addEventListener("click",function(){var q=jq.value.trim(),nm=jn.value.trim(),em=je.value.trim();
    if(!q){jm.textContent="Please write your question.";return;}if(!nm){jm.textContent="Please add your name.";return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){jm.textContent="Please check the email address.";return;}
    js.disabled=true;cwBreath(jm);
-   fetch(GS+"?action=saveSupportTicket&kind="+encodeURIComponent("2Balance question")+"&name="+encodeURIComponent(nm)+"&email="+encodeURIComponent(em)+"&message="+encodeURIComponent(q)+"&page="+encodeURIComponent(location.pathname)).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
+   fetch(GS+"?action=saveSupportTicket",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"2Balance question",name:nm,email:em,message:q,page:location.pathname})}).then(function(r){return r.json();}).then(function(r){if(r&&r.status==="ok"){JOINQ={q:"",n:"",e:"",sent:em};joinPage();addBack();}else throw 0;}).catch(function(){js.disabled=false;jm.textContent="Not sent. Please try again.";});});}
  var k=document.getElementById("keep");if(k)k.addEventListener("click",function(){if(load().invitedFor==="explore"){var f=sectionKeys()[0];if(f)goSection(f);else go(donePage);}else go(explorePickPage);});
  var rb=document.getElementById("rem");if(rb)rb.addEventListener("click",function(){go(remind);});
 }
