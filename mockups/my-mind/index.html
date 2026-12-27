@@ -117,8 +117,6 @@ var MIND=[["mindPerceptive","Perceptive"],["mindCurious","Curious"],["mindDetail
 var SAMPLE={mindDetail:1,mindClearEyed:1,mindCurious:2,mindAnalytical:2,mindInsightful:2,mindArticulate:2,mindPerceptive:3,mindDirect:3,mindReasoned:3,mindDiscerning:3,mindBigPicture:3,mindHumorous:3,mindCapable:4};
 var HELP=[["move","Move my body"],["eat","Nourish myself through healthy food/drink"],["create","Create something I enjoy"],["play","Go play something"],["connect","Connect with someone or a group of others"]];
 var HICON={"move": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>", "eat": "<path d=\"M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z\"/><path d=\"M17 10h1.5a2.5 2.5 0 0 1 0 5H17\"/><path d=\"M9 3v2M13 3v2\"/>", "create": "<path d=\"M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2c0-1-.8-1.5-.8-2.5A2 2 0 0 1 15 14h2a4 4 0 0 0 4-4c0-3.9-4-7-9-7z\"/><circle cx=\"7.5\" cy=\"10.5\" r=\"1\"/><circle cx=\"10\" cy=\"7\" r=\"1\"/><circle cx=\"14.5\" cy=\"7\" r=\"1\"/>", "play": "<circle cx=\"15.5\" cy=\"12\" r=\"6\"/><g stroke-width=\"1.4\" transform=\"rotate(-15 15.5 12)\"><path d=\"M2 8h4M1 12h5M2 16h4\"/></g>", "connect": "<g fill=\"currentColor\" stroke=\"none\"><circle cx=\"7\" cy=\"8\" r=\"2.3\"/><circle cx=\"13\" cy=\"5.5\" r=\"2\"/><circle cx=\"18\" cy=\"9.5\" r=\"2.6\"/><circle cx=\"10.5\" cy=\"13\" r=\"2.8\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"2.2\"/><circle cx=\"6\" cy=\"17\" r=\"2\"/><circle cx=\"11.5\" cy=\"20\" r=\"1.5\"/></g>"};
-var WAYS=[["solo","Getting moving solo","move"],["play","Go play something","play"],["others","Connect with someone or a group of others","connect"]];
-var SPORTS=["Soccer","Tennis","Pickleball","Basketball","Volleyball","Dance"];
 var MOVES=["Workout","Walk","Stretch","Garden","Cycle","Swim","Run","Dance","Sport"];
 var EATS=["Cook meals","Bake","Eat with others","Share recipes","Try new foods","Learn about plant-forward meals","Savor slowly","Go out to restaurants","Shop at farmers markets","Grow food"];
 var RECS={"Games & Strategy": ["Chess", "Card Games", "Strategy Board Games", "Fantasy Sports", "eSports", "Tabletop RPG", "Trivia", "Puzzles", "Video Games"], "Collecting": ["Coins", "Stamps", "Trading Cards", "Vinyl Records", "Antiques", "Model Building"], "Making & Collecting": ["Photography", "Crafting", "Painting", "Drawing", "Illustration", "Printmaking", "Calligraphy", "Sculpture", "Ceramics", "Pottery", "Knitting", "Crochet", "Sewing", "Quilting", "Weaving", "Embroidery", "Macramé", "Woodworking", "Carpentry", "Furniture Making", "Whittling", "Metalworking", "Jewelry Making", "Scrapbooking", "Origami", "Bookbinding", "Card Making", "Zine Making", "Videography", "Digital Art", "Graphic Design", "Animation", "Podcasting", "Gunpla", "Craft Drinks"], "Movement & Performance": ["Rock Climbing", "Bouldering", "Indoor Climbing", "Sport Climbing", "Trad Climbing", "Ice Climbing", "Via Ferrata", "Ballet", "Hip Hop", "Salsa", "Ballroom", "Contemporary", "Swing", "Folk", "Breaking", "Tap", "Line", "Belly", "Horseback Riding", "Polo", "Rodeo", "Dressage", "Show Jumping", "Trail Riding", "Yoga", "Skateboarding", "Rollerblading"], "Music": ["Band", "Guitar", "Piano", "Drums", "Violin", "Ukulele"], "Outdoor & Nature": ["Hiking", "Fishing", "Camping", "Bird Watching", "Picnicking", "Foraging", "Grow food", "Stargazing", "Dog walking", "Walking in the rain"], "Sports": ["Tennis", "Pickleball", "Ping Pong", "Squash", "Badminton", "Racquetball", "Padel", "Rowing", "Paddling", "Kayaking", "Surfing", "Diving", "Water Polo", "Stand Up Paddleboarding", "Wakeboarding", "Water Skiing", "Open Water Swimming", "Freediving", "Skiing", "Snowboarding", "Ice Skating", "Hockey", "Curling", "Cross Country Skiing", "Snowshoeing", "Biathlon", "Bobsled", "Soccer", "Baseball", "Football", "Track and Field", "Lacrosse", "Rugby", "Cricket", "Ultimate Frisbee", "Flag Football", "Softball", "Field Hockey", "Basketball", "Volleyball", "Handball", "Netball", "Beach Volleyball", "Futsal", "Weightlifting", "Wrestling", "Gymnastics", "Powerlifting", "CrossFit", "Bodybuilding", "Olympic Lifting", "Strongman", "Martial Arts", "Boxing", "Fencing", "Judo", "Karate", "Taekwondo", "Brazilian Jiu Jitsu", "Muay Thai", "MMA", "Kickboxing", "Paragliding", "Skydiving", "Hang Gliding", "Drone Racing", "Hot Air Ballooning", "Wingsuit Flying", "Auto Racing", "Motorcycle Racing", "ATV Racing", "Motorboat Racing", "Go Kart Racing", "Motocross", "Rally Racing", "Marathon", "Triathlon", "Cross Country", "Ultra Running", "Obstacle Course Racing", "Duathlon", "Archery", "Golf", "Bowling", "Darts", "Shooting Sports", "Disc Golf", "Cornhole", "Bocce Ball", "Croquet", "Boating"]};
@@ -165,7 +163,7 @@ function qhead(){var m=app.querySelector(".amark"),q=app.querySelector("h2.q");i
 function draw(){crumbs();
   var y=window.scrollY;
   if(S.loading){app.innerHTML=H1+'<p class="upd">Updating...</p>';return;}
-  if(S.step==="pick")pick();else if(S.step==="help")helpStep();else if(S.step==="more")moreStep();else if(S.step==="mhow")mhow();else if(S.step==="mdive")mdive();else done();
+  if(S.step==="pick")pick();else if(S.step==="help")helpStep();else if(S.step==="more")moreStep();else done();
   qhead();
   window.scrollTo(0,y);
 }
@@ -212,39 +210,12 @@ function helpStep(){
   app.innerHTML=h;
   on("[data-h]",function(b){var v=b.getAttribute("data-h");flip(S.help[key()]=S.help[key()]||[],v);draw();});
   on("#back",function(){if(S.at>0){S.at--;S.step=last();}else S.step="pick";draw();window.scrollTo(0,0);});
-  on("#next",function(){if(!hasMore())return onward();step(moves()?"mhow":"more");});
+  on("#next",function(){if(!hasMore())return onward();step("more");});
 }
 function hasMore(){return (S.help[key()]||[]).length>0;}
-function moves(){return (S.help[key()]||[]).indexOf("move")>-1;}
-function rest(){return (S.help[key()]||[]).some(function(x){return x!=="move";});}
 function step(n){S.step=n;draw();window.scrollTo(0,0);}
-function last(){return !hasMore()?"help":rest()?"more":"mdive";}
+function last(){return hasMore()?"more":"help";}
 function seed(k,all,had){var m=S.more[key()]=S.more[key()]||{};if(!m[k])m[k]=had.filter(function(x){return all.indexOf(x)>-1;});}
-function mhow(){
-  var sel=ans("ways");
-  var h=H1+'<h2 class="q">Which of these could help you move right now?</h2><div class="htiles">';
-  WAYS.forEach(function(w){h+='<button type="button" class="hbox'+(sel.indexOf(w[0])>-1?" on":"")+'" aria-pressed="'+(sel.indexOf(w[0])>-1)+'" data-w2="'+w[0]+'"><i class="hic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+HICON[w[2]]+'</svg></i><b>'+esc(w[1])+'</b></button>';});
-  app.innerHTML=h+'</div>'+foot(sel.length>0);
-  on("[data-w2]",function(b){flip(ans("ways"),b.getAttribute("data-w2"));draw();});
-  on("#back",function(){step("help");});
-  on("#next",function(){step("mdive");});
-}
-function mdive(){
-  var A=S.answers,sel=ans("ways"),h=H1,ok=true;
-  function part(title,k,list,had){
-    var all=uniq(list.concat(had));seed(k,all,had);
-    h+=group(title,k,all,false,true);ok=ok&&ans(k).length>0;
-  }
-  var played=uniq(split(A.energizesMeEnjoy).concat(split(A.energizesMeKinds)));
-  if(sel.indexOf("solo")>-1)part("What inspires you to move?","mmove",MOVES,split(A.howIMove));
-  if(sel.indexOf("play")>-1){part("What inspires you to play?","mplay",PLAYS,played);ans("mplay").forEach(function(t){if(RECS[t])h+=group(t+": which do you enjoy?","mrec:"+t,RECS[t],false,true);});}
-  if(sel.indexOf("others")>-1)part("How can you move with others?","mothers",SPORTS,played.filter(function(x){return SPORTS.indexOf(x)>-1;}));
-  app.innerHTML=h+foot(ok);
-  picks();
-  on("#back",function(){step("mhow");});
-  on("#next",function(){if(rest())step("more");else onward();});
-}
-function onward(){if(S.at<chosen().length-1){S.at++;S.step="help";}else S.step="done";draw();window.scrollTo(0,0);}
 function group(title,k,list,one,other){
   var sel=ans(k),own=ans(k+"Own");
   var h='<h2 class="q">'+esc(title)+'</h2><div class="opts pills">';
@@ -254,9 +225,14 @@ function group(title,k,list,one,other){
 }
 function who(){return group("With who?","who",["Solo","With others"],false,false);}
 function moreStep(){
-  var vs=HELP.map(function(p){return p[0];}).filter(function(x){return x!=="move"&&(S.help[key()]||[]).indexOf(x)>-1;}),h=H1,ok=true,needWho=false,A=S.answers;
+  var vs=HELP.map(function(p){return p[0];}).filter(function(x){return (S.help[key()]||[]).indexOf(x)>-1;}),h=H1,ok=true,needWho=false,A=S.answers;
   vs.forEach(function(v){
-  if(v==="eat"){
+  if(v==="move"){
+    var did=split(A.howIMove),moves=uniq(MOVES.concat(did));
+    seed("mmove",moves,did);
+    h+=group("What inspires you to move?","mmove",moves,false,true);
+    ok=ok&&ans("mmove").length>0;
+  }else if(v==="eat"){
     var ate=split(A.howIEatAndDrink),all=uniq(EATS.concat(ate));
     seed("food",all,ate);
     h+=group("What do you like about eating/drinking? How do you like to spend time eating/drinking?","food",all,false,true);
@@ -280,7 +256,7 @@ function moreStep(){
   if(needWho){h+=who();ok=ok&&ans("who").length>0;}
   app.innerHTML=h+foot(ok);
   picks();
-  on("#back",function(){step(moves()?"mdive":"help");});
+  on("#back",function(){step("help");});
   on("#next",onward);
 }
 function picks(){
