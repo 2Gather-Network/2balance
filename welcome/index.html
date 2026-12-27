@@ -964,7 +964,7 @@ function optionsPage(k){
 function offerPage(k){
  var nx=nextExplore(k);
  app.innerHTML='<h1 class="q">Would you like to create an intention?</h1><div class="opts pills"><button type="button" class="opt" data-o="yes">Yes</button><button type="button" class="opt" data-o="no">Not now</button></div>';
- app.querySelectorAll("button[data-o]").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("data-o")==="yes"){try{var D=need(k)?null:dv(k),q={body:0,feel:1,mind:0,imag:0}[k],v=D&&q!==undefined&&D.a[q]?D.a[q].join(", "):"";if(v)localStorage.setItem("cw-bal-carry",JSON.stringify({v:v,at:Date.now()}));}catch(e){}finish();location.href="/intentions/";return;}if(nx)goSection(nx);else go(donePage);});});
+ app.querySelectorAll("button[data-o]").forEach(function(b){b.addEventListener("click",function(){if(b.getAttribute("data-o")==="yes"){try{var D=need(k)?null:dv(k),q={body:0,feel:1,mind:0,imag:0}[k],v=D&&q!==undefined&&D.a[q]?D.a[q].join(", "):"",c={v:v,at:Date.now()};if(k==="move"){c.v="Energized";c.about="Health";c.who="Me";c.start=heldAns("Energized to move").split("|").map(function(x){return x==="Walk"?"Walking":x;}).join(", ");}if(c.v)localStorage.setItem("cw-bal-carry",JSON.stringify(c));}catch(e){}finish();location.href="/intentions/";return;}if(nx)goSection(nx);else go(donePage);});});
 }
 function finish(){flush();markDone();}
 function feelPage(){

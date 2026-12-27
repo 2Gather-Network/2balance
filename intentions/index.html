@@ -372,7 +372,7 @@ row.append(name,open);b.append(row,body);});}
 function withMe(){wait(true);call("getSharedIntentions",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");drawWithMe(r.people||[]);}).catch(function(){wait(false);note("We could not load what is shared with you.");});}
 function readers(){var had=cached("readers");if(had)drawReaders(had);wait(true);call("getIntentionReaders",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");cache("readers",r.readers);drawReaders(r.readers);}).catch(function(){wait(false);note("We could not load who you share with.");});}
 
-function carryIn(){var c=ls(function(){var x=JSON.parse(localStorage.getItem("cw-bal-carry")||"null");localStorage.removeItem("cw-bal-carry");return x;});if(!c||!c.v||!(Date.now()-c.at<3600000)||F.presentTo.value||F.feelingToday.value)return;F.presentTo.value=VERBS[0];F.feelingToday.value=c.v;touch(F.feelingToday);feelName();drawPresent();}
+function carryIn(){var c=ls(function(){var x=JSON.parse(localStorage.getItem("cw-bal-carry")||"null");localStorage.removeItem("cw-bal-carry");return x;});if(!c||!c.v||!(Date.now()-c.at<3600000)||F.presentTo.value||F.feelingToday.value)return;[["presentTo",VERBS[0]],["feelingToday",c.v],["whatToCreate",F.whatToCreate.value?"":cap(c.v)],["aboutAreas",c.about],["forWho",c.who],["doStart",c.start]].forEach(function(p){var f=F[p[0]];if(p[1]&&!f.value){f.value=p[1];f.dataset.edited=1;}});lastFelt=F.feelingToday.value;keepDraft();drawPresent();drawAbout();}
 if(!who){
 if(code){location.replace("/signin/?next="+encodeURIComponent(location.pathname));return;}
 var d=draft();
