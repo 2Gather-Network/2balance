@@ -110,6 +110,10 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
   .needq.wicons button.wchip.on[data-conn="imag"] .ico{color:#7A2E8E !important;}
   .needq.wicons button.wchip.on[data-conn="body"] .ico{color:#7A4A21 !important;}
   .needq.wicons button.wchip.on[data-conn="mind"] .ico{color:#2E7D32 !important;}
+  .needq.six i{color:#1F699E;display:inline-flex;}
+  .needq.six.wicons{flex-wrap:wrap;max-width:424px;gap:8px;}
+  .needq.six.wicons button.wchip{flex-basis:calc((100% - 16px)/3);}
+  .wsub{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.35;color:var(--soft);}
 </style>
 </head>
 <body>
@@ -170,19 +174,45 @@ function ans(k){var m=S.more[key()]=S.more[key()]||{};return m[k]=m[k]||[];}
 function flip(a,v,one){var i=a.indexOf(v);if(i>-1)a.splice(i,1);else{if(one)a.length=0;a.push(v);}}
 function on(sel,fn){[].slice.call(app.querySelectorAll(sel)).forEach(function(b){b.addEventListener("click",function(){fn(b);});});}
 var H1="<div class=\"amark\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"#2E7D32\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 24 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 34 q5 -5 10 0 t10 0 t10 0 t10 0\"/></svg><i></i><span>Mind</span></div>";
-function crumbs(){var nav=document.getElementById("crumbs");if(S.step==="need"){nav.innerHTML="";return;}var w=S.step!=="pick"&&!S.loading?key():"";var h='<a href="#" data-c="need">What I need</a><span aria-hidden="true">/</span>';h+=w?'<a href="#" data-c="pick">Calm my mind</a><span aria-hidden="true">/</span><b aria-current="page">'+esc(w)+'</b>':'<b aria-current="page">Calm my mind</b>';nav.innerHTML=h;[].forEach.call(nav.querySelectorAll("a[data-c]"),function(a){a.addEventListener("click",function(e){e.preventDefault();step(a.getAttribute("data-c"));});});}
+function crumbs(){var nav=document.getElementById("crumbs");if(S.step==="need"){nav.innerHTML="";return;}if(S.step==="six"||S.step==="ask"||S.step==="end6"){var N=S.step==="six"?"":SIX.filter(function(x){return x[0]===S.how;})[0][1];nav.innerHTML='<a href="#" data-c="need">What I need</a><span aria-hidden="true">/</span>'+(N?'<a href="#" data-c="six">'+S.what+'</a><span aria-hidden="true">/</span><b aria-current="page">'+N+'</b>':'<b aria-current="page">'+S.what+'</b>');wire(nav);return;}var w=S.step!=="pick"&&!S.loading?key():"";var h='<a href="#" data-c="need">What I need</a><span aria-hidden="true">/</span>';h+=w?'<a href="#" data-c="pick">Calm my mind</a><span aria-hidden="true">/</span><b aria-current="page">'+esc(w)+'</b>':'<b aria-current="page">Calm my mind</b>';nav.innerHTML=h;wire(nav);}
+function wire(nav){[].forEach.call(nav.querySelectorAll("a[data-c]"),function(a){a.addEventListener("click",function(e){e.preventDefault();step(a.getAttribute("data-c"));});});}
 function qhead(){var m=app.querySelector(".amark"),q=app.querySelector("h2.q");if(!m||!q)return;var r=document.createElement("div");r.className="qhead";q.parentNode.insertBefore(r,q);r.appendChild(q);r.appendChild(m);}
 var NI={"Nourish my joy":["#7A2E8E",'<path class=\"t\" d=\"M22 6 C23 17 29 23 40 24 C29 25 23 31 22 42 C21 31 15 25 4 24 C15 23 21 17 22 6 Z\"/><path d=\"M38 5 C38 8 40 10 43 10 C40 10 38 12 38 15 C38 12 36 10 33 10 C36 10 38 8 38 5 Z\"/><path d=\"M38 33 C38 35 39 36 41 36 C39 36 38 37 38 39 C38 37 37 36 35 36 C37 36 38 35 38 33 Z\"/>'],"Release tension":["#7A4A21",'<g transform="translate(24 24) scale(1.0667) translate(-24 -24)"><circle cx=\"24\" cy=\"24\" r=\"18\"/><path class=\"t\" d=\"M24 6 C14 6 14 24 24 24 C34 24 34 42 24 42 A18 18 0 0 0 24 6 Z\"/></g>'],"Calm my mind":["#2E7D32",'<path d=\"M4 14 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 24 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 34 q5 -5 10 0 t10 0 t10 0 t10 0\"/>']};
+var NICON={move:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',rest:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',connect:'<g fill="currentColor" stroke="none"><circle cx="7" cy="8" r="2.3"/><circle cx="13" cy="5.5" r="2"/><circle cx="18" cy="9.5" r="2.6"/><circle cx="10.5" cy="13" r="2.8"/><circle cx="16.5" cy="16.5" r="2.2"/><circle cx="6" cy="17" r="2"/><circle cx="11.5" cy="20" r="1.5"/></g>',create:'<path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2c0-1-.8-1.5-.8-2.5A2 2 0 0 1 15 14h2a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',play:'<circle cx="15.5" cy="12" r="6"/><g stroke-width="1.4" transform="rotate(-15 15.5 12)"><path d="M2 8h4M1 12h5M2 16h4"/></g>',eat:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3v2M13 3v2"/>'};
+var RESTS=["Soak","Float","Nap time","Breathing","Body scan","Massage","Foam roll","Ball roll","Visualization","Journaling","Sound","Music","Meditation","Sun","Light therapy","Slow movement","Relaxing walk","Time outdoors"];
+var SIX=[["move","Move","move"],["rest","Rest","rest"],["connect","Connect","connect"],["create","Create","create"],["play","Play","play"],["eat","Eat and drink","eat &amp; drink"]];
+function sixStep(){
+  var joy=S.what==="Nourish my joy",h='<h1 class="q" style="text-align:center">'+(joy?"What area would you like to explore?":"How would you like to release your tension?")+'</h1><div class="wchips wicons needq six">';
+  SIX.forEach(function(x){h+='<button type="button" class="wchip'+(S.how===x[0]?" on":"")+'" data-s="'+x[0]+'"><i><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NICON[x[0]]+'</svg></i><span>'+x[1]+(joy?'<small class="wsub">How I like to '+x[2]+'</small>':'')+'</span></button>';});
+  app.innerHTML=h+'</div>'+foot(false);
+  on("[data-s]",function(b){S.how=b.getAttribute("data-s");step("ask");});
+  on("#back",function(){step("need");});
+}
+var ASK={move:["How do you like to move?",MOVES],rest:["How do you like to rest?",RESTS],connect:["How do you like to connect?",LINKS],create:["How do you like to create?",["My kitchen","My car","My bike","My garden","My wardrobe","My friends"]],play:["How do you like to play?",PLAYS],eat:["What do you like about eating/drinking? How do you like to spend time eating/drinking?",EATS]};
+function askStep(){
+  var k="six:"+S.what+":"+S.how;
+  app.innerHTML=group(ASK[S.how][0],k,ASK[S.how][1],false,true)+foot(ans(k).length>0);
+  picks();
+  on("#back",function(){step("six");});
+  on("#next",function(){step("end6");});
+}
+function endStep(){
+  app.innerHTML='<p class="test">That is the end of this test. Nothing was saved.</p>'+foot(false);
+  on("#back",function(){step("ask");});
+}
 function needStep(){
   var h='<h1 class="q" style="text-align:center">What do you need right now?</h1><div class="wchips wicons needq">';
   Object.keys(NI).forEach(function(x){h+='<button type="button" class="wchip'+(S.what===x?" on":"")+'" aria-pressed="'+(S.what===x)+'" data-n="'+x+'" data-conn="'+({"#7A2E8E":"imag","#7A4A21":"body","#2E7D32":"mind"})[NI[x][0]]+'"><i><svg class="ico" viewBox="0 0 48 48" width="56" height="56" style="color:'+NI[x][0]+'" aria-hidden="true">'+NI[x][1]+'</svg></i><span>'+x+'</span></button>';});
-  h+='</div>'+(S.note?'<p class="test" role="status" style="text-align:center">This test covers \u201cCalm my mind\u201d only.</p>':'')+'<p style="text-align:center;margin:44px 0 0"><a href="/welcome/" style="color:#1F699E;text-decoration:none;font-size:15px;font-weight:600;display:inline-block;padding:10px">Update my connection</a></p>';
+  h+='</div>'+'<p style="text-align:center;margin:44px 0 0"><a href="/welcome/" style="color:#1F699E;text-decoration:none;font-size:15px;font-weight:600;display:inline-block;padding:10px">Update my connection</a></p>';
   app.innerHTML=h;
-  on("[data-n]",function(b){S.what=b.getAttribute("data-n");S.note=S.what!=="Calm my mind";if(S.note)draw();else step("pick");});
+  on("[data-n]",function(b){S.what=b.getAttribute("data-n");S.how="";step(S.what==="Calm my mind"?"pick":"six");});
 }
 function draw(){crumbs();
   var y=window.scrollY;
   if(S.step==="need"){needStep();return;}
+  if(S.step==="six"){sixStep();return;}
+  if(S.step==="ask"){askStep();return;}
+  if(S.step==="end6"){endStep();return;}
   if(S.loading){app.innerHTML=H1+'<p class="upd">Updating...</p>';return;}
   if(S.step==="pick")pick();else if(S.step==="help")helpStep();else if(S.step==="more")moreStep();else done();
   qhead();
