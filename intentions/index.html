@@ -102,9 +102,10 @@ function takePending(){if(who.viewing)return;var p=ls(function(){return JSON.par
 function keepDraft(extra){
 if(who){keepPending();return;}
 if(!keeping)return;
-ls(function(){var d={v:values(),step:n,done:done,card:card,at:Date.now()};if(extra)d.save=extra;localStorage.setItem(DRAFT,JSON.stringify(d));});}
-function draft(){return ls(function(){var d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d&&!(Date.now()-d.at<86400000)){localStorage.removeItem(DRAFT);return null;}return d;});}
-function dropDraft(){ls(function(){localStorage.removeItem(DRAFT);});}
+ls(function(){var d={v:values(),step:n,done:done,card:card,at:Date.now()};if(extra)d.save=extra;sessionStorage.setItem(DRAFT,JSON.stringify(d));});}
+function draft(){return ls(function(){var d=JSON.parse(sessionStorage.getItem(DRAFT)||"null");if(d&&!(Date.now()-d.at<86400000)){sessionStorage.removeItem(DRAFT);return null;}return d;});}
+function dropDraft(){ls(function(){sessionStorage.removeItem(DRAFT);});}
+ls(function(){localStorage.removeItem(DRAFT);localStorage.removeItem("cw-bal-carry");});
 
 function send(all,finished){
 var batches=[],cur={},any=false;
@@ -283,7 +284,7 @@ $("today").addEventListener("input",feeling);$("today").addEventListener("forms"
 document.querySelectorAll("[aria-controls]").forEach(function(b){b.onclick=function(){var t=$(b.getAttribute("aria-controls"));t.hidden=!t.hidden;b.setAttribute("aria-expanded",!t.hidden);gate();};});
 document.querySelectorAll(".exx").forEach(function(b){b.onclick=function(){var o=document.querySelector('[aria-controls="'+b.getAttribute("data-for")+'"]');o.click();o.focus();};});
 
-function leave(to){keepDraft(Date.now());ls(function(){sessionStorage.setItem(DRAFT,"1");});location.href=to;}
+function leave(to){keepDraft(Date.now());ls(function(){sessionStorage.setItem(DRAFT+"-send","1");});location.href=to;}
 $("up").onclick=function(){leave("/signup/?next="+encodeURIComponent("/intentions"));};
 $("in").onclick=function(){leave("/signin/?next="+encodeURIComponent("/intentions"));};
 $("no").onclick=function(){keeping=false;dropDraft();$("invite").hidden=true;};
@@ -389,7 +390,7 @@ row.append(name,open);b.append(row,body);});}
 function withMe(){wait(true);call("getSharedIntentions",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");drawWithMe(r.people||[]);}).catch(function(){wait(false);note("We could not load what is shared with you.");});}
 function readers(){var had=cached("readers");if(had)drawReaders(had);wait(true);call("getIntentionReaders",{}).then(function(r){wait(false);if(!r||r.status!=="ok")throw new Error("read");cache("readers",r.readers);drawReaders(r.readers);}).catch(function(){wait(false);note("We could not load who you share with.");});}
 
-function carryIn(){var c=ls(function(){var x=JSON.parse(localStorage.getItem("cw-bal-carry")||"null");localStorage.removeItem("cw-bal-carry");return x;});if(!c||!c.v||!(Date.now()-c.at<3600000)||F.presentTo.value||F.feelingToday.value)return;[["presentTo",VERBS[0]],["feelingToday",c.v],["whatToCreate",F.whatToCreate.value?"":cap(c.v)],["aboutAreas",c.about],["forWho",c.who],["doStart",c.start]].forEach(function(p){var f=F[p[0]];if(p[1]&&!f.value){f.value=p[1];f.dataset.edited=1;}});lastFelt=F.feelingToday.value;keepDraft();drawPresent();drawAbout();}
+function carryIn(){var c=ls(function(){var x=JSON.parse(sessionStorage.getItem("cw-bal-carry")||"null");sessionStorage.removeItem("cw-bal-carry");return x;});if(!c||!c.v||!(Date.now()-c.at<3600000)||F.presentTo.value||F.feelingToday.value)return;[["presentTo",VERBS[0]],["feelingToday",c.v],["whatToCreate",F.whatToCreate.value?"":cap(c.v)],["aboutAreas",c.about],["forWho",c.who],["doStart",c.start]].forEach(function(p){var f=F[p[0]];if(p[1]&&!f.value){f.value=p[1];f.dataset.edited=1;}});lastFelt=F.feelingToday.value;keepDraft();drawPresent();drawAbout();}
 if(!who){
 if(code){location.replace("/signin/?next="+encodeURIComponent(location.pathname));return;}
 var d=draft();
@@ -422,7 +423,7 @@ keepPending();save();});
 loaded.catch(function(){wait(false);note("We could not load this intention. Refresh to try again.");});
 return;}
 
-if(!who.viewing&&held&&held.save&&Date.now()-held.save<86400000&&ls(function(){return sessionStorage.getItem(DRAFT);})){
+if(!who.viewing&&held&&held.save&&Date.now()-held.save<86400000&&ls(function(){return sessionStorage.getItem(DRAFT+"-send");})){
 card=held.card||newCard();put(held.v||{});done=!!held.done;n=Math.min(held.step||0,S.length-1);form();if(done)result();else show();
 var v=values();Object.keys(v).forEach(function(k){if(!v[k])delete v[k];});
 wait(true);
