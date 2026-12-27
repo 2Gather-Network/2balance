@@ -146,7 +146,7 @@ var STMT="At 2Balance, you are invited to explore how you relate to the who, wha
 function keyHTML(){return '<div class="keybox">'+LV.map(function(lb,i){return '<span class="kit"><span class="kc">'+(i+1)+'</span>'+esc(lb)+'</span>';}).join("")+'</div>';}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 var GS="https://cw-api-gate.jessieupp.workers.dev",sent={},timer=null,looking=false,readOk=false,LOADED=false,BOOT_AREA="";
-function load(){return MINE;}
+function load(){var n=MINE.n3;if(n&&n.what==="Find joy")n.what="Explore joy";return MINE;}
 function save(t){MINE=t;if(!me())hold();clearTimeout(timer);timer=setTimeout(flush,1500);}
 function me(){try{var m=window.CW&&CW.me&&CW.me();if(!m||!m.id||m.viewing||!CW.passParam())return "";return m.id;}catch(e){return "";}}
 var ICONS={"body": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path class=\"t\" d=\"M24 6 C14 6 14 24 24 24 C34 24 34 42 24 42 A18 18 0 0 0 24 6 Z\"/>", "feel": "<path d=\"M24 24 C24 20 30 20 30 25 C30 32 20 33 17 26 C13 17 22 10 31 13 C41 17 42 30 34 37 C28 42 18 42 12 36\"/>", "energy": "<path class=\"t\" d=\"M27 3 C27 11 36 16 37 27 C38 36 32 44 24 44 C15 44 10 37 11 29 C12 24 15 21 17 16 C19 19 21 20 22 22 C23 16 25 10 27 3 Z\"/><path d=\"M24 41 C19 41 17 37 19 33 C21 35 23 33 24 29 C28 32 30 36 28 39 C27 40 26 41 24 41 Z\"/>", "mind": "<path d=\"M4 14 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 24 q5 -5 10 0 t10 0 t10 0 t10 0\"/><path d=\"M4 34 q5 -5 10 0 t10 0 t10 0 t10 0\"/>", "imag": "<path class=\"t\" d=\"M22 6 C23 17 29 23 40 24 C29 25 23 31 22 42 C21 31 15 25 4 24 C15 23 21 17 22 6 Z\"/><path d=\"M38 5 C38 8 40 10 43 10 C40 10 38 12 38 15 C38 12 36 10 33 10 C36 10 38 8 38 5 Z\"/><path d=\"M38 33 C38 35 39 36 41 36 C39 36 38 37 38 39 C38 37 37 36 35 36 C37 36 38 35 38 33 Z\"/>"};
@@ -188,7 +188,7 @@ function fillMore(take){function list(v){return v.split("|").map(function(x){ret
  if((v=take("next5MinutesPick")))flow("needs").final=list(v);
  if((v=take("next5MinutesStart")))MINE.startChoice=v;if((v=take("accountabilityBuddyIdeal")))MINE.buddyIdeal=v;if((v=take("accountabilityBuddyWilling")))MINE.buddyWilling=v;}
 function vals(){var o={},st="";ROWS.forEach(function(r){var D=dv(r.k),n=MINE.rate[r.k]||0;o[r.f.when]=MINE.when[r.k]||"";o[r.f.now]=n?LV[n-1]:"";r.f.q.forEach(function(fq,qi){o[fq]=D.a[qi].join("|");});if(r.f.vis)o[r.f.vis]=D.vis;o[r.f.need]=D.need;if(MINE.start===r.k)st=r.sv||words(r);});o.startWithFirst=st;if(SAVE_NEW)moreVals(o);welcomeVals(o);needVals(o);return o;}
-function needVals(o){var P=MINE.n3;if(!P||!P.how||!need(P.how))return;var f={"Release tension":"releaseTension","Calm my mind":"calmMind","Find joy":"findJoy"}[P.what];if(f)o[f]=need(P.how).n;}
+function needVals(o){var P=MINE.n3;if(!P||!P.how||!need(P.how))return;var f={"Release tension":"releaseTension","Calm my mind":"calmMind","Explore joy":"findJoy","Find joy":"findJoy"}[P.what];if(f)o[f]=need(P.how).n;}
 var TSP={body:"Body",surr:"Surroundings",feel:"Feelings",energy:"Energy",mind:"Mind",imag:"Imagination"};
 function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stConnectedWithNow"]=CONNP.filter(function(p){return C[p[0]];}).map(function(p){return p[1];}).join("|");
@@ -663,13 +663,13 @@ function needsYes(){return !!me()&&!consented()&&!CPEND;}
 function gate(){if(LOADED&&!looking&&needsYes()&&[needQsPage,areaQsPage,feelWhatPage,explorePage,offerPage].indexOf(cur)>-1){cur=explorePickOld;curArg=undefined;}}
 function pickNext(){var b=document.getElementById("next"),m=document.getElementById("pickmsg");if(!b||!m)return;var no=needsYes(),wait=no&&(looking||!LOADED);
  b.style.display=!no&&sectionKeys().length?"":"none";m.className=wait?"sub cw-wait":"sub";if(no&&wait)cwBreath(m);else m.textContent=!no?"":"To explore these questions, we need to save your answers.";}
-var N3=["Release tension","Calm my mind","Find joy"],NHOW=["move","rest","connect","create","play","eat"],NSC=["Not where I want it","Getting there","Doing well","As good as it gets"];
+var N3=["Release tension","Calm my mind","Explore joy"],NHOW=["move","rest","connect","create","play","eat"],NSC=["Not where I want it","Getting there","Doing well","As good as it gets"];
 var NICON={move:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',rest:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',connect:'<g fill="currentColor" stroke="none"><circle cx="7" cy="8" r="2.3"/><circle cx="13" cy="5.5" r="2"/><circle cx="18" cy="9.5" r="2.6"/><circle cx="10.5" cy="13" r="2.8"/><circle cx="16.5" cy="16.5" r="2.2"/><circle cx="6" cy="17" r="2"/><circle cx="11.5" cy="20" r="1.5"/></g>',create:'<path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2c0-1-.8-1.5-.8-2.5A2 2 0 0 1 15 14h2a4 4 0 0 0 4-4c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',play:'<circle cx="15.5" cy="12" r="6"/><g stroke-width="1.4" transform="rotate(-15 15.5 12)"><path d="M2 8h4M1 12h5M2 16h4"/></g>',eat:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3v2M13 3v2"/>'};
 function explorePickPage(step){
  step=step||0;if(step>3)step=3;var R=load(),P=R.n3||(R.n3={});if(!step&&P.at&&me()){step=P.at;delete P.at;}
  if(step>2&&!need(P.how))step=0;
  if(step!==(curArg||0))curArg=step;
- var y=window.scrollY,VERB=["release your tension","calm your mind","find joy"],ICN=["body","mind","imag"],FLD=N3.indexOf(P.what);
+ var y=window.scrollY,VERB=["release your tension","calm your mind","explore joy"],ICN=["body","mind","imag"],FLD=N3.indexOf(P.what);
  function q(t,sm){return '<h1 class="q" style="text-align:center'+(sm?';margin-top:26px':'')+'">'+esc(t)+'</h1>';}
  function box(attr,on,icon,label){return '<button type="button" class="wchip'+(on?" on":"")+'" aria-pressed="'+(on?"true":"false")+'" '+attr+'><i'+(/^\d/.test(icon)?' style="font-style:normal;font-size:30px;font-weight:800"':'')+'>'+icon+'</i><span>'+label+'</span></button>';}
  function next(on){return '<div class="row" style="justify-content:center">'+(on?'<button class="btn" type="button" id="next">Continue</button>':'')+'</div>';}
