@@ -438,7 +438,7 @@ function discPage(){
  document.getElementById("skip").addEventListener("click",move);
  function fin(){if(DIS.done.indexOf(k)<0)DIS.done.push(k);move();}
  var nb=document.getElementById("dnext");if(nb)nb.addEventListener("click",fin);
- var cg=document.getElementById("cgoon");if(cg){cg.addEventListener("click",fin);document.getElementById("cstop").addEventListener("click",function(){document.getElementById("cbye").textContent="That\u2019s okay. Take the time you need, and come back whenever you feel ready.";});}
+ var cg=document.getElementById("cgoon");if(cg){cg.addEventListener("click",fin);document.getElementById("cstop").addEventListener("click",function(){document.getElementById("cbye").textContent="That\u2019s okay. Take the time you need and come back whenever you feel ready.";});}
 }
 var SKIP={k:"",to:"",why:"",pick:""};
 function deepPage(){
