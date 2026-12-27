@@ -181,7 +181,8 @@ function fillMore(take){function list(v){return v.split("|").map(function(x){ret
  if((v=take("startWithAreas")))MINE.picks=keys(v);
  if((v=take("exploreAreas"))){MINE.exp=MINE.exp||{};var ew=list(v),em=NEEDS.filter(function(N){return ew.indexOf(N.n)>-1;}),ea=ROWS.filter(function(r){return (ew.indexOf(words(r))>-1||(r.sv&&ew.indexOf(r.sv)>-1));});em.forEach(function(N){MINE.exp[N.k]="Yes";});ea.forEach(function(r){MINE.exp[r.k]="Yes";});if(!em.length&&!ea.length)MINE.expOld=v;}
  if((v=take("energyUnderwhelmed")))dv("energy").a[1]=list(v);
- if((v=take("energizesMeEnjoy"))){var E=flow("play");E.branch=E.branch||{};list(v).forEach(function(x){var c=Object.keys(RECS).filter(function(k){return RECS[k].indexOf(x)>-1;})[0]||"Other",b="rec:"+c;E.branch[b]=E.branch[b]||[];E.branch[b].push(x);});}
+ if((v=take("energizesMeEnjoy"))){var E=flow("play");E.branch=E.branch||{};var M=flow("move"),mv=(M.opts||{})["Energized to move"]||[],pk=(E.opts||{}).Playful||[];
+ list(v).forEach(function(x){var c=Object.keys(RECS).filter(function(k){return RECS[k].indexOf(x)>-1;})[0]||"Other",F=E,key="rec:"+c;BRANCH.forEach(function(B){if((B.k==="rec:Dance"||B.k==="rec:Sport")&&B.l.indexOf(x)>-1&&mv.indexOf(B.on)>-1&&pk.indexOf(c)<0){F=M;key=B.k;}});F.branch=F.branch||{};F.branch[key]=F.branch[key]||[];F.branch[key].push(x);});}
  if((v=take("next5MinutesPick")))flow("needs").final=list(v);
  if((v=take("next5MinutesStart")))MINE.startChoice=v;if((v=take("accountabilityBuddyIdeal")))MINE.buddyIdeal=v;if((v=take("accountabilityBuddyWilling")))MINE.buddyWilling=v;}
 function vals(){var o={},st="";ROWS.forEach(function(r){var D=dv(r.k),n=MINE.rate[r.k]||0;o[r.f.when]=MINE.when[r.k]||"";o[r.f.now]=n?LV[n-1]:"";r.f.q.forEach(function(fq,qi){o[fq]=D.a[qi].join("|");});if(r.f.vis)o[r.f.vis]=D.vis;o[r.f.need]=D.need;if(MINE.start===r.k)st=r.sv||words(r);});o.startWithFirst=st;if(SAVE_NEW)moreVals(o);welcomeVals(o);return o;}
