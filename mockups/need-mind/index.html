@@ -115,6 +115,7 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
   .needq.six.wicons button.wchip{flex-basis:calc((100% - 16px)/3);}
   .wsub{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.35;color:var(--soft);}
 #app .opt{box-sizing:border-box;font-size:14px;min-height:36px;padding-top:6px;padding-bottom:6px;}@media(max-width:420px){#app .needq.wicons:not(.six) button.wchip{padding-left:2px;padding-right:2px;}}
+.nextbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0;}.nextbox .hbox{min-height:112px;gap:10px;padding:14px 8px;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -330,7 +331,9 @@ function done(){
   WHENS.forEach(function(w){h+=pill(w[1],S.when===w[0],'data-when="'+w[0]+'" aria-pressed="'+(S.when===w[0])+'"');});
   h+='</div>';
   WHENS.forEach(function(w){if(S.when===w[0])h+='<p class="said">'+w[2]+'<a href="/intentions">here</a>.</p>';});
+  if(S.when){var ic=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F699E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};h+='<div class="nextbox"><button type="button" class="hbox" id="again">'+ic('<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>')+'<b>Choose another need</b></button><a class="hbox" href="/welcome/">'+ic('<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>')+'<b>Update connection answers</b></a></div>';}
   app.innerHTML=h+'<p class="test">That is the end of this test. Nothing was saved.</p>'+foot(false);
+  on("#again",function(){location.reload();});
   on("[data-when]",function(b){S.when=b.getAttribute("data-when");draw();});
   on("#back",function(){step(last());});
 }
