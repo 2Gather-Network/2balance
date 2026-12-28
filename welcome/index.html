@@ -104,7 +104,7 @@ var ROWS=[
     {t:"Where would you like to experience what you selected above?",after:0,l:["My body","My home","My workspace","My neighborhood","Nature near me","My things","My relationships","My wardrobe"]}],
  needs:["Move","Rest","Eat and drink"]},
 {k:"feel",f:{when:"lastThoughtAboutFeelings",now:"feelingsFeelNow",q:["feelingsLately","feelingsMoreOf"],need:"feelingsNext5Minutes"},n:"My feelings",w:"my feelings",v:"feel",
- q:[{t:"What have you been feeling lately?",l:["Happy","Sad","Lonely","Isolated","Angry","Afraid","Calm","Tender","Numb","Grateful"]},
+ q:[{t:"What have you been feeling lately?",drill:{"Happy":["Calm","Tender","Grateful","Rested","Nourished","Energized","Moving","Strong","Flexible","Healthy","Vital","Connected","Content","Appreciative","Naming","Aware","In touch","Sensitive","Expressive","Responsive","Accepting","Empathetic","Quick","Active","Enthusiastic","Confident","Bold","Supportive","Decisive","Powerful","Generous","Driven","Perceptive","Curious","Attentive","Clear","Direct","Concise","Articulate","Intelligent","Capable","Analytical","Reasonable","Discerning","Selective","Broad-minded","Expansive","Insightful","Humorous","Receptive","Open","Welcoming","Playful","Creative","Inspired","Limitless","Wonderstruck","Spiritual","Resilient"],"Sad":["Depressed","Numb","Apathetic","Hopeless","Uninspired","Slow","Constrained","Limited","Confused","Challenged","Disappointed","Dissatisfied","Frustrated","Humorless","Lonely","Isolated","Disconnected","Withdrawn"],"Angry":["Annoyed","Antagonistic","Aggravated","Critical","Judgmental","Opinionated","Rule-bound","Stubborn","Inflexible","Resistant"],"Afraid":["Frightened","Cautious","Skeptical","Uncomfortable","Reactive"]},l:["Happy","Sad","Angry","Afraid","Calm","Tender","Grateful","Rested","Nourished","Energized","Moving","Strong","Flexible","Healthy","Vital","Connected","Content","Appreciative","Naming","Aware","In touch","Sensitive","Expressive","Responsive","Accepting","Empathetic","Quick","Active","Enthusiastic","Confident","Bold","Supportive","Decisive","Powerful","Generous","Driven","Perceptive","Curious","Attentive","Clear","Direct","Concise","Articulate","Intelligent","Capable","Analytical","Reasonable","Discerning","Selective","Broad-minded","Expansive","Insightful","Humorous","Receptive","Open","Welcoming","Playful","Creative","Inspired","Limitless","Wonderstruck","Spiritual","Resilient","Depressed","Numb","Apathetic","Hopeless","Uninspired","Slow","Constrained","Limited","Confused","Challenged","Disappointed","Dissatisfied","Frustrated","Humorless","Lonely","Isolated","Disconnected","Withdrawn","Annoyed","Antagonistic","Aggravated","Critical","Judgmental","Opinionated","Rule-bound","Stubborn","Inflexible","Resistant","Frightened","Cautious","Skeptical","Uncomfortable","Reactive"]},
     {t:"What would you like to experience more right now?",l:["Empathy","Ease","Being heard","Caring","Tenderness","Well-being"]}],
  needs:["Connect","Rest","Create"]},
 {k:"energy",f:{when:"lastThoughtAboutEnergy",now:"energyFeelsNow",q:["energyNotServing"],need:"energyNext5Minutes"},n:"My energy",w:"my energy",v:"feels",
@@ -835,6 +835,15 @@ function needQsPage(k){
  optionsPage(k);
  document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);save(R);intentOrNext(k);});
 }
+var FEELQ="Does another emotion better describe what you\u2019re experiencing?";
+function subsOf(q,m){return q.drill[m].filter(function(x){return !q.drill[x];});}
+function feelListed(q,x){return !!q.drill[x]||Object.keys(q.drill).some(function(m){return subsOf(q,m).indexOf(x)>-1;});}
+function feelOpen(q,D,qi){var a=D.a[qi],o=(D.fo||[]).filter(function(m){return q.drill[m];});Object.keys(q.drill).forEach(function(m){if(o.indexOf(m)<0&&(a.indexOf(m)>-1||subsOf(q,m).some(function(x){return a.indexOf(x)>-1;})))o.push(m);});return o;}
+function feelSync(q,D,qi){var a=D.a[qi],om=D.om||{};D.fo=feelOpen(q,D,qi);D.fo.forEach(function(m){var more=subsOf(q,m).some(function(x){return a.indexOf(x)>-1;})||a.some(function(x){return !feelListed(q,x)&&om[x]===m;}),i=a.indexOf(m);if(more&&i>-1)a.splice(i,1);if(!more&&i<0)a.push(m);});}
+function feelPill(x,on,attr){return '<button type="button" class="opt'+(on?" on":"")+'" data-q="0" '+attr+'="'+esc(x)+'">'+emo2(x)+esc(x)+'</button>';}
+function feelHtml(q,D,qi){var a=D.a[qi],open=feelOpen(q,D,qi),own=a.concat(D.own[qi]).filter(function(x,i,all){return !feelListed(q,x)&&all.indexOf(x)===i;}),mine=own.map(function(x){return feelPill(x,a.indexOf(x)>-1,"data-word");}).join(""),h='<div class="opts pills">'+Object.keys(q.drill).map(function(m){return feelPill(m,open.indexOf(m)>-1,"data-feel");}).join("")+(open.length?"":mine)+'</div>';
+ if(!open.length)return h;
+ return h+'<h2 style="margin-top:20px">'+FEELQ+'</h2><div class="opts pills">'+open.map(function(m){return subsOf(q,m).map(function(x){return feelPill(x,a.indexOf(x)>-1,"data-word");}).join("");}).join("")+mine+'<button type="button" class="opt other" data-q="'+qi+'" data-other="1">+ Other</button></div>';}
 function areaQsPage(k){
  var r=row(k),R=load(),D=dv(k);
  function draw(){
@@ -846,7 +855,7 @@ function areaQsPage(k){
    var list=q.l.concat(D.own[qi]);
    h+='<div class="qb"'+(q.skip?' data-skip="1"':'')+'><h2>'+esc(q.tf?q.tf(D.a[q.after]):q.t)+'</h2>'+(q.skip?'<p class="sub" style="margin:0 0 6px">'+esc(q.skip)+'</p>':'')+(q.t==="What have you been feeling lately?"?'<p class="sub" style="margin:0 0 6px">'+lw("h","190","Select all that apply.")+'</p>':'');
    if(q.cb){list.forEach(function(x,i){h+='<label class="chk"><input type="checkbox" data-q="'+qi+'" data-i="'+i+'"'+(D.a[qi].indexOf(x)>-1?" checked":"")+'><span>'+esc(x)+'</span></label>';});if(q.oth!==false)h+='<label class="chk"><input type="checkbox" class="oth" data-q="'+qi+'"><span>+ Other</span></label>';}
-   else h+=q.grp?grpRow(k+":"+qi,q,list,D.a[qi],'data-q="'+qi+'"'):pillRow(list,D.a[qi],'data-q="'+qi+'"',q.oth!==false);
+   else h+=q.drill?feelHtml(q,D,qi):q.grp?grpRow(k+":"+qi,q,list,D.a[qi],'data-q="'+qi+'"'):pillRow(list,D.a[qi],'data-q="'+qi+'"',q.oth!==false);
    h+=(q.dk&&D.a[qi].indexOf(IDK())>-1?'<p class="stmt" style="margin:10px 0 0;color:#2F3D4F">'+lw("h","195",q.dk)+'</p>':'')+'<div class="ownhost" data-q="'+qi+'"></div></div>';
   });
   h+='<div id="optshost"></div><div class="row"><button class="btn" type="button" id="next">Continue</button></div>';
@@ -855,10 +864,12 @@ function areaQsPage(k){
    var list=q.l.concat(D.own[qi]);
    app.querySelectorAll('.opt[data-more="'+k+":"+qi+'"]').forEach(function(b){b.addEventListener("click",function(){var kk=b.getAttribute("data-more");MORE[kk]=!b.parentNode.classList.contains("gdone");draw();});});
    function toggle(v,on){var i=D.a[qi].indexOf(v);if(on&&i<0){if(q.one)D.a[qi].length=0;D.a[qi].push(v);}if(!on&&i>-1)D.a[qi].splice(i,1);save(R);}
+   if(q.drill){app.querySelectorAll(".opt[data-feel]").forEach(function(b){b.addEventListener("click",function(){var m=b.getAttribute("data-feel"),o=feelOpen(q,D,qi);if(o.indexOf(m)<0)D.fo=o.concat(m);else{D.fo=o.filter(function(x){return x!==m;});[m].concat(subsOf(q,m)).forEach(function(x){toggle(x,false);});}feelSync(q,D,qi);save(R);draw();});});
+    app.querySelectorAll(".opt[data-word]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-word");toggle(v,D.a[qi].indexOf(v)<0);feelSync(q,D,qi);save(R);draw();});});}
    app.querySelectorAll('.opt[data-q="'+qi+'"][data-i]').forEach(function(b){b.addEventListener("click",function(){var v=list[+b.getAttribute("data-i")];toggle(v,D.a[qi].indexOf(v)<0);draw();});});
    app.querySelectorAll('.chk input[data-q="'+qi+'"][data-i]').forEach(function(c){c.addEventListener("change",function(){toggle(list[+c.getAttribute("data-i")],c.checked);if(q.br){setExplore(k);save(MINE);var yy=window.scrollY;optionsPage(k);window.scrollTo(0,yy);}});});
    var o=app.querySelector('[data-q="'+qi+'"][data-other], .chk .oth[data-q="'+qi+'"]');
-   if(o)o.addEventListener(o.tagName==="INPUT"?"change":"click",function(){if(o.tagName==="INPUT")o.checked=false;ownBox(qi,function(v){if(D.own[qi].indexOf(v)<0&&q.l.indexOf(v)<0)D.own[qi].push(v);toggle(v,true);draw();},q.l);});
+   if(o)o.addEventListener(o.tagName==="INPUT"?"change":"click",function(){if(o.tagName==="INPUT")o.checked=false;ownBox(qi,function(v){if(D.own[qi].indexOf(v)<0&&q.l.indexOf(v)<0)D.own[qi].push(v);toggle(v,true);if(q.drill){var fo=feelOpen(q,D,qi);if(!feelListed(q,v)&&fo.length===1){D.om=D.om||{};D.om[v]=fo[0];}feelSync(q,D,qi);save(R);}draw();},q.l);});
   });
   document.getElementById("next").addEventListener("click",function(){R.areasDone=R.areasDone||[];if(R.areasDone.indexOf(k)<0)R.areasDone.push(k);D.need=needWords(k);save(R);intentOrNext(k);});
  }
@@ -1205,7 +1216,8 @@ function grouped(q,id){var s=sections(id);if(!q||!s)return;var grp=[],inside=[],
 function gpPut(arr,id){var v=words_(id);if(!v)return;var was={},help={};arr.forEach(function(s){was[s[0]]=s;});String((LIST.help||{})[id]||"").split("\n").forEach(function(t){var i=t.indexOf(":");if(i>0)help[t.slice(0,i).trim()]=t.slice(i+1).trim();});var old={};Object.keys((LIST.renames||{})[id]||{}).forEach(function(o){old[LIST.renames[id][o]]=o;});put(arr,v.filter(function(x){return x!=="+ Other";}).map(function(x){var s=was[x]||was[old[x]]||["","",arr===GP_STAGE_LIST?"p":"",""];return arr===GP_STAGE_LIST?[x,s[1],s[2],help[x]||s[3]]:[x,s[1],help[x]||s[2]];}));}
 function applyList(){if(!LIST.choices)return;
  var at={};ROWS.forEach(function(r){r.q.forEach(function(q,qi){at[r.k+qi]=q;});});
- [["body0","188"],["body1","189"],["feel0","190"],["feel1","191"],["energy0","192"],["mind1","194"]].forEach(function(p){areaQ(at[p[0]],words_(p[1]));});
+ [["body0","188"],["body1","189"],["feel1","191"],["energy0","192"],["mind1","194"]].forEach(function(p){areaQ(at[p[0]],words_(p[1]));});
+ var fq=at.feel0,fs=fq&&sections("190");if(fs&&fs.some(function(g){return fq.drill[g.h];})){fs.forEach(function(g){if(fq.drill[g.h])put(fq.drill[g.h],g.l.filter(function(x){return x!=="+ Other";}));});put(fq.l,[].concat.apply([],fs.map(function(g){return g.l;})).filter(function(x,i,all){return x!=="+ Other"&&all.indexOf(x)===i;}));}
  (sections("193")||[]).forEach(function(g){if(g.h==="Mind")areaQ(at.mind0,g.l);if(g.h==="Imagination")areaQ(at.imag0,g.l);});
  grouped(at.imag1,"195");
  var sp=words_("197");if(sp){put(RECS.Sports,sp.filter(function(x){return x!=="+ Other";}));put(branchOf("rec:Sport").l,sp);}
