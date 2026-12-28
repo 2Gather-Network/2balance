@@ -196,7 +196,7 @@ function needVals(o){var P=MINE.n3;if(!P||!P.how||!need(P.how))return;var f={"Re
 var TSP={body:"Body",surr:"Surroundings",feel:"Feelings",energy:"Energy",mind:"Mind",imag:"Imagination"};
 function welcomeVals(o){var C=MINE.conn||{},T=MINE.rt||{},sr=MINE.rate.surr||0;
  o["1stConnectedWithNow"]=CONNP.filter(function(p){return C[p[0]];}).map(function(p){return p[1];}).join("|");
- o["1stDisconnectedWithNow"]=FIRSTP.filter(function(p){return isOff(p[0]);}).map(function(p){return p[1];}).join("|");o["1stMoreConnectedWanted"]=MINE.connMore||"";
+ o["1stDisconnectedWithNow"]=FIRSTP.filter(function(p){return isOff(p[0]);}).map(function(p){return p[1];}).join("|")||(!o["1stConnectedWithNow"]&&FIRSTP.some(function(p){return (MINE.disc||{})[p[0]]===false;})?"None":"");o["1stMoreConnectedWanted"]=MINE.connMore||"";
  o["1stSurroundingsFeelsNow"]=sr?LV[sr-1]:"";
  o["1stLastThoughtAboutSurroundings"]=MINE.when.surr||"";
  CONNP.forEach(function(p){var x=T[p[0]]||{};o["1st"+TSP[p[0]]+"TimeSpent"]=x.v==="down"&&x.m?x.m:"";});
