@@ -538,7 +538,7 @@ function cfinish(to){var R=load();cdone(carea());if(to!==welcomePage){R.di=0;CI=
 function cshow(){var d=document.getElementById("cdetail");if(d&&d.getBoundingClientRect().top<68)d.scrollIntoView();}
 function chead(box,k){box.appendChild(cel("h3",null,"How you can cultivate this in your "+DN[k]+" right now"));}
 function ctips(box,k,t,h){if(h)box.appendChild(cel("h3",null,h));else chead(box,k);t.forEach(function(x,j){if(!x)return;var p=cel("div","tip");p.appendChild(cel("b",null,CTN[j]+": "));p.appendChild(document.createTextNode(x));box.appendChild(p);});}
-function cintend(w){try{sessionStorage.setItem("cw-bal-carry",JSON.stringify({v:w,at:Date.now(),from:"cards"}));}catch(e){}flush();location.href="/intentions/";}
+function cintend(w){try{sessionStorage.setItem("cw-bal-carry",JSON.stringify({v:w,at:Date.now(),from:"cards"}));}catch(e){}flush();location.href="/intentions-test/";}
 function deepPage(){
  var R=load(),ks=cardAreas();
  if(!ks.length){if(me()&&!LOADED){app.innerHTML="";return;}cur=welcomePage;render();return;}
