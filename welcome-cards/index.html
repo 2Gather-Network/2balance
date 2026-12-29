@@ -257,7 +257,7 @@ function welcomeFill(take){var v;
   if(x.v&&x.t&&(x.v==="up"||x.m))MINE.rdone[k]=true;});}
 function markDone(){try{if(!me())return;localStorage.setItem("cw-firstmin",JSON.stringify({who:String(CW.me().id||"").split(".").join("").toLowerCase(),yes:true}));}catch(e){}}
 function note(t){document.getElementById("sv").textContent=t;}
-function wait(on){var e=document.getElementById("cwl");if(on&&!e){e=document.createElement("div");e.id="cwl";e.className="cw-loading";var c=document.querySelector(".card");c.parentNode.insertBefore(e,c);cwBreath(e);}else if(!on&&e)e.remove();}
+function wait(){}
 var PEND={};var NOT_KEPT="Not saved yet: we could not load your earlier answers, so some of your picks are only on this screen.",DROPPED=["howIMove","howIRest","methods","subjects","expression"],rereads=0,rereadAt=0;
 function holding(all){return !readOk&&DROPPED.some(function(f){return all[f]!=="";});}
 function noEmoji(t){var B=["✈️ Travel", "✨ My imagination", "🌀 Facilitating and coaching", "🌊 My feelings", "🌍 My body", "🌲 Outdoors", "🌿 Caring and healing", "🍃 My mind", "🎉 Community & Culture", "🎨 Making and designing", "🎭 Arts & Expression", "🏡 Home Life", "💛 Rest & Recovery", "💼 Professional", "📚 Demonstrating what I know", "🔍 Finding problems to fix", "🔥 My energy", "🔧 Repairing and fixing", "🗂 Organizing and planning", "🥘 Food & Drink", "🧭 Consulting and advising", "🩺 Diagnosing and treating"];return t.split("|").map(function(x){return B.indexOf(x)>-1?x.slice(x.indexOf(" ")+1):x;}).join("|").trim();}
