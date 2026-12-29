@@ -81,7 +81,7 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 .arail button[aria-current]{border-bottom-color:#000}
 .bc{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px}
 .bc>.ico{position:absolute;top:8px;right:8px}
-.detail{padding:16px;margin:0 0 14px}
+.detail{padding:16px;margin:0 auto 14px;max-width:456px}
 .detail h2{font-size:17px;font-weight:800;margin:0 36px 4px 0;line-height:1.35}
 .detail .about{font-size:14px;color:var(--soft);margin:0 0 12px}
 .detail .lv{display:flex;flex-direction:column;gap:6px;margin-top:10px}
@@ -131,6 +131,7 @@ function home(){view=-1;app.textContent="";var w=el("div","welc");w.append(el("h
 function area(i){view=i;cur=0;deep=false;draw();window.scrollTo(0,0);}
 function list(){var a=A[view];return S.conn[a.k]===0?a.d:a.c;}
 function move(){if(cur<list().length-1){cur++;deep=false;draw();show();}else if(view<A.length-1)area(view+1);else{home();window.scrollTo(0,0);}}
+function back(){if(cur>0){cur--;deep=false;draw();show();}else if(view>0){area(view-1);cur=list().length-1;draw();}else{home();window.scrollTo(0,0);}}
 function show(){var d=document.getElementById("detail");if(d&&d.getBoundingClientRect().top<0)d.scrollIntoView();}
 function tips(box,a,t){box.append(el("h3",null,"How you can cultivate this in your "+a.w+" right now"));t.forEach(function(x,j){if(!x)return;var p=el("div","tip");p.append(el("b",null,TN[j]+": "),x);box.append(p);});}
 function draw(){var a=A[view],off=S.conn[a.k]===0,L=list(),it=L[cur],lv=off?FLV:DLV;app.textContent="";var w=el("div","cardsw");
@@ -144,10 +145,10 @@ function draw(){var a=A[view],off=S.conn[a.k]===0,L=list(),it=L[cur],lv=off?FLV:
    if(pick){tips(box,a,pick.tips);var mine=S.want[a.k]===pick.t,m=btn("opt"+(mine?" on":""),"Make this my intention",function(){if(mine)delete S.want[a.k];else S.want[a.k]=pick.t;save();draw();},mine);m.style.marginTop="12px";box.append(m);}}
   else tips(box,a,it.tips);
   d.append(box);}
- var acts=el("div","acts"),dv=btn("btn ghost",deep?"↑ Close":"Dive deeper ↓",function(){deep=!deep;draw();});dv.setAttribute("aria-expanded",deep?"true":"false");acts.append(dv,btn("btn ghost","Keep going →",move));d.append(acts);w.append(d);
+ var acts=el("div","acts"),dv=btn("btn ghost",deep?"↑ Close":"Dive deeper ↓",function(){deep=!deep;draw();});dv.setAttribute("aria-expanded",deep?"true":"false");acts.append(btn("btn ghost","← Back",back),dv,btn("btn ghost","Keep going →",move));d.append(acts);w.append(d);
  var g=el("div","grid4");L.forEach(function(x,j){var b=btn("bc tile4",null,function(){cur=j;deep=false;draw();show();},j===cur);var r=S.rate[x.f];b.append(icon(a.k,18),document.createTextNode(x.t),el("span",null,r==null?"":lv[r]));g.append(b);});w.append(g);
  var f=el("div","cfoot");f.append(el("p",null,"You can change any answer or come back another time."));var row=el("div","row");row.append(btn("btn ghost","Stop here for now",function(){home();window.scrollTo(0,0);}));if(view<A.length-1)row.append(btn("btn","Next: "+A[view+1].n,function(){area(view+1);}));f.append(row);w.append(f);app.append(w);}
-document.addEventListener("keydown",function(e){if(view<0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==="ArrowRight"){e.preventDefault();move();}else if(e.key==="ArrowDown"&&!deep){e.preventDefault();deep=true;draw();}else if(e.key==="ArrowUp"&&deep){e.preventDefault();deep=false;draw();}});
+document.addEventListener("keydown",function(e){if(view<0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==="ArrowRight"){e.preventDefault();move();}else if(e.key==="ArrowLeft"){e.preventDefault();back();}else if(e.key==="ArrowDown"&&!deep){e.preventDefault();deep=true;draw();}else if(e.key==="ArrowUp"&&deep){e.preventDefault();deep=false;draw();}});
 home();
 </script>
 </body>
