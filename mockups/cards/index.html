@@ -86,6 +86,7 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 .detail .about{font-size:14px;color:var(--soft);margin:0 0 12px}
 .detail .lv{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 #app .detail .lv .opt{width:100%;border-radius:12px;padding:12px 14px}
+.detail.fadein{animation:cardin .5s ease-in both}@keyframes cardin{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.detail.fadein{animation:none}}
 .acts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
 #app .acts .btn,#app .cfoot .btn{height:36px;min-height:36px;padding-top:0;padding-bottom:0}
 .deep{border-top:1px solid var(--line);margin-top:14px}
@@ -117,7 +118,7 @@ function icoP(k,s){return '<svg class="ico" viewBox="0 0 48 48" width="'+s+'" he
 var KEY="bal-mock-cards",S={conn:{},rate:{},feel:{},want:{}};
 try{var got=JSON.parse(localStorage.getItem(KEY));if(got&&got.conn)S=got;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-var app=document.getElementById("app"),view=-1,cur=0,deep=false;
+var app=document.getElementById("app"),view=-1,cur=0,deep=false,fade=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function icon(k,s){var w=document.createElement("span");w.innerHTML=icoP(k,s);return w.firstChild;}
 function btn(c,t,f,on){var b=el("button",c,t);b.type="button";if(on!=null)b.setAttribute("aria-pressed",on?"true":"false");b.onclick=f;return b;}
@@ -130,14 +131,14 @@ function home(){view=-1;app.textContent="";var w=el("div","welc");w.append(el("h
  app.append(w);}
 function area(i){view=i;cur=0;deep=false;draw();window.scrollTo(0,0);}
 function list(){var a=A[view];return S.conn[a.k]===0?a.d:a.c;}
-function move(){if(cur<list().length-1){cur++;deep=false;draw();show();}else if(view<A.length-1)area(view+1);else{home();window.scrollTo(0,0);}}
+function move(){fade=true;if(cur<list().length-1){cur++;deep=false;draw();show();}else if(view<A.length-1)area(view+1);else{home();window.scrollTo(0,0);}}
 function back(){if(cur>0){cur--;deep=false;draw();show();}else if(view>0){area(view-1);cur=list().length-1;draw();}else{home();window.scrollTo(0,0);}}
 function show(){var d=document.getElementById("detail");if(d&&d.getBoundingClientRect().top<0)d.scrollIntoView();}
 function tips(box,a,t){box.append(el("h3",null,"How you can cultivate this in your "+a.w+" right now"));t.forEach(function(x,j){if(!x)return;var p=el("div","tip");p.append(el("b",null,TN[j]+": "),x);box.append(p);});}
 function draw(){var a=A[view],off=S.conn[a.k]===0,L=list(),it=L[cur],lv=off?FLV:DLV;app.textContent="";var w=el("div","cardsw");
  var rail=el("div","arail");A.forEach(function(x,j){var b=btn(null,null,function(){area(j);});b.append(icon(x.k,30),el("span",null,x.n));if(j===view)b.setAttribute("aria-current","true");rail.append(b);});
  w.append(rail,el("h1","q","My "+a.w));
- var d=el("div","bc detail");d.id="detail";d.append(icon(a.k,28),el("h2",null,it.t));if(it.a)d.append(el("p","about",it.a));
+ var d=el("div","bc detail");d.id="detail";if(fade){d.className+=" fadein";fade=false;}d.append(icon(a.k,28),el("h2",null,it.t));if(it.a)d.append(el("p","about",it.a));
  var o=el("div","lv");lv.forEach(function(t,j){var on=S.rate[it.f]===j;o.append(btn("opt"+(on?" on":""),t,function(){if(on)delete S.rate[it.f];else S.rate[it.f]=j;save();draw();},on));});d.append(o);
  if(deep){var box=el("div","deep");box.id="deep";
   if(off){box.append(el("h3",null,"What would you like to feel instead in your "+a.w+"?"));var ch=el("div","opts pills");a.feel.forEach(function(f){var on=S.feel[it.f]===f.t;ch.append(btn("opt"+(on?" on":""),f.t,function(){if(on)delete S.feel[it.f];else S.feel[it.f]=f.t;save();draw();},on));});box.append(ch);
