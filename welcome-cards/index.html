@@ -92,7 +92,9 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 .detail h2{font-size:17px;font-weight:800;margin:0 36px 4px 0;line-height:1.35}
 .detail .about{font-size:14px;color:var(--soft);margin:0 0 12px}
 .detail .lv{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-#app .detail .lv .opt{width:100%;border-radius:12px;padding:12px 14px}
+#app .detail .lv .opt{width:100%;border-radius:12px;min-height:36px;padding:4px 22px}
+#cdetail{scroll-margin-top:68px}
+@media(max-width:420px){#app button.tile4{font-size:13px;padding-left:6px;padding-right:6px}}
 .acts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
 #app .acts .btn,#app .cfoot .btn{height:36px;min-height:36px;padding-top:0;padding-bottom:0}
 .deep{border-top:1px solid var(--line);margin-top:14px}
@@ -526,7 +528,7 @@ function cto(i,ci){var R=load();R.di=i;save(R);CI=ci;CDEEP=false;deepPage();draw
 function cnext(){var a=carea();CFADE="card";if(CI<a.list.length-1){CI++;CDEEP=false;deepPage();cshow();return;}cdone(a);if(a.i<a.ks.length-1){cto(a.i+1,0);window.scrollTo(0,0);return;}CFADE="";cfinish(explorePickPage);}
 function cback(){var a=carea();if(CI>0){CI--;CDEEP=false;deepPage();cshow();return;}if(a.i>0){var R=load();R.di=a.i-1;save(R);cto(a.i-1,carea().list.length-1);return;}go(welcomePage);}
 function cfinish(to){var R=load();cdone(carea());R.di=to===welcomePage?R.di:0;save(R);var any=Object.keys(rateOut()).some(function(n){return rateOut()[n];});if(any&&mustAsk()){AFTER=to;go(askSavePage);return;}flush();go(to);}
-function cshow(){var d=document.getElementById("cdetail");if(d&&d.getBoundingClientRect().top<0)d.scrollIntoView();}
+function cshow(){var d=document.getElementById("cdetail");if(d&&d.getBoundingClientRect().top<68)d.scrollIntoView();}
 function ctips(box,k,t){box.appendChild(cel("h3",null,"How you can cultivate this in your "+DN[k]+" right now"));t.forEach(function(x,j){if(!x)return;var p=cel("div","tip");p.appendChild(cel("b",null,CTN[j]+": "));p.appendChild(document.createTextNode(x));box.appendChild(p);});}
 function cintend(w){try{sessionStorage.setItem("cw-bal-carry",JSON.stringify({v:w,at:Date.now(),from:"cards"}));}catch(e){}flush();location.href="/intentions/";}
 function deepPage(){
