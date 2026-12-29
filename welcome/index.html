@@ -445,13 +445,13 @@ function welcomePage(){
  var card=document.querySelector(".card");
  if(me()&&(!LOADED||looking)){PICKWAIT=true;card.style.display="none";wait(true);}
  else{card.style.display="";wait(false);if(PICKWAIT){PICKWAIT=false;card.classList.add("wfade");}}
- document.getElementById("come").addEventListener("click",function(){try{localStorage.setItem(WELC,"1");}catch(e){}fmStat("welcome_in");hist=[];go(connectPage);});
+ document.getElementById("come").addEventListener("click",function(){try{localStorage.setItem(WELC,"1");}catch(e){}fmStat("welcome_in");hist=[];SKIPPED=MINE.connMore===MORE[0]&&DK.some(function(k){return (MINE.conn||{})[k];});go(SKIPPED?whenPage:connectPage);});
 }
 function pinKey(){var k=document.querySelector(".deepk .keybox");if(k)document.documentElement.style.setProperty("--keyh",k.offsetHeight+"px");}
 window.addEventListener("resize",pinKey);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinKey);
 var MORE=["Yes","Not right now"];
 var DK=["body","feel","energy","mind","imag"],DN={body:"body",feel:"feelings",energy:"inner power",mind:"mind",imag:"imagination"};
-var CPICK="";
+var CPICK="",SKIPPED=false;
 function connectPage(){
  var C=MINE.conn||{},a=CPICK,aff=DK.filter(function(k){return C[k];}).map(function(k){return '<span style="color:var(--brand)">'+DN[k]+'</span>';});
  var lst=andList(aff),h;
@@ -533,7 +533,7 @@ function carea(){var ks=cardAreas(),R=load();var i=Math.max(0,Math.min(R.di||0,k
 function cdone(a){var R=load(),DD=R.deepDone||(R.deepDone=[]),A=((a.on?R.deep:R.off)||{})[a.k]||[];if(a.on&&DD.indexOf(a.k)<0&&A.some(function(x){return x;}))DD.push(a.k);}
 function cto(i,ci){var R=load();R.di=i;save(R);CI=ci;CDEEP=false;deepPage();drawCrumbs();syncCleanUrl();}
 function cnext(){var a=carea();CFADE="card";if(CI<a.list.length-1){CI++;CDEEP=false;deepPage();cshow();return;}cdone(a);if(a.i<a.ks.length-1){cto(a.i+1,0);window.scrollTo(0,0);return;}CFADE="";cfinish(explorePickPage);}
-function cback(){var a=carea();if(CI>0){CI--;CDEEP=false;deepPage();cshow();return;}if(a.i>0){var R=load();R.di=a.i-1;save(R);cto(a.i-1,carea().list.length-1);return;}go(connectPage);}
+function cback(){var a=carea();if(CI>0){CI--;CDEEP=false;deepPage();cshow();return;}if(a.i>0){var R=load();R.di=a.i-1;save(R);cto(a.i-1,carea().list.length-1);return;}go(SKIPPED?welcomePage:connectPage);}
 function cfinish(to){var R=load();cdone(carea());if(to!==welcomePage){R.di=0;CI=0;fmStat("six_done");}save(R);var any=Object.keys(rateOut()).some(function(n){return rateOut()[n];});if(any&&mustAsk()){AFTER=to;go(askSavePage);return;}flush();go(to);}
 function cshow(){var d=document.getElementById("cdetail");if(d&&d.getBoundingClientRect().top<68)d.scrollIntoView();}
 function chead(box,k){box.appendChild(cel("h3",null,"How you can cultivate this in your "+DN[k]+" right now"));}
