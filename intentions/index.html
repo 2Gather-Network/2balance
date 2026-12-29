@@ -136,7 +136,8 @@ return send(out,finished).then(function(){failed=false;note("");cache(card,{answ
 
 
 function stepCrumbs(){var h=$("stepnav");h.textContent="";h.hidden=false;[].slice.call(S,0,n+1).forEach(function(x,i){if(i){var a=el("span","",">");a.setAttribute("aria-hidden","true");h.append(" ",a," ");}var label="Step "+(i+1),e;if(i===n){e=el("span","now",label);e.setAttribute("aria-current","step");}else{e=el("button","",label);e.type="button";e.onclick=function(){n=i;show();keepDraft();save();};}h.append(e);});}
-function show(){S.forEach(function(x,i){x.hidden=i!==n;});document.querySelector("main").classList.toggle("big",!!S[n].querySelector(".cols"));onCard=false;$("back").hidden=n===0&&!editing;gate();stepCrumbs();growAll();
+function fromWelcome(){try{var u=new URL(document.referrer);return u.origin===location.origin&&u.pathname.indexOf("/welcome")===0;}catch(e){return false;}}
+function show(){S.forEach(function(x,i){x.hidden=i!==n;});document.querySelector("main").classList.toggle("big",!!S[n].querySelector(".cols"));onCard=false;$("back").hidden=n===0&&!editing&&!fromWelcome();gate();stepCrumbs();growAll();
 $("card").hidden=true;$("invite").hidden=true;window.scrollTo(0,0);}
 
 function toSteps(){editing=true;n=0;if(!who)done=false;show();keepDraft();}
@@ -181,6 +182,7 @@ $("invite").hidden=!!who||!keeping;window.scrollTo(0,0);}
 $("back").onclick=function(){
 if(onCard){done=false;n=S.length-1;show();}
 else if(n>0){n--;show();}
+else if(!editing&&fromWelcome()){keepDraft();history.back();return;}
 else if(who&&code&&!who.viewing){showCards(false);return;}
 else{done=true;result();}
 keepDraft();save();};
