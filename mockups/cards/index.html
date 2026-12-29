@@ -142,6 +142,10 @@ function draw(){var a=A[view],off=S.conn[a.k]===0,L=list(),it=L[cur],lv=off?FLV:
  var o=el("div","lv");lv.forEach(function(t,j){var on=S.rate[it.f]===j;o.append(btn("opt"+(on?" on":""),t,function(){if(on)delete S.rate[it.f];else S.rate[it.f]=j;save();draw();},on));});d.append(o);
  if(deep){var box=el("div","deep");box.id="deep";
   if(off){box.append(el("h3",null,"What would you like to feel instead in your "+a.w+"?"));var ch=el("div","opts pills");a.feel.forEach(function(f){var on=S.feel[it.f]===f.t;ch.append(btn("opt"+(on?" on":""),f.t,function(){if(on)delete S.feel[it.f];else S.feel[it.f]=f.t;save();draw();},on));});box.append(ch);
+   var oth=S.feel[it.f]==="+ Other";ch.append(btn("opt other"+(oth?" on":""),"+ Other",function(){if(oth)delete S.feel[it.f];else S.feel[it.f]="+ Other";save();draw();var n=document.getElementById("othin");if(n)n.focus();},oth));
+   if(oth){var inp=el("input","skin");inp.id="othin";inp.type="text";inp.maxLength=60;inp.setAttribute("aria-label","Other");inp.value=(S.other=S.other||{})[it.f]||"";inp.style.marginTop="10px";
+    var om=btn("opt","",null);om.style.marginTop="12px";var paint=function(){var v=inp.value.trim(),on=!!v&&S.want[a.k]===v;om.textContent="Make this my intention";om.className="opt"+(on?" on":"");om.setAttribute("aria-pressed",on?"true":"false");om.style.display=v?"":"none";};
+    inp.oninput=function(){if(S.want[a.k]===S.other[it.f])delete S.want[a.k];S.other[it.f]=inp.value.trim();save();paint();};om.onclick=function(){var v=inp.value.trim();if(S.want[a.k]===v)delete S.want[a.k];else S.want[a.k]=v;save();paint();};paint();box.append(inp,om);}
    var pick=a.feel.filter(function(f){return f.t===S.feel[it.f];})[0];
    if(pick){tips(box,a,pick.tips);var mine=S.want[a.k]===pick.t,m=btn("opt"+(mine?" on":""),"Make this my intention",function(){if(mine)delete S.want[a.k];else S.want[a.k]=pick.t;save();draw();},mine);m.style.marginTop="12px";box.append(m);}}
   else tips(box,a,it.tips);
@@ -149,7 +153,7 @@ function draw(){var a=A[view],off=S.conn[a.k]===0,L=list(),it=L[cur],lv=off?FLV:
  var acts=el("div","acts"),dv=btn("btn ghost",deep?"↑ Close":"Dive deeper ↓",function(){deep=!deep;draw();});dv.setAttribute("aria-expanded",deep?"true":"false");acts.append(btn("btn ghost","← Back",back),dv,btn("btn ghost","Keep going →",move));d.append(acts);w.append(d);
  var g=el("div","grid4");L.forEach(function(x,j){var b=btn("bc tile4",null,function(){cur=j;deep=false;draw();show();},j===cur);var r=S.rate[x.f];b.append(icon(a.k,18),document.createTextNode(x.t),el("span",null,r==null?"":lv[r]));g.append(b);});w.append(g);
  var f=el("div","cfoot");f.append(el("p",null,"You can change any answer or come back another time."));var row=el("div","row");row.append(btn("btn ghost","Stop here for now",function(){home();window.scrollTo(0,0);}));if(view<A.length-1)row.append(btn("btn","Next: "+A[view+1].n,function(){fadeAll=true;area(view+1);}));f.append(row);w.append(f);app.append(w);}
-document.addEventListener("keydown",function(e){if(view<0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==="ArrowRight"){e.preventDefault();move();}else if(e.key==="ArrowLeft"){e.preventDefault();back();}else if(e.key==="ArrowDown"&&!deep){e.preventDefault();deep=true;draw();}else if(e.key==="ArrowUp"&&deep){e.preventDefault();deep=false;draw();}});
+document.addEventListener("keydown",function(e){if(view<0||e.target.tagName==="INPUT"||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==="ArrowRight"){e.preventDefault();move();}else if(e.key==="ArrowLeft"){e.preventDefault();back();}else if(e.key==="ArrowDown"&&!deep){e.preventDefault();deep=true;draw();}else if(e.key==="ArrowUp"&&deep){e.preventDefault();deep=false;draw();}});
 home();
 </script>
 </body>
