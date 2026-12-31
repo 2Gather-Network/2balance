@@ -82,8 +82,8 @@ h1.q,.qb h2{font-size:17px;font-weight:800;line-height:1.35;color:#1A2E42;letter
 <link rel="icon" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 .arail{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 18px}
-.arail button{font:inherit;font-size:12px;font-weight:700;color:#000;background:none;border:0;border-bottom:3px solid transparent;padding:2px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
-.arail button[aria-current]{border-bottom-color:#000}
+.arail button{font:inherit;font-size:12px;font-weight:700;color:#000;background:none;border:0;padding:2px 0 7px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.arail{position:relative}.arbar{position:absolute;height:3px;width:40px;background:#000;border-radius:2px;pointer-events:none}.arbar.slide{transition:left .2s,top .2s}@media(prefers-reduced-motion:reduce){.arbar.slide{transition:none}}
 .cardsw h1.q{margin:0 0 6px;text-align:center}
 .ins{margin:0 0 14px;font-size:14px;line-height:1.4;text-align:center;color:#5A6878}
 .bc{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px}
@@ -118,6 +118,7 @@ button.tile4[aria-pressed=true]{border:2.5px solid var(--brand)}
 #app .csplit button.tile4{min-height:72px;padding:8px 6px;font-size:12.5px}
 .csplit .tile4 svg{margin-left:3px}
 @media(max-width:600px){.csplit{gap:8px}.csplit .detail{padding:12px}.csplit .acts{flex-direction:column;gap:8px}#app .csplit .acts .btn,#app .csplit .detail .lv .opt{padding-left:12px;padding-right:12px;white-space:normal}#app .csplit .acts .btn{width:100%;margin:0;white-space:nowrap}}
+.card:has(.cardsw){padding-left:16px;padding-right:16px}.cardsw .csplit .detail{max-width:none}.cardsw .csplit .grid4{width:140px}@media(max-width:600px){.cardsw .csplit .grid4{width:104px}}
 </style>
 </head>
 <body>
@@ -551,8 +552,8 @@ function deepPage(){
  function lab(j){return lw("c",sid,a.lv[j]);}
  app.innerHTML="";
  var w=cel("div","cardsw"+(CFADE==="area"?" fadein":""));
- var rail=cel("div","arail");a.ks.forEach(function(x,j){var p=FIRSTP.filter(function(f){return f[0]===x;})[0],b=cbtn(null,null,function(){cdone(carea());cto(j,0);});b.appendChild(cico(x,30));b.appendChild(cel("span",null,homeName(p)));if(j===a.i)b.setAttribute("aria-current","true");rail.appendChild(b);});
- w.appendChild(rail);w.appendChild(cel("h1","q","My "+DN[k]));w.appendChild(cel("p","ins","Choose a card to look at more closely."));
+ var rail=cel("div","arail");a.ks.forEach(function(x,j){var p=FIRSTP.filter(function(f){return f[0]===x;})[0],b=cbtn(null,null,function(){cdone(carea());cto(j,0);});b.appendChild(cico(x,40));b.appendChild(cel("span",null,homeName(p)));if(j===a.i)b.setAttribute("aria-current","true");rail.appendChild(b);});
+ var bar=cel("span","arbar");rail.appendChild(bar);w.appendChild(rail);w.appendChild(cel("h1","q","My "+DN[k]));w.appendChild(cel("p","ins","Choose a card to look at more closely."));
  var d=cel("div","bc detail"+(CFADE==="card"?" fadein":""));d.id="cdetail";d.appendChild(cico(k,28));
  var h=cel("h2");h.innerHTML=lw("s",sid,q);d.appendChild(h);
  if(a.on&&CABOUT[name])d.appendChild(cel("p","about",CABOUT[name]));
@@ -575,7 +576,7 @@ function deepPage(){
  var g=cel("div","grid4");a.list.forEach(function(x,j){var b=cbtn("bc tile4",null,function(){CI=j;CDEEP=false;deepPage();cshow();},j===CI);var t=cel("span");t.innerHTML=lw("s",SID[a.N[k][x]],a.T[k][x]);t.insertBefore(cico(k,18),t.firstChild);b.appendChild(t);var v=A[x],r=cel("small");if(v)r.innerHTML=lw("c",SID[a.N[k][x]],a.lv[v-1]);b.appendChild(r);g.appendChild(b);});sp.appendChild(g);
  var f=cel("div","cfoot");f.appendChild(cel("p",null,"You can change any answer or come back another time."));var row=cel("div");row.appendChild(cbtn("btn ghost","Stop here for now",function(){cfinish(welcomePage);}));
  if(a.i<a.ks.length-1){var nk=a.ks[a.i+1],np=FIRSTP.filter(function(p){return p[0]===nk;})[0];row.appendChild(cbtn("btn","Next: "+homeName(np),function(){cdone(carea());CFADE="area";cto(a.i+1,0);window.scrollTo(0,0);}));}
- f.appendChild(row);w.appendChild(f);app.appendChild(w);CFADE="";window.scrollTo(0,y);syncCleanUrl();if(keep){var n=document.getElementById("othin");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}}
+ f.appendChild(row);w.appendChild(f);app.appendChild(w);var cu=rail.querySelector("[aria-current]"),at=function(b){bar.style.left=(b.offsetLeft+b.offsetWidth/2-20)+"px";bar.style.top=(b.offsetTop+b.offsetHeight-3)+"px";};if(cu){at(cu);rail.querySelectorAll("button").forEach(function(b){b.onmouseenter=b.onfocus=function(){bar.classList.add("slide");at(b);};b.onblur=function(){at(cu);};});rail.onmouseleave=function(){at(cu);};if(document.fonts)document.fonts.ready.then(function(){at(cu);});}CFADE="";window.scrollTo(0,y);syncCleanUrl();if(keep){var n=document.getElementById("othin");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}}
 }
 function el2(c){return cel("div",c);}
 document.addEventListener("keydown",function(e){if(cur!==whenPage||!document.getElementById("cdetail")||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==="ArrowRight"){e.preventDefault();cnext();}else if(e.key==="ArrowLeft"){e.preventDefault();cback();}else if(e.key==="ArrowDown"&&!CDEEP){e.preventDefault();CDEEP=true;deepPage();}else if(e.key==="ArrowUp"&&CDEEP){e.preventDefault();CDEEP=false;deepPage();}});
