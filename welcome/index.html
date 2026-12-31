@@ -259,7 +259,7 @@ function welcomeFill(take){var v;
   if(x.v&&x.t&&(x.v==="up"||x.m))MINE.rdone[k]=true;});}
 function markDone(){try{if(!me())return;localStorage.setItem("cw-firstmin",JSON.stringify({who:String(CW.me().id||"").split(".").join("").toLowerCase(),yes:true}));}catch(e){}}
 function note(t){document.getElementById("sv").textContent=t;}
-function wait(on){var e=document.getElementById("cwl");if(on&&!e){e=document.createElement("div");e.id="cwl";e.className="cwpill";e.setAttribute("role","status");document.body.appendChild(e);cwBreath(e,3000);}else if(!on&&e)e.remove();}
+function wait(on){var e=document.getElementById("cwl");if(on){if(!e){e=document.createElement("div");e.id="cwl";e.className="cwpill";e.setAttribute("role","status");document.body.appendChild(e);e._at=Date.now();cwBreath(e,3000);}clearTimeout(e._off);}else if(e){clearTimeout(e._off);e._off=setTimeout(function(){e.remove();},Math.max(0,15000-(Date.now()-e._at)));}}
 var PEND={};var NOT_KEPT="Not saved yet: we could not load your earlier answers, so some of your picks are only on this screen.",DROPPED=["howIMove","howIRest","methods","subjects","expression"],rereads=0,rereadAt=0;
 function holding(all){return !readOk&&DROPPED.some(function(f){return all[f]!=="";});}
 function noEmoji(t){var B=["✈️ Travel", "✨ My imagination", "🌀 Facilitating and coaching", "🌊 My feelings", "🌍 My body", "🌲 Outdoors", "🌿 Caring and healing", "🍃 My mind", "🎉 Community & Culture", "🎨 Making and designing", "🎭 Arts & Expression", "🏡 Home Life", "💛 Rest & Recovery", "💼 Professional", "📚 Demonstrating what I know", "🔍 Finding problems to fix", "🔥 My energy", "🔧 Repairing and fixing", "🗂 Organizing and planning", "🥘 Food & Drink", "🧭 Consulting and advising", "🩺 Diagnosing and treating"];return t.split("|").map(function(x){return B.indexOf(x)>-1?x.slice(x.indexOf(" ")+1):x;}).join("|").trim();}
@@ -522,6 +522,7 @@ var SKIP={k:"",why:"",pick:""};
 var BRW=["Take a deep breath","Feel your body","Notice what is happening","Hold it gently","Release the tension"],BRN=0,BRT=null,BRD=false;
 function breathed(){try{return BRD||sessionStorage.getItem("cw-breathed")==="1";}catch(e){return BRD;}}
 function breathe(){if(looking||breathed())return false;
+ var lp=document.getElementById("cwl");if(lp)lp.remove();
  app.innerHTML='<div style="text-align:center;padding:90px 0"><span id="breath" class="cwpill" role="status">'+BRW[BRN]+'</span></div>';
  if(!BRT)BRT=setInterval(function(){var e=document.getElementById("breath");if(!e){clearInterval(BRT);BRT=null;BRN=0;return;}BRN++;if(BRN<BRW.length){e.textContent=BRW[BRN];return;}clearInterval(BRT);BRT=null;BRN=0;BRD=true;try{sessionStorage.setItem("cw-breathed","1");}catch(x){}render();},3000);
  return true;}
