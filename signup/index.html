@@ -135,7 +135,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
     }
   } catch (e) {}
   var next = asked || '/';
-  if (next.charAt(0) !== '/' || next.indexOf('//') === 0) { next = '/'; asked = ''; }
+  if (next.charAt(0) !== '/' || next.indexOf('//') === 0 || /[\\\u0000-\u001f\u007f]/.test(next)) { next = '/'; asked = ''; }
   if (next.indexOf('/signin') === 0 || next.indexOf('/signup') === 0) { next = '/'; asked = ''; }
   (function () { var cn = document.getElementById('crumbs'), nm = next === '/' ? 'Home' : (next.indexOf('/welcome') === 0 ? 'Welcome' : 'Back'), la = document.createElement('a'), sp = document.createElement('span'), cb = document.createElement('b'); la.href = next; la.textContent = nm; sp.setAttribute('aria-hidden', 'true'); sp.textContent = '/'; cb.setAttribute('aria-current', 'page'); cb.textContent = 'Sign up'; cn.appendChild(la); cn.appendChild(sp); cn.appendChild(cb); })();
 
@@ -212,7 +212,7 @@ window._safeNavGo = window._safeNavGo || function (el) {
       return;
     }
     document.getElementById('step1').style.display = 'none';
-    location.replace(next.charAt(0) === '/' && next !== '/' && next.indexOf('//') !== 0 ? next : '/welcome/');
+    location.replace(next.charAt(0) === '/' && next !== '/' && next.indexOf('//') !== 0 && !/[\\\u0000-\u001f\u007f]/.test(next) ? next : '/welcome/');
     return;
     document.getElementById('go-profile').addEventListener('click', function () {
       var btn = this;
