@@ -118,6 +118,7 @@ button.tile4[aria-pressed=true]{border:2.5px solid var(--brand)}
 #app .csplit button.tile4{min-height:72px;padding:8px 6px;font-size:12.5px}
 .csplit .tile4 svg{margin-left:3px}
 @media(max-width:600px){.csplit{gap:8px}.csplit .detail{padding:12px}.csplit .acts{flex-direction:column;gap:8px}#app .csplit .acts .btn,#app .csplit .detail .lv .opt{padding-left:12px;padding-right:12px;white-space:normal}#app .csplit .acts .btn{width:100%;margin:0;white-space:nowrap}}
+.cwpill{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;pointer-events:none;background:#fff;color:#1F699E;font-size:14px;padding:10px 20px;border-radius:22px;box-shadow:0 6px 24px rgba(16,42,67,.22);white-space:nowrap;animation:cw-breathe 1.6s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -258,7 +259,7 @@ function welcomeFill(take){var v;
   if(x.v&&x.t&&(x.v==="up"||x.m))MINE.rdone[k]=true;});}
 function markDone(){try{if(!me())return;localStorage.setItem("cw-firstmin",JSON.stringify({who:String(CW.me().id||"").split(".").join("").toLowerCase(),yes:true}));}catch(e){}}
 function note(t){document.getElementById("sv").textContent=t;}
-function wait(){}
+function wait(on){var e=document.getElementById("cwl");if(on&&!e){e=document.createElement("div");e.id="cwl";e.className="cwpill";e.setAttribute("role","status");document.body.appendChild(e);cwBreath(e);}else if(!on&&e)e.remove();}
 var PEND={};var NOT_KEPT="Not saved yet: we could not load your earlier answers, so some of your picks are only on this screen.",DROPPED=["howIMove","howIRest","methods","subjects","expression"],rereads=0,rereadAt=0;
 function holding(all){return !readOk&&DROPPED.some(function(f){return all[f]!=="";});}
 function noEmoji(t){var B=["✈️ Travel", "✨ My imagination", "🌀 Facilitating and coaching", "🌊 My feelings", "🌍 My body", "🌲 Outdoors", "🌿 Caring and healing", "🍃 My mind", "🎉 Community & Culture", "🎨 Making and designing", "🎭 Arts & Expression", "🏡 Home Life", "💛 Rest & Recovery", "💼 Professional", "📚 Demonstrating what I know", "🔍 Finding problems to fix", "🔥 My energy", "🔧 Repairing and fixing", "🗂 Organizing and planning", "🥘 Food & Drink", "🧭 Consulting and advising", "🩺 Diagnosing and treating"];return t.split("|").map(function(x){return B.indexOf(x)>-1?x.slice(x.indexOf(" ")+1):x;}).join("|").trim();}
