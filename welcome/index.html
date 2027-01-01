@@ -455,7 +455,8 @@ function welcomePage(){
  document.getElementById("come").addEventListener("click",function(){try{localStorage.setItem(WELC,"1");}catch(e){}fmStat("welcome_in");hist=[];SKIPPED=MINE.connMore===MORE[0]&&DK.some(function(k){return (MINE.conn||{})[k];});go(SKIPPED?whenPage:connectPage);});
 }
 function pinKey(){var k=document.querySelector(".deepk .keybox");if(k)document.documentElement.style.setProperty("--keyh",k.offsetHeight+"px");}
-window.addEventListener("resize",pinKey);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinKey);
+window.addEventListener("resize",pinKey);
+window.addEventListener("resize",function(){var r=document.querySelector(".arail"),b=r&&r.querySelector("[aria-current]"),bar=r&&r.querySelector(".arbar");if(!b||!bar)return;bar.classList.remove("slide");bar.style.left=(b.offsetLeft+b.offsetWidth/2-20)+"px";bar.style.top=(b.offsetTop+b.offsetHeight-3)+"px";});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinKey);
 var MORE=["Yes","Not right now"];
 var DK=["body","feel","energy","mind","imag"],DN={body:"body",feel:"feelings",energy:"inner power",mind:"mind",imag:"imagination"};
 var CPICK="",SKIPPED=false;
