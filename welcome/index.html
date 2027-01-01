@@ -124,6 +124,7 @@ body.cwhide .card{display:none!important}
 .cwpill{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;pointer-events:none;background:#fff;color:#1F699E;font-size:14px;padding:10px 20px;border-radius:22px;box-shadow:0 6px 24px rgba(16,42,67,.22);white-space:nowrap;animation:cw-breathe 1.6s ease-in-out infinite}
 #app .findrow input,#app .findrow .btn,#app .own input.recin{border-radius:8px}
 @media(max-width:500px){.arail{flex-wrap:nowrap;justify-content:space-between;gap:4px}.arail button{font-size:11px;min-width:0}}
+.arail button{position:relative}.arail .rmark{position:absolute;top:-4px;right:-5px;zoom:.8}
 </style>
 </head>
 <body>
@@ -559,7 +560,7 @@ function deepPage(){
  function lab(j){return lw("c",sid,a.lv[j]);}
  app.innerHTML="";
  var w=cel("div","cardsw"+(CFADE==="area"?" fadein":""));
- var rail=cel("div","arail");a.ks.forEach(function(x,j){var p=FIRSTP.filter(function(f){return f[0]===x;})[0],b=cbtn(null,null,function(){cdone(carea());cto(j,0);});b.appendChild(cico(x,40));b.appendChild(cel("span",null,homeName(p)));if(j===a.i)b.setAttribute("aria-current","true");rail.appendChild(b);});
+ var rail=cel("div","arail");a.ks.forEach(function(x,j){var p=FIRSTP.filter(function(f){return f[0]===x;})[0],b=cbtn(null,null,function(){cdone(carea());cto(j,0);});b.appendChild(cico(x,40));b.appendChild(cel("span",null,homeName(p)));var mk=areaMark(x);if(mk){var ms=cel("i","rmark");ms.innerHTML=mk;b.appendChild(ms);}if(j===a.i)b.setAttribute("aria-current","true");rail.appendChild(b);});
  var bar=cel("span","arbar");rail.appendChild(bar);w.appendChild(rail);w.appendChild(cel("h1","q","My "+DN[k]));w.appendChild(cel("p","ins","Choose a card to look at more closely."));
  var d=cel("div","bc detail"+(CFADE==="card"?" fadein":""));d.id="cdetail";d.appendChild(cico(k,28));
  var h=cel("h2");h.innerHTML=lw("s",sid,q);d.appendChild(h);
