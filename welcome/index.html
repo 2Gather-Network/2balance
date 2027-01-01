@@ -551,7 +551,7 @@ function deepPage(){
  if(breathe()){syncCleanUrl();return;}
  if(bodyOrder(R))save(R);
  var a=carea(),k=a.k;if(CI>a.list.length-1)CI=0;
- var store=a.on?(R.deep||(R.deep={})):(R.off||(R.off={})),A=store[k]||(store[k]=[]),qi=a.list[CI],name=a.N[k][qi],q=a.T[k][qi],sid=SID[name],y=window.scrollY,keep=document.activeElement&&document.activeElement.id==="othin";
+ var store=a.on?(R.deep||(R.deep={})):(R.off||(R.off={})),A=store[k]||(store[k]=[]),qi=a.list[CI],name=a.N[k][qi],q=a.T[k][qi],sid=SID[name],y=window.scrollY,keep=document.activeElement&&document.activeElement.id==="othin";if(!A[qi])CDEEP=false;
  function lab(j){return lw("c",sid,a.lv[j]);}
  app.innerHTML="";
  var w=cel("div","cardsw"+(CFADE==="area"?" fadein":""));
@@ -575,7 +575,7 @@ function deepPage(){
    picks.forEach(function(f){ctips(box,k,f.tips,picks.length>1?f.t:"");});
    if(oth||picks.length){mine=cbtn("opt","Make this my intention",function(){var w=words();if(w.length)cintend(andList(w));});mine.style.marginTop="12px";mine.style.display=words().length?"":"none";box.appendChild(mine);}}
   d.appendChild(box);}
- var acts=el2("acts");var bk=cbtn("btn ghost","← Back",cback);var dv=cbtn("btn ghost",CDEEP?"↑ Close":"Dive deeper ↓",function(){CDEEP=!CDEEP;deepPage();});dv.setAttribute("aria-expanded",CDEEP?"true":"false");acts.appendChild(bk);acts.appendChild(dv);acts.appendChild(cbtn("btn ghost","Keep going →",cnext));d.appendChild(acts);var sp=cel("div","csplit");sp.appendChild(d);w.appendChild(sp);
+ var acts=el2("acts");var bk=cbtn("btn ghost","← Back",cback);var dv=cbtn("btn ghost",CDEEP?"↑ Close":"Dive deeper ↓",function(){CDEEP=!CDEEP;deepPage();});dv.setAttribute("aria-expanded",CDEEP?"true":"false");acts.appendChild(bk);if(A[qi])acts.appendChild(dv);acts.appendChild(cbtn("btn ghost","Keep going →",cnext));d.appendChild(acts);var sp=cel("div","csplit");sp.appendChild(d);w.appendChild(sp);
  var g=cel("div","grid4");a.list.forEach(function(x,j){var b=cbtn("bc tile4",null,function(){CI=j;CDEEP=false;deepPage();cshow();},j===CI);var t=cel("span");t.innerHTML=lw("s",SID[a.N[k][x]],a.T[k][x]);t.insertBefore(cico(k,18),t.firstChild);b.appendChild(t);var v=A[x],r=cel("small");if(v)r.innerHTML=lw("c",SID[a.N[k][x]],a.lv[v-1]);b.appendChild(r);g.appendChild(b);});sp.appendChild(g);
  var f=cel("div","cfoot");f.appendChild(cel("p",null,"You can change any answer or come back another time."));var row=cel("div");row.appendChild(cbtn("btn ghost","Stop here for now",function(){cfinish(welcomePage);}));
  if(a.i<a.ks.length-1){var nk=a.ks[a.i+1],np=FIRSTP.filter(function(p){return p[0]===nk;})[0];row.appendChild(cbtn("btn","Next: "+homeName(np),function(){cdone(carea());CFADE="area";cto(a.i+1,0);window.scrollTo(0,0);}));}
